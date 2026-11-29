@@ -88,15 +88,24 @@ def _run_scrape(payload: dict[str, Any], worker_id: str) -> dict[str, Any]:
     fetch_failed = meta.get("youtube_fetch_ok") is False or bool(
         meta.get("youtube_error")
     )
+    error = None
     if schedule_type.startswith("youtube") and fetch_failed and not meetings:
         ok = False
+        # Command stores this field on the job. An empty error becomes the
+        # word "failed" on the schedules card, so keep the readable cause here
+        # (the same text may also sit in meta.youtube_error).
+        error = (
+            meta.get("youtube_error")
+            or meta.get("youtube_fetch_error")
+            or "ytInitialData missing or unreadable"
+        )
         log.error(
             "YouTube schedule scrape failed job_id=%s fetch_ok=%s error=%s",
             job_id,
             meta.get("youtube_fetch_ok"),
-            meta.get("youtube_error") or meta.get("youtube_fetch_error"),
+            error,
         )
-    return {
+    body: dict[str, Any] = {
         "worker_id": worker_id,
         "ok": ok,
         "load_type": "scrape",
@@ -105,6 +114,9 @@ def _run_scrape(payload: dict[str, Any], worker_id: str) -> dict[str, Any]:
         "meetings": meetings,
         "meta": meta,
     }
+    if not ok and error:
+        body["error"] = str(error)
+    return body
 
 
 def _run_stream_status(
