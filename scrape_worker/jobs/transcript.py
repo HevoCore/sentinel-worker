@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import re
 from io import BytesIO
 from typing import Any, Iterator
@@ -13,6 +14,19 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 
 log = logging.getLogger(__name__)
+
+_DEFAULT_AUTO_SINCE = "2026-11-30"
+
+
+def _meeting_on_or_after_auto_since(scheduled_at: Any) -> bool:
+    """Post-transcript intelligence only for meetings on/after the auto cutoff."""
+    day = str(scheduled_at or "").strip()[:10]
+    if len(day) != 10:
+        return False
+    cutoff = (os.environ.get("INTELLIGENCE_AUTO_SINCE") or _DEFAULT_AUTO_SINCE).strip()
+    if len(cutoff) != 10:
+        cutoff = _DEFAULT_AUTO_SINCE
+    return day >= cutoff
 
 _VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 _JSON_PATTERNS = {
@@ -603,13 +617,20 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
         language=str(payload.get("language") or "en"),
         cues=cues,
     )
-    intelligence = _post_derived_intelligence(
-        payload,
-        env,
-        worker_id=worker_id,
-        video_id=video_id,
-        transcript_url=str((stored or {}).get("transcript_url") or ""),
-    )
+    transcript_url = str((stored or {}).get("transcript_url") or "")
+    if _meeting_on_or_after_auto_since(payload.get("scheduled_at")):
+        intelligence = _post_derived_intelligence(
+            payload,
+            env,
+            worker_id=worker_id,
+            video_id=video_id,
+            transcript_url=transcript_url,
+        )
+    else:
+        intelligence = {
+            "intelligence": "skipped",
+            "intelligence_reason": "before_auto_cutoff",
+        }
     return {
         "worker_id": worker_id,
         "ok": True,
