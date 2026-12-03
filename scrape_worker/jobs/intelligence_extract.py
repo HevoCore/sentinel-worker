@@ -1,0 +1,357 @@
+"""Derive meeting intelligence from a transcript object stored in R2.
+
+The prompts and accept rules follow the desktop extractor
+(services/intelligence/events.py and opportunities.py). This module does not
+store the transcript. It returns a payload Command can write into the
+intelligence database.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+import re
+from typing import Any
+
+log = logging.getLogger(__name__)
+
+HIGH_CONFIDENCE = 75
+MIN_CONFIDENCE = 35
+PRE_RFP_TYPES = {"budget", "procurement", "deadline", "hearing"}
+AWARD_TYPES = {"procurement", "budget", "decision", "motion", "vote", "other"}
+POST_AWARD_PHASES = {
+    "awarded",
+    "award",
+    "bid_selected",
+    "selected",
+    "notice_of_award",
+    "contract_executed",
+    "closed",
+    "change_order",
+    "contract_modification",
+    "contract_amendment",
+    "cooperative_purchase",
+    "state_contract",
+    "piggyback",
+    "named_implementer",
+    "vendor_execution",
+    "named_vendor_contract",
+    "authorized_purchase",
+    "capital_purchase",
+    "direct_purchase",
+    "cip_purchase",
+}
+_FUTURE = (
+    re.compile(r"\bwill\s+(?:be\s+)?award", re.I),
+    re.compile(r"\bplans?\s+to\s+award\b", re.I),
+    re.compile(r"\bprepare(?:d)?\s+(?:an?\s+)?(?:rfp|rfq)\b", re.I),
+    re.compile(r"\bwill\s+issue\s+(?:an?\s+)?(?:rfp|rfq)\b", re.I),
+    re.compile(r"\b(?:drafting|preparing|issue|issuing)\s+(?:an?\s+)?(?:rfp|rfq|solicitation)\b", re.I),
+    re.compile(r"\bfuture\s+(?:rfp|rfq|solicitation)\b", re.I),
+    re.compile(r"\bgo(?:ing)?\s+out\s+to\s+bid\b", re.I),
+)
+_FEE = re.compile(
+    r"\b(?:fee|fees|rates?|tuition)\s+(?:increase|hike|raise)\b|\btax\s+(?:increase|hike|levy|millage)\b",
+    re.I,
+)
+
+SUMMARY_SYSTEM = """You are a government intelligence analyst for Sentinel.
+Summarize ONLY from the provided transcript excerpts.
+Be precise, evidence-based, and non-speculative.
+Return strict JSON with keys:
+- headline: one sentence intelligence headline
+- summary: 2-4 short paragraphs of what happened
+- key_points: array of 3-7 concrete bullet strings (decisions, votes, budgets, next steps)
+Do not invent facts. If evidence is thin, say so in the summary.
+"""
+
+EVENT_SYSTEM = """You are a government intelligence analyst for Sentinel.
+Primary mission: detect Pre-RFP signals BEFORE a solicitation is posted publicly.
+Extract concrete events from the transcript excerpts ONLY.
+Return strict JSON:
+{
+  "events": [
+    {
+      "event_type": "decision|motion|vote|action_item|deadline|budget|procurement|hearing|policy|public_comment|other",
+      "title": "short title",
+      "summary": "1-2 sentences naming the project/topic, dollar amounts when stated, and what action foreshadows a future solicitation",
+      "excerpts": ["verbatim passage with surrounding context"],
+      "page_number": 1,
+      "confidence": 0,
+      "attributes": {
+        "amount": null,
+        "outcome": null,
+        "deadline": null,
+        "actor": null,
+        "agency": null,
+        "pre_rfp_stage": null,
+        "procurement_phase": null,
+        "horizon": null
+      }
+    }
+  ]
+}
+Rules:
+- Only extract Pre-RFP when a vendor could decide whether to prepare a bid: name the project, jurisdiction, phase, and pricing or timing when stated.
+- Prioritize language that foreshadows a future solicitation: budget requests for named work, CIP items advancing toward council, scope studies, consultant selection to prepare an RFP, "will issue an RFP/RFQ", vendor quotes, or funding that has not yet been bid or awarded.
+- Set attributes.horizon to "soon" for near-term funding, quotes, urgency, or RFP preparation. Set "later" for multi-year CIP drafts with no near-term solicitation.
+- Do not extract citywide capital-plan overviews that only say a plan indicates future procurement.
+- Set attributes.pre_rfp_stage for pre-solicitation signals (budget, scoping, feasibility, procurement_planning). Do not set it for fee, rate, or tax increases.
+- Set attributes.procurement_phase to "awarded" or "bid_selected" when a vendor was already chosen. Set "change_order", "cooperative_purchase", "authorized_purchase", or "named_implementer" for those closed paths. Those are not Pre-RFP.
+- Quotes must appear verbatim in the transcript. Prefer 2-5 complete sentences. Cap excerpts at 5.
+- Do not invent facts. If nothing qualifies, return {"events": []}.
+"""
+
+
+def _parse_json(raw: str) -> dict[str, Any]:
+    text = (raw or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("model did not return a JSON object")
+    return data
+
+
+def download_transcript_pages(url: str) -> list[tuple[int, str]]:
+    """Download the transcript object from R2 and return page text.
+
+    The worker does not keep the file. Command already stored it in the bucket.
+    """
+    import httpx
+
+    with httpx.Client(timeout=60.0, follow_redirects=True) as client:
+        response = client.get(url)
+    response.raise_for_status()
+    data = response.content
+    if data.startswith(b"%PDF"):
+        return _pdf_pages(data)
+    text = data.decode("utf-8", errors="replace").strip()
+    return [(1, text)] if text else []
+
+
+def _pdf_pages(data: bytes) -> list[tuple[int, str]]:
+    import io
+
+    import pdfplumber
+
+    pages: list[tuple[int, str]] = []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for index, page in enumerate(pdf.pages, start=1):
+            pages.append((index, page.extract_text() or ""))
+    return pages
+
+
+def _future(text: str) -> bool:
+    return any(pat.search(text) for pat in _FUTURE)
+
+
+def _post_award(attributes: dict[str, Any]) -> bool:
+    phase = str(attributes.get("procurement_phase") or attributes.get("pre_rfp_stage") or "").strip().lower()
+    if phase in POST_AWARD_PHASES:
+        return True
+    outcome = str(attributes.get("outcome") or "").strip().lower()
+    return outcome in {"awarded", "award", "selected", "bid_accepted", "change_order"}
+
+
+def _actionable(title: str, summary: str, excerpt: str, attributes: dict[str, Any]) -> bool:
+    blob = " ".join(part for part in (title, summary, excerpt) if part)
+    if _FEE.search(blob):
+        return False
+    stage = str(attributes.get("pre_rfp_stage") or "").strip().lower()
+    if stage in {"budget", "scoping", "feasibility", "procurement_planning"}:
+        return True
+    if _future(blob):
+        return True
+    return bool(attributes.get("amount")) and bool(re.search(r"\b(?:project|replacement|construction|upgrade)\b", blob, re.I))
+
+
+def review_status(
+    event_type: str,
+    confidence: int,
+    *,
+    title: str,
+    summary: str,
+    excerpt: str,
+    attributes: dict[str, Any],
+) -> str:
+    """Same gate as the desktop auto-accept: pre-RFP first, then awards."""
+    post = _post_award(attributes)
+    if (
+        not post
+        and _actionable(title, summary, excerpt, attributes)
+        and event_type in PRE_RFP_TYPES
+        and confidence >= HIGH_CONFIDENCE
+    ):
+        return "accepted"
+    if post and event_type in AWARD_TYPES and confidence >= HIGH_CONFIDENCE:
+        attributes["signal_kind"] = "award"
+        attributes["procurement_phase"] = attributes.get("procurement_phase") or "awarded"
+        attributes.pop("pre_rfp_stage", None)
+        return "accepted"
+    return "pending"
+
+
+def _complete(client: Any, *, model: str, temperature: float, system: str, user: str) -> str:
+    response = client.chat.completions.create(
+        model=model,
+        temperature=temperature,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    )
+    return response.choices[0].message.content or "{}"
+
+
+def page_excerpt(pages: list[tuple[int, str]], *, max_chars: int = 24000) -> str:
+    parts: list[str] = []
+    total = 0
+    for number, raw in pages:
+        piece = " ".join(str(raw or "").split())
+        if not piece:
+            continue
+        block = f"[Page {number}]\n{piece}"
+        if total + len(block) > max_chars:
+            remaining = max_chars - total
+            if remaining > 200:
+                parts.append(block[:remaining])
+            break
+        parts.append(block)
+        total += len(block) + 2
+    return "\n\n".join(parts)
+
+
+def extract_intelligence(
+    pages: list[tuple[int, str]],
+    *,
+    title: str,
+    location_name: str,
+    meeting_name: str,
+    session_date: str,
+    api_key: str,
+    model: str | None = None,
+    client: Any = None,
+) -> dict[str, Any]:
+    """Return a summary and events. Raises if the model cannot be called."""
+    text = page_excerpt(pages)
+    if not text.strip():
+        raise ValueError("No transcript text available for intelligence extraction")
+    chosen = (model or os.environ.get("OPENAI_CHAT_MODEL") or "gpt-4.1-mini").strip()
+    if client is None:
+        from openai import OpenAI
+
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY is not set")
+        client = OpenAI(api_key=api_key, timeout=90.0)
+    context = (
+        f"Location: {location_name or 'Unknown location'}\n"
+        f"Meeting: {meeting_name or title or 'Meeting'}\n"
+        f"Date: {(session_date or '')[:10]}\n\n"
+        f"Transcript excerpts:\n{text}"
+    )
+    summary_payload = _parse_json(
+        _complete(client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context)
+    )
+    event_payload = _parse_json(
+        _complete(client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context)
+    )
+    headline = str(summary_payload.get("headline") or f"{meeting_name or title} summary").strip()[:512]
+    summary_text = str(summary_payload.get("summary") or "").strip()
+    points = summary_payload.get("key_points") or []
+    if not isinstance(points, list):
+        points = []
+    key_points = [str(item).strip() for item in points if str(item).strip()][:10]
+    events = []
+    for item in event_payload.get("events") or []:
+        if not isinstance(item, dict):
+            continue
+        event_title = str(item.get("title") or "").strip()
+        excerpts = item.get("excerpts") if isinstance(item.get("excerpts"), list) else []
+        excerpts = [" ".join(str(part).split()) for part in excerpts if str(part).strip()]
+        if not excerpts and item.get("excerpt"):
+            excerpts = [" ".join(str(item.get("excerpt")).split())]
+        excerpts = [part[:2000] for part in excerpts[:5]]
+        if not event_title or not excerpts:
+            continue
+        try:
+            confidence = int(item.get("confidence") or 50)
+        except (TypeError, ValueError):
+            confidence = 50
+        confidence = max(0, min(100, confidence))
+        if confidence < MIN_CONFIDENCE:
+            continue
+        attributes = item.get("attributes") if isinstance(item.get("attributes"), dict) else {}
+        attributes = dict(attributes)
+        attributes["excerpts"] = excerpts
+        event_type = str(item.get("event_type") or "other").strip().lower().replace(" ", "_").replace("-", "_")
+        summary = str(item.get("summary") or event_title).strip()
+        status = review_status(
+            event_type,
+            confidence,
+            title=event_title,
+            summary=summary,
+            excerpt=excerpts[0],
+            attributes=attributes,
+        )
+        events.append(
+            {
+                "event_type": event_type,
+                "title": event_title[:512],
+                "summary": summary,
+                "excerpt": excerpts[0],
+                "excerpts": excerpts,
+                "page_number": 1,
+                "confidence": confidence,
+                "attributes": attributes,
+                "review_status": status,
+                "dedupe_key": hashlib.sha256(
+                    "|".join(
+                        (
+                            event_type,
+                            event_title.lower(),
+                            excerpts[0][:120].lower(),
+                        )
+                    ).encode("utf-8")
+                ).hexdigest(),
+            }
+        )
+    return {
+        "model": chosen,
+        "summary": {
+            "headline": headline,
+            "summary_text": summary_text,
+            "key_points": key_points,
+        },
+        "events": events,
+    }
+
+
+def post_intelligence(
+    *,
+    url: str,
+    token: str,
+    worker_id: str,
+    meeting_id: str,
+    payload: dict[str, Any],
+) -> None:
+    import httpx
+
+    if not url:
+        raise RuntimeError("Intelligence callback URL is missing")
+    body = {"meeting_id": meeting_id, **payload}
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "X-Worker-Id": worker_id,
+        "Content-Type": "application/json",
+    }
+    with httpx.Client(timeout=60.0) as client:
+        response = client.post(url, headers=headers, json=body)
+    if response.status_code >= 400:
+        raise RuntimeError(
+            f"Command intelligence post returned {response.status_code}: {response.text[:300]}"
+        )

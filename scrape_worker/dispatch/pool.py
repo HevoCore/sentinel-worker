@@ -13,12 +13,14 @@ log = logging.getLogger(__name__)
 LOAD_TYPE_SCRAPE = "scrape"
 LOAD_TYPE_STREAM_STATUS = "stream_status"
 LOAD_TYPE_TRANSCRIPT = "transcript"
+LOAD_TYPE_INTELLIGENCE = "intelligence"
 
-# Drain order: monitors first, then scrape, then transcript.
+# Drain order: monitors first, then scrape, then transcript, then intelligence.
 PRIORITY_ORDER = (
     LOAD_TYPE_STREAM_STATUS,
     LOAD_TYPE_SCRAPE,
     LOAD_TYPE_TRANSCRIPT,
+    LOAD_TYPE_INTELLIGENCE,
 )
 
 

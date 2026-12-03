@@ -429,7 +429,7 @@ def build_pdf(
     *,
     title: str,
     video_id: str,
-) -> tuple[bytes, str]:
+) -> bytes:
     try:
         from reportlab.lib.pagesizes import LETTER
         from reportlab.lib.styles import getSampleStyleSheet
@@ -457,22 +457,22 @@ def build_pdf(
         Paragraph(f"Video ID: {video_id}", styles["Normal"]),
         Spacer(1, 0.2 * inch),
     ]
-    plain_text: list[str] = []
+    wrote = False
     for cue in cues:
         text = str(cue.get("text") or "").strip()
         if not text:
             continue
+        wrote = True
         timestamp = _format_timestamp(float(cue.get("start") or 0))
-        plain_text.append(f"[{timestamp}] {text}")
         escaped = (
             text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         )
         story.append(Paragraph(f"<b>{timestamp}</b> &nbsp; {escaped}", styles["BodyText"]))
         story.append(Spacer(1, 0.06 * inch))
-    if not plain_text:
+    if not wrote:
         raise TranscriptError("Cannot build a PDF from an empty transcript")
     document.build(story)
-    return buffer.getvalue(), "\n".join(plain_text)
+    return buffer.getvalue()
 
 
 def upload_pdf(
@@ -484,9 +484,8 @@ def upload_pdf(
     meeting_id: str | None,
     video_id: str,
     language: str,
-    text: str,
     cues: list[dict[str, Any]] | None = None,
-) -> None:
+) -> dict[str, Any]:
     if not url:
         raise TranscriptError("Transcript callback_url is missing")
     headers = {
@@ -497,7 +496,6 @@ def upload_pdf(
         "meeting_id": meeting_id or "",
         "video_id": video_id,
         "language": language,
-        "text": text,
     }
     if cues:
         # Command persists timed segments for public-feed clips.
@@ -526,6 +524,11 @@ def upload_pdf(
         raise TranscriptError(
             f"Command transcript upload returned {response.status_code}: {response.text[:300]}"
         )
+    try:
+        stored = response.json()
+    except Exception:
+        stored = {}
+    return stored if isinstance(stored, dict) else {}
 
 
 def post_failure(
@@ -585,12 +588,12 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
         timezone=str(payload.get("timezone") or "America/New_York"),
         language=str(payload.get("language") or "en"),
     )
-    pdf, text = build_pdf(
+    pdf = build_pdf(
         cues,
         title=str(payload.get("title") or f"YouTube transcript {video_id}"),
         video_id=video_id,
     )
-    upload_pdf(
+    stored = upload_pdf(
         url=str(payload.get("callback_url") or ""),
         token=env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or "",
         worker_id=worker_id,
@@ -598,8 +601,14 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
         meeting_id=payload.get("meeting_id"),
         video_id=video_id,
         language=str(payload.get("language") or "en"),
-        text=text,
         cues=cues,
+    )
+    intelligence = _post_derived_intelligence(
+        payload,
+        env,
+        worker_id=worker_id,
+        video_id=video_id,
+        transcript_url=str((stored or {}).get("transcript_url") or ""),
     )
     return {
         "worker_id": worker_id,
@@ -612,4 +621,80 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
         "cue_count": len(cues),
         "coordinator_relayed": True,
         "terminal": True,
+        **intelligence,
+    }
+
+
+def _intelligence_url(payload: dict[str, Any]) -> str:
+    explicit = str(payload.get("intelligence_url") or "").strip()
+    if explicit:
+        return explicit
+    callback = str(payload.get("callback_url") or "").strip()
+    suffix = "/v1/workers/transcripts"
+    if callback.endswith(suffix):
+        return callback[: -len(suffix)] + "/v1/workers/intelligence"
+    return ""
+
+
+def _post_derived_intelligence(
+    payload: dict[str, Any],
+    env: dict[str, str],
+    *,
+    worker_id: str,
+    video_id: str,
+    transcript_url: str,
+) -> dict[str, Any]:
+    """Download the R2 transcript, extract, and post derived rows to Command."""
+    from jobs.intelligence_extract import (
+        download_transcript_pages,
+        extract_intelligence,
+        post_intelligence,
+    )
+
+    meeting_id = str(payload.get("meeting_id") or "").strip()
+    api_key = (env.get("OPENAI_API_KEY") or "").strip()
+    url = _intelligence_url(payload)
+    if not meeting_id or not api_key or not url or not transcript_url:
+        return {"intelligence": "skipped"}
+    try:
+        pages = download_transcript_pages(transcript_url)
+        derived = extract_intelligence(
+            pages=pages,
+            title=str(payload.get("title") or f"YouTube transcript {video_id}"),
+            location_name=str(payload.get("location_name") or ""),
+            meeting_name=str(payload.get("title") or ""),
+            session_date=str(payload.get("scheduled_at") or ""),
+            api_key=api_key,
+        )
+        post_intelligence(
+            url=url,
+            token=env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or "",
+            worker_id=worker_id,
+            meeting_id=meeting_id,
+            payload=derived,
+        )
+    except Exception as exc:
+        log.exception("Intelligence extraction was not posted for %s", meeting_id)
+        return {"intelligence": "failed", "intelligence_error": str(exc)[:200]}
+    return {"intelligence": "posted", "intelligence_events": len(derived.get("events") or [])}
+
+
+def run_intelligence_job(payload: dict[str, Any], env: dict[str, str], worker_id: str) -> dict[str, Any]:
+    """Download one stored transcript from R2 and post the derived rows."""
+    posted = _post_derived_intelligence(
+        payload,
+        env,
+        worker_id=worker_id,
+        video_id=str(payload.get("video_id") or ""),
+        transcript_url=str(payload.get("transcript_url") or ""),
+    )
+    return {
+        "worker_id": worker_id,
+        "ok": posted.get("intelligence") == "posted",
+        "load_type": "intelligence",
+        "job_id": payload.get("job_id"),
+        "meeting_id": payload.get("meeting_id"),
+        "coordinator_relayed": True,
+        "terminal": True,
+        **posted,
     }

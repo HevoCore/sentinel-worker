@@ -298,6 +298,12 @@ def run_job_from_env(env: Optional[dict[str, str]] = None) -> int:
             body = run_transcript_job(payload, source, worker_id)
             _post_callback(callback_url, callback_token, body)
             return 0
+        if job_type == "intelligence":
+            from jobs.transcript import run_intelligence_job
+
+            body = run_intelligence_job(payload, source, worker_id)
+            _post_callback(callback_url, callback_token, body)
+            return 0
         raise ValueError(f"Unknown ARG_JOB_TYPE={job_type!r}")
     except Exception as exc:
         coordinator_relayed = False

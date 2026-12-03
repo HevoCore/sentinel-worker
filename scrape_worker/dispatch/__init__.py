@@ -3,6 +3,7 @@
 from dispatch.pool import (
     LOAD_TYPE_SCRAPE,
     LOAD_TYPE_STREAM_STATUS,
+    LOAD_TYPE_INTELLIGENCE,
     LOAD_TYPE_TRANSCRIPT,
     DynoPool,
     QueuedJob,
@@ -12,6 +13,7 @@ from dispatch.pool import (
 __all__ = [
     "LOAD_TYPE_SCRAPE",
     "LOAD_TYPE_STREAM_STATUS",
+    "LOAD_TYPE_INTELLIGENCE",
     "LOAD_TYPE_TRANSCRIPT",
     "DynoPool",
     "QueuedJob",

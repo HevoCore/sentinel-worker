@@ -22,6 +22,7 @@ load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 from dispatch.pool import (
     LOAD_TYPE_SCRAPE,
     LOAD_TYPE_STREAM_STATUS,
+    LOAD_TYPE_INTELLIGENCE,
     LOAD_TYPE_TRANSCRIPT,
     QueuedJob,
     pool,
@@ -215,6 +216,22 @@ class TranscriptCommand(BaseModel):
         if not identity:
             raise ValueError("meeting_id, video_id, video_url, or job_id is required")
         return f"transcript:{identity}"
+
+
+class IntelligenceCommand(BaseModel):
+    """Download a transcript that is already in R2 and post derived rows."""
+
+    job_id: str | None = None
+    meeting_id: str
+    transcript_url: str
+    title: str | None = None
+    location_name: str | None = None
+    scheduled_at: str | None = None
+    video_id: str | None = None
+    intelligence_url: str
+
+    def pool_job_id(self) -> str:
+        return self.job_id or f"intelligence:{self.meeting_id}"
 
 
 class CancelCommand(BaseModel):
@@ -755,6 +772,24 @@ async def command_transcript(
     )
     result = await enqueue_and_drain(job)
     asyncio.create_task(_notify_load(reason="heartbeat"), name="load-notify-transcript")
+    return result
+
+
+@app.post("/v1/commands/intelligence", status_code=202)
+async def command_intelligence(
+    body: IntelligenceCommand, _: None = Depends(require_worker_auth)
+) -> dict:
+    if not body.transcript_url.strip() or not body.intelligence_url.strip():
+        raise HTTPException(422, "transcript_url and intelligence_url are required")
+    payload = body.model_dump()
+    payload["job_id"] = body.pool_job_id()
+    job = QueuedJob(
+        job_id=payload["job_id"],
+        load_type=LOAD_TYPE_INTELLIGENCE,
+        payload=payload,
+    )
+    result = await enqueue_and_drain(job)
+    asyncio.create_task(_notify_load(reason="heartbeat"), name="load-notify-intelligence")
     return result
 
 
