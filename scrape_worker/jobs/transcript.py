@@ -656,6 +656,17 @@ def _post_derived_intelligence(
     url = _intelligence_url(payload)
     if not meeting_id or not api_key or not url or not transcript_url:
         return {"intelligence": "skipped"}
+    token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
+    try:
+        post_intelligence(
+            url=url,
+            token=token,
+            worker_id=worker_id,
+            meeting_id=meeting_id,
+            payload={"status": "generating"},
+        )
+    except Exception:
+        log.exception("Could not mark intelligence generation started for %s", meeting_id)
     try:
         pages = download_transcript_pages(transcript_url)
         derived = extract_intelligence(
@@ -668,7 +679,7 @@ def _post_derived_intelligence(
         )
         post_intelligence(
             url=url,
-            token=env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or "",
+            token=token,
             worker_id=worker_id,
             meeting_id=meeting_id,
             payload=derived,

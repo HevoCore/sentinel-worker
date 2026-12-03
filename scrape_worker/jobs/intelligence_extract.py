@@ -94,10 +94,11 @@ Return strict JSON:
   ]
 }
 Rules:
-- Only extract Pre-RFP when a vendor could decide whether to prepare a bid: name the project, jurisdiction, phase, and pricing or timing when stated.
+- Only extract Pre-RFP when a vendor could read the card and decide whether to prepare a bid: name the project or asset, the jurisdiction, the phase, and pricing or timing when stated.
 - Prioritize language that foreshadows a future solicitation: budget requests for named work, CIP items advancing toward council, scope studies, consultant selection to prepare an RFP, "will issue an RFP/RFQ", vendor quotes, or funding that has not yet been bid or awarded.
 - Set attributes.horizon to "soon" for near-term funding, quotes, urgency, or RFP preparation. Set "later" for multi-year CIP drafts with no near-term solicitation.
 - Do not extract citywide capital-plan overviews that only say a plan indicates future procurement.
+- Also extract decisions, motions, votes, action items, hearings, and policy items when evidenced.
 - Set attributes.pre_rfp_stage for pre-solicitation signals (budget, scoping, feasibility, procurement_planning). Do not set it for fee, rate, or tax increases.
 - Set attributes.procurement_phase to "awarded" or "bid_selected" when a vendor was already chosen. Set "change_order", "cooperative_purchase", "authorized_purchase", or "named_implementer" for those closed paths. Those are not Pre-RFP.
 - Quotes must appear verbatim in the transcript. Prefer 2-5 complete sentences. Cap excerpts at 5.
