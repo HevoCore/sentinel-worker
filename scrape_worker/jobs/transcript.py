@@ -647,8 +647,10 @@ def _post_derived_intelligence(
     """Download the R2 transcript, extract, and post derived rows to Command."""
     from jobs.intelligence_extract import (
         download_transcript_pages,
+        embed_passages,
         extract_intelligence,
         post_intelligence,
+        split_passages,
     )
 
     meeting_id = str(payload.get("meeting_id") or "").strip()
@@ -677,6 +679,12 @@ def _post_derived_intelligence(
             session_date=str(payload.get("scheduled_at") or ""),
             api_key=api_key,
         )
+        try:
+            derived["chunks"] = embed_passages(split_passages(pages), api_key=api_key)
+        except Exception:
+            log.exception("Passage index was not built for %s", meeting_id)
+            derived["chunks"] = []
+        pages = []
         post_intelligence(
             url=url,
             token=token,
@@ -687,7 +695,11 @@ def _post_derived_intelligence(
     except Exception as exc:
         log.exception("Intelligence extraction was not posted for %s", meeting_id)
         return {"intelligence": "failed", "intelligence_error": str(exc)[:200]}
-    return {"intelligence": "posted", "intelligence_events": len(derived.get("events") or [])}
+    return {
+        "intelligence": "posted",
+        "intelligence_events": len(derived.get("events") or []),
+        "intelligence_chunks": len(derived.get("chunks") or []),
+    }
 
 
 def run_intelligence_job(payload: dict[str, Any], env: dict[str, str], worker_id: str) -> dict[str, Any]:

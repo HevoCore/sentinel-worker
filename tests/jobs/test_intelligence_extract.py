@@ -10,7 +10,7 @@ SCRAPE_WORKER = Path(__file__).resolve().parents[2] / "scrape_worker"
 if str(SCRAPE_WORKER) not in sys.path:
     sys.path.insert(0, str(SCRAPE_WORKER))
 
-from jobs.intelligence_extract import extract_intelligence
+from jobs.intelligence_extract import embed_passages, extract_intelligence, split_passages
 
 
 class _Message:
@@ -87,3 +87,27 @@ def test_extract_reads_r2_pages_and_does_not_return_the_transcript() -> None:
     assert derived["events"][0]["review_status"] == "accepted"
     assert "transcript" not in derived
     assert set(derived) == {"model", "summary", "events"}
+
+
+def test_passages_overlap_and_do_not_keep_the_pdf() -> None:
+    page = "A" * 1300
+    passages = split_passages([(3, page)])
+    assert len(passages) == 2
+    assert passages[0]["page_number"] == 3
+    assert passages[1]["chunk_index"] == 1
+    assert passages[0]["content"][-200:] == passages[1]["content"][:200]
+
+    class _Vector:
+        def __init__(self, embedding):
+            self.embedding = embedding
+
+    class _Embeddings:
+        def create(self, **kwargs):
+            return type("R", (), {"data": [_Vector([0.2, 0.3]) for _ in kwargs["input"]]})()
+
+    class _EmbedClient:
+        embeddings = _Embeddings()
+
+    embedded = embed_passages(passages[:1], api_key="test", client=_EmbedClient())
+    assert embedded[0]["embedding"] == [0.2, 0.3]
+    assert "transcript" not in embedded[0]

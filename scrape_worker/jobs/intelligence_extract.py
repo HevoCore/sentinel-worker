@@ -19,6 +19,8 @@ log = logging.getLogger(__name__)
 
 HIGH_CONFIDENCE = 75
 MIN_CONFIDENCE = 35
+CHUNK_SIZE = 1200
+CHUNK_OVERLAP = 200
 PRE_RFP_TYPES = {"budget", "procurement", "deadline", "hearing"}
 AWARD_TYPES = {"procurement", "budget", "decision", "motion", "vote", "other"}
 POST_AWARD_PHASES = {
@@ -227,6 +229,59 @@ def page_excerpt(pages: list[tuple[int, str]], *, max_chars: int = 24000) -> str
     return "\n\n".join(parts)
 
 
+def split_passages(pages: list[tuple[int, str]]) -> list[dict[str, Any]]:
+    """Overlapping page passages. The full transcript is not retained."""
+    passages: list[dict[str, Any]] = []
+    index = 0
+    for number, raw in pages:
+        text = str(raw or "")
+        start = 0
+        while start < len(text):
+            end = min(len(text), start + CHUNK_SIZE)
+            piece = text[start:end].strip()
+            if piece:
+                passages.append(
+                    {"chunk_index": index, "page_number": int(number or 1), "content": piece}
+                )
+                index += 1
+            if end >= len(text):
+                break
+            start = end - CHUNK_OVERLAP
+    return passages
+
+
+def embed_passages(
+    passages: list[dict[str, Any]],
+    *,
+    api_key: str,
+    model: str | None = None,
+    client: Any = None,
+) -> list[dict[str, Any]]:
+    """Attach an embedding to each passage. The PDF is not included."""
+    if not passages:
+        return []
+    chosen = (model or os.environ.get("OPENAI_EMBEDDING_MODEL") or "text-embedding-3-small").strip()
+    if client is None:
+        from openai import OpenAI
+
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY is not set")
+        client = OpenAI(api_key=api_key, timeout=90.0)
+    embedded: list[dict[str, Any]] = []
+    step = 32
+    for start in range(0, len(passages), step):
+        batch = passages[start : start + step]
+        response = client.embeddings.create(
+            model=chosen,
+            input=[item["content"] for item in batch],
+            dimensions=1536,
+        )
+        vectors = [item.embedding for item in response.data]
+        for item, vector in zip(batch, vectors):
+            embedded.append({**item, "embedding": vector})
+    return embedded
+
+
 def extract_intelligence(
     pages: list[tuple[int, str]],
     *,
@@ -350,7 +405,7 @@ def post_intelligence(
         "X-Worker-Id": worker_id,
         "Content-Type": "application/json",
     }
-    with httpx.Client(timeout=60.0) as client:
+    with httpx.Client(timeout=120.0) as client:
         response = client.post(url, headers=headers, json=body)
     if response.status_code >= 400:
         raise RuntimeError(
