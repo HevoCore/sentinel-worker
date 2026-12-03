@@ -79,9 +79,13 @@ Return strict JSON:
       "event_type": "decision|motion|vote|action_item|deadline|budget|procurement|hearing|policy|public_comment|other",
       "title": "short title",
       "summary": "1-2 sentences naming the project/topic, dollar amounts when stated, and what action foreshadows a future solicitation",
-      "excerpts": ["verbatim passage with surrounding context"],
+      "excerpts": [
+        "verbatim passage 1 with surrounding context",
+        "verbatim passage 2 if a distinct supporting mention exists"
+      ],
+      "excerpt": "optional alias for the primary passage when excerpts is omitted",
       "page_number": 1,
-      "confidence": 0,
+      "confidence": 0-100,
       "attributes": {
         "amount": null,
         "outcome": null,
@@ -96,14 +100,77 @@ Return strict JSON:
   ]
 }
 Rules:
-- Only extract Pre-RFP when a vendor could read the card and decide whether to prepare a bid: name the project or asset, the jurisdiction, the phase, and pricing or timing when stated.
-- Prioritize language that foreshadows a future solicitation: budget requests for named work, CIP items advancing toward council, scope studies, consultant selection to prepare an RFP, "will issue an RFP/RFQ", vendor quotes, or funding that has not yet been bid or awarded.
-- Set attributes.horizon to "soon" for near-term funding, quotes, urgency, or RFP preparation. Set "later" for multi-year CIP drafts with no near-term solicitation.
-- Do not extract citywide capital-plan overviews that only say a plan indicates future procurement.
+- Only extract Pre-RFP when a vendor could read the card and decide whether to prepare a bid:
+  name the project or asset, the jurisdiction, the phase (funding, quote, RFP prep, CIP recommendation),
+  and pricing or timing when stated. Do not extract vague "maybe someday" capital-plan overviews.
+- Prioritize language that foreshadows a future solicitation: budget requests for named work, draft CIP
+  items advancing toward council, scope/feasibility studies, consultant selection to *prepare* an RFP
+  (not to perform the project work), procurement planning, "will issue an RFP/RFQ", vendor quotes for
+  replacements, end-of-service upgrades, or funding authorization for a project that has not yet been
+  bid or awarded.
+- Set attributes.horizon to "soon" when the body is seeking funds now, has a vendor quote, cites
+  end-of-service/urgency, approved a budget amendment for named work, or is preparing/issuing an RFP.
+  Set "later" for multi-year CIP drafts still in board review with no near-term solicitation.
+- Do NOT extract citywide multi-year capital investment plan briefings, funding-mix talks
+  ("70% cash / 30% debt"), or summaries that only say a plan "indicates future procurement
+  opportunities for various projects." Those are not Pre-RFP.
+- Summaries must be concrete: name the project or line item, amounts/dates if present, and the
+  solicitation-relevant action (funding request, scoping, RFP prep). Avoid vague restatements like
+  "council discussed the capital plan" when specific projects or dollar figures are evidenced.
 - Also extract decisions, motions, votes, action items, hearings, and policy items when evidenced.
-- Set attributes.pre_rfp_stage for pre-solicitation signals (budget, scoping, feasibility, procurement_planning). Do not set it for fee, rate, or tax increases.
-- Set attributes.procurement_phase to "awarded" or "bid_selected" when a vendor was already chosen. Set "change_order", "cooperative_purchase", "authorized_purchase", or "named_implementer" for those closed paths. Those are not Pre-RFP.
-- Quotes must appear verbatim in the transcript. Prefer 2-5 complete sentences. Cap excerpts at 5.
+- Set attributes.pre_rfp_stage when the signal is still pre-solicitation, e.g. "budget", "scoping",
+  "feasibility", "procurement_planning". Do NOT set pre_rfp_stage for user fee/rate/tax increases,
+  parks & recreation program fees, utility rate hikes, millage/levy discussions, sales/use/
+  transactions taxes, or ballot/voter revenue measures — those are budget/policy items, not Pre-RFP
+  opportunities.
+- Set attributes.procurement_phase to "awarded" or "bid_selected" when the body has already chosen a
+  vendor, awarded a bid/contract, authorized a named firm to perform the work, approved a contract
+  with a named vendor (e.g. "approved a contract with Metron … for the purchase of"), or closed
+  bidding (bids received and a winner selected). Those are NOT Pre-RFP.
+- Infer the procurement outcome from the full evidence, not an exact keyword. A completed selection
+  may be expressed as "successful/preferred bidder", "ranked first", a recommended or chosen firm,
+  or an authorized agreement with a named provider for actual services. If an RFP already occurred
+  and a provider was chosen, classify the item as "bid_selected" even when nobody says "awarded".
+  Do not describe that closed procurement as indicating future opportunities for similar services.
+- Set attributes.procurement_phase to "change_order" when the body approves, authorizes, or adopts a
+  change order, contract modification, or contract amendment on an existing award. Those are NOT
+  Pre-RFP — they modify work already under contract.
+- Set attributes.procurement_phase to "cooperative_purchase" when the body authorizes buying from a
+  named vendor under an existing state, DOT, cooperative, Sourcewell, NASPO, or piggyback contract,
+  including phrasing like "purchase … through Sourcewell" (the host solicitation already happened).
+  Those are NOT Pre-RFP.
+- Set attributes.procurement_phase to "authorized_purchase" when the body already authorized or
+  approved the purchase of specific equipment/vehicles as part of an approved CIP / Capital
+  Improvement Plan, under budget, or to replace existing apparatus — that is budget execution, not
+  foreshadowing a future solicitation. CIP *planning* or funding that still anticipates an RFP/RFQ
+  can remain Pre-RFP.
+- Set attributes.procurement_phase to "named_implementer" when a named company is already preparing
+  to work with / partner with an agency to implement a project that is already funded. Those are NOT
+  Pre-RFP — budget funding alone can be Pre-RFP, but a named firm positioned to implement is not an
+  open solicitation signal.
+- Do NOT treat as Pre-RFP / do NOT set pre_rfp_stage for: "award" / "awarded to", "resolution to award",
+  "selected [contractor]", "low bid" / "lowest bid", "acceptance of the low bid", "authorize acceptance
+  of the bid", "notice of award", "enter into a contract with", "approved a contract with [vendor]",
+  approving/authorizing a change order, contract modification/amendment, purchasing under a
+  DOT/state/cooperative contract, authorizing a CIP/under-budget equipment purchase (e.g. rescue boat
+  trailer in an approved Capital Improvement Plan), a named firm "preparing to work with" an agency to
+  implement funded work, authorizing a named company to provide the project services for a stated
+  contract amount, or fee/rate/tax increases (including parks & recreation program fees,
+  sales/use/transactions taxes, and ballot revenue measures).
+- Title by stable project topic (what is being procured/funded), not by speech act or stage.
+  Prefer the same short topic across related mentions (e.g. "Water main replacement on Oak St")
+  instead of "Council discusses RFP timing" or "Budget amendment for water work".
+- Evidence quotes (critical):
+  - Provide "excerpts": 1 to 5 distinct verbatim passages from the transcript that support the claim.
+  - Each passage must be self-contained and detailed: include who spoke or acted, what was authorized
+    or discussed, amounts/dates/project names when present, and enough surrounding sentences so a
+    reader understands the decision without the rest of the transcript.
+  - Prefer 2–5 complete sentences (roughly 200–700 characters) per passage. Never return a fragmentary
+    clause such as "the council gave the utilities commission the authority to approve uh that bond."
+    without the preceding/following discussion that names the bond, purpose, or next steps.
+  - Use multiple excerpts when the transcript covers the same signal in different places (motion,
+    staff briefing, amount discussion, vote). Cap at 5. Do not duplicate near-identical wording.
+  - Quotes must appear verbatim in the provided transcript text (filler words like "uh" may remain).
 - Do not invent facts. If nothing qualifies, return {"events": []}.
 """
 
