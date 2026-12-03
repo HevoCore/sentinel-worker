@@ -229,8 +229,12 @@ class IntelligenceCommand(BaseModel):
     scheduled_at: str | None = None
     video_id: str | None = None
     intelligence_url: str
+    include_passages: bool = False
+    passages_only: bool = False
 
     def pool_job_id(self) -> str:
+        if self.passages_only:
+            return self.job_id or f"passages:{self.meeting_id}"
         return self.job_id or f"intelligence:{self.meeting_id}"
 
 

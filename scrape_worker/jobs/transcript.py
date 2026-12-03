@@ -656,34 +656,46 @@ def _post_derived_intelligence(
     meeting_id = str(payload.get("meeting_id") or "").strip()
     api_key = (env.get("OPENAI_API_KEY") or "").strip()
     url = _intelligence_url(payload)
+    include_passages = bool(payload.get("include_passages"))
+    passages_only = bool(payload.get("passages_only"))
     if not meeting_id or not api_key or not url or not transcript_url:
         return {"intelligence": "skipped"}
     token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
-    try:
-        post_intelligence(
-            url=url,
-            token=token,
-            worker_id=worker_id,
-            meeting_id=meeting_id,
-            payload={"status": "generating"},
-        )
-    except Exception:
-        log.exception("Could not mark intelligence generation started for %s", meeting_id)
+    if not passages_only:
+        try:
+            post_intelligence(
+                url=url,
+                token=token,
+                worker_id=worker_id,
+                meeting_id=meeting_id,
+                payload={"status": "generating"},
+            )
+        except Exception:
+            log.exception("Could not mark intelligence generation started for %s", meeting_id)
     try:
         pages = download_transcript_pages(transcript_url)
-        derived = extract_intelligence(
-            pages=pages,
-            title=str(payload.get("title") or f"YouTube transcript {video_id}"),
-            location_name=str(payload.get("location_name") or ""),
-            meeting_name=str(payload.get("title") or ""),
-            session_date=str(payload.get("scheduled_at") or ""),
-            api_key=api_key,
-        )
-        try:
-            derived["chunks"] = embed_passages(split_passages(pages), api_key=api_key)
-        except Exception:
-            log.exception("Passage index was not built for %s", meeting_id)
-            derived["chunks"] = []
+        if passages_only:
+            derived = {
+                "passages_only": True,
+                "chunks": embed_passages(split_passages(pages), api_key=api_key),
+            }
+        else:
+            derived = extract_intelligence(
+                pages=pages,
+                title=str(payload.get("title") or f"YouTube transcript {video_id}"),
+                location_name=str(payload.get("location_name") or ""),
+                meeting_name=str(payload.get("title") or ""),
+                session_date=str(payload.get("scheduled_at") or ""),
+                api_key=api_key,
+            )
+            if include_passages:
+                try:
+                    derived["chunks"] = embed_passages(split_passages(pages), api_key=api_key)
+                except Exception:
+                    log.exception("Passage index was not built for %s", meeting_id)
+                    derived["chunks"] = []
+            else:
+                derived["chunks"] = []
         pages = []
         post_intelligence(
             url=url,
@@ -699,6 +711,7 @@ def _post_derived_intelligence(
         "intelligence": "posted",
         "intelligence_events": len(derived.get("events") or []),
         "intelligence_chunks": len(derived.get("chunks") or []),
+        "passages_only": passages_only,
     }
 
 
