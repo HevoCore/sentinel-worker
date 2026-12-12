@@ -218,6 +218,20 @@ class TranscriptCommand(BaseModel):
         return f"transcript:{identity}"
 
 
+class LLMRuntimeConfig(BaseModel):
+    """Provider runtime pushed by Command for signal/event extraction."""
+
+    role: str = "primary"
+    provider: str = "openai"
+    model: str = ""
+    base_url: str | None = None
+    api_key: str = ""
+    timeout: float = 90.0
+    max_tokens: int = 2000
+    temperature: float = 0.2
+    reasoning_effort: str = ""
+
+
 class IntelligenceCommand(BaseModel):
     """Download a transcript that is already in R2 and post derived rows."""
 
@@ -231,6 +245,7 @@ class IntelligenceCommand(BaseModel):
     intelligence_url: str
     include_passages: bool = False
     passages_only: bool = False
+    llm: list[LLMRuntimeConfig] = []
 
     def pool_job_id(self) -> str:
         if self.passages_only:

@@ -265,17 +265,137 @@ def review_status(
     return "pending"
 
 
-def _complete(client: Any, *, model: str, temperature: float, system: str, user: str) -> str:
-    response = client.chat.completions.create(
-        model=model,
-        temperature=temperature,
-        response_format={"type": "json_object"},
-        messages=[
+def _complete(
+    client: Any,
+    *,
+    model: str,
+    temperature: float,
+    system: str,
+    user: str,
+    max_tokens: int | None = None,
+    reasoning_effort: str = "",
+) -> str:
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "temperature": temperature,
+        "response_format": {"type": "json_object"},
+        "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-    )
+    }
+    if max_tokens is not None and int(max_tokens) > 0:
+        kwargs["max_tokens"] = int(max_tokens)
+    if (reasoning_effort or "").strip():
+        kwargs["reasoning_effort"] = reasoning_effort.strip()
+    response = client.chat.completions.create(**kwargs)
     return response.choices[0].message.content or "{}"
+
+
+def _openai_client(
+    *,
+    api_key: str,
+    base_url: str | None = None,
+    timeout: float = 90.0,
+) -> Any:
+    from openai import OpenAI
+
+    if not api_key:
+        raise RuntimeError("LLM API key is not set")
+    kwargs: dict[str, Any] = {"api_key": api_key, "timeout": float(timeout or 90.0)}
+    url = (base_url or "").strip().rstrip("/")
+    if url:
+        kwargs["base_url"] = url
+    return OpenAI(**kwargs)
+
+
+def _is_failover_error(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    markers = (
+        "timed out",
+        "timeout",
+        "connection",
+        "401",
+        "403",
+        "429",
+        "500",
+        "502",
+        "503",
+        "504",
+        "rate limit",
+        "overloaded",
+        "temporarily unavailable",
+        "incorrect api key",
+        "invalid api key",
+        "authentication",
+    )
+    return any(m in text for m in markers)
+
+
+def normalize_llm_configs(
+    raw: list[dict[str, Any]] | None,
+    *,
+    env: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Prefer Command-dispatched LLM configs; fall back to worker env keys."""
+    out: list[dict[str, Any]] = []
+    for item in raw or []:
+        if not isinstance(item, dict):
+            continue
+        api_key = str(item.get("api_key") or "").strip()
+        model = str(item.get("model") or "").strip()
+        if not api_key or not model:
+            continue
+        try:
+            timeout = max(10.0, float(item.get("timeout") or 90.0))
+        except (TypeError, ValueError):
+            timeout = 90.0
+        try:
+            max_tokens = max(256, int(item.get("max_tokens") or 2000))
+        except (TypeError, ValueError):
+            max_tokens = 2000
+        try:
+            temperature = min(2.0, max(0.0, float(item.get("temperature") or 0.2)))
+        except (TypeError, ValueError):
+            temperature = 0.2
+        out.append(
+            {
+                "role": str(item.get("role") or "primary"),
+                "provider": str(item.get("provider") or "openai").strip().lower() or "openai",
+                "model": model,
+                "base_url": (str(item.get("base_url") or "").strip().rstrip("/") or None),
+                "api_key": api_key,
+                "timeout": timeout,
+                "max_tokens": max_tokens,
+                "temperature": temperature,
+                "reasoning_effort": str(item.get("reasoning_effort") or "").strip().lower(),
+            }
+        )
+    if out:
+        return out
+    env = env or {}
+    api_key = (env.get("OPENAI_API_KEY") or env.get("CONTENT_LLM_API_KEY") or "").strip()
+    if not api_key:
+        return []
+    model = (
+        env.get("OPENAI_CHAT_MODEL")
+        or env.get("CONTENT_LLM_MODEL")
+        or "gpt-4.1-mini"
+    ).strip()
+    base = (env.get("OPENAI_BASE_URL") or env.get("CONTENT_LLM_BASE_URL") or "").strip().rstrip("/")
+    return [
+        {
+            "role": "primary",
+            "provider": (env.get("CONTENT_LLM_PROVIDER") or "openai").strip().lower() or "openai",
+            "model": model,
+            "base_url": base or None,
+            "api_key": api_key,
+            "timeout": 90.0,
+            "max_tokens": 2000,
+            "temperature": 0.2,
+            "reasoning_effort": "",
+        }
+    ]
 
 
 def page_excerpt(pages: list[tuple[int, str]], *, max_chars: int = 24000) -> str:
@@ -356,33 +476,119 @@ def extract_intelligence(
     location_name: str,
     meeting_name: str,
     session_date: str,
-    api_key: str,
+    api_key: str = "",
     model: str | None = None,
     client: Any = None,
+    llm_configs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Return a summary and events. Raises if the model cannot be called."""
     text = page_excerpt(pages)
     if not text.strip():
         raise ValueError("No transcript text available for intelligence extraction")
-    chosen = (model or os.environ.get("OPENAI_CHAT_MODEL") or "gpt-4.1-mini").strip()
-    if client is None:
-        from openai import OpenAI
 
-        if not api_key:
-            raise RuntimeError("OPENAI_API_KEY is not set")
-        client = OpenAI(api_key=api_key, timeout=90.0)
-    context = (
-        f"Location: {location_name or 'Unknown location'}\n"
-        f"Meeting: {meeting_name or title or 'Meeting'}\n"
-        f"Date: {(session_date or '')[:10]}\n\n"
-        f"Transcript excerpts:\n{text}"
-    )
-    summary_payload = _parse_json(
-        _complete(client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context)
-    )
-    event_payload = _parse_json(
-        _complete(client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context)
-    )
+    configs = list(llm_configs or [])
+    if client is not None:
+        # Test/injected client path keeps the old single-shot behavior.
+        chosen = (model or os.environ.get("OPENAI_CHAT_MODEL") or "gpt-4.1-mini").strip()
+        context = (
+            f"Location: {location_name or 'Unknown location'}\n"
+            f"Meeting: {meeting_name or title or 'Meeting'}\n"
+            f"Date: {(session_date or '')[:10]}\n\n"
+            f"Transcript excerpts:\n{text}"
+        )
+        summary_payload = _parse_json(
+            _complete(client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context)
+        )
+        event_payload = _parse_json(
+            _complete(client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context)
+        )
+        used_model = chosen
+        used_provider = "openai"
+    else:
+        if not configs:
+            configs = normalize_llm_configs(
+                None,
+                env={
+                    "OPENAI_API_KEY": api_key or os.environ.get("OPENAI_API_KEY") or "",
+                    "OPENAI_CHAT_MODEL": model or os.environ.get("OPENAI_CHAT_MODEL") or "",
+                    "CONTENT_LLM_MODEL": os.environ.get("CONTENT_LLM_MODEL") or "",
+                    "CONTENT_LLM_API_KEY": os.environ.get("CONTENT_LLM_API_KEY") or "",
+                    "CONTENT_LLM_PROVIDER": os.environ.get("CONTENT_LLM_PROVIDER") or "",
+                    "CONTENT_LLM_BASE_URL": os.environ.get("CONTENT_LLM_BASE_URL") or "",
+                    "OPENAI_BASE_URL": os.environ.get("OPENAI_BASE_URL") or "",
+                },
+            )
+        if not configs:
+            raise RuntimeError("No LLM API key configured for intelligence extraction")
+
+        context = (
+            f"Location: {location_name or 'Unknown location'}\n"
+            f"Meeting: {meeting_name or title or 'Meeting'}\n"
+            f"Date: {(session_date or '')[:10]}\n\n"
+            f"Transcript excerpts:\n{text}"
+        )
+        last_exc: Exception | None = None
+        summary_payload = None
+        event_payload = None
+        used_model = ""
+        used_provider = "openai"
+        for index, cfg in enumerate(configs):
+            provider = str(cfg.get("provider") or "openai")
+            if provider == "anthropic":
+                last_exc = RuntimeError(
+                    "Anthropic is not supported on the worker OpenAI-compatible client; "
+                    "use an OpenAI/Gemini/Azure OpenAI-compatible profile"
+                )
+                continue
+            try:
+                runtime = _openai_client(
+                    api_key=str(cfg["api_key"]),
+                    base_url=cfg.get("base_url"),
+                    timeout=float(cfg.get("timeout") or 90.0),
+                )
+                model_name = str(cfg.get("model") or "").strip()
+                max_tokens = int(cfg.get("max_tokens") or 2000)
+                effort = str(cfg.get("reasoning_effort") or "").strip()
+                summary_payload = _parse_json(
+                    _complete(
+                        runtime,
+                        model=model_name,
+                        temperature=float(cfg.get("temperature") or 0.2),
+                        system=SUMMARY_SYSTEM,
+                        user=context,
+                        max_tokens=max_tokens,
+                        reasoning_effort=effort,
+                    )
+                )
+                event_payload = _parse_json(
+                    _complete(
+                        runtime,
+                        model=model_name,
+                        temperature=min(0.1, float(cfg.get("temperature") or 0.1)),
+                        system=EVENT_SYSTEM,
+                        user=context,
+                        max_tokens=max_tokens,
+                        reasoning_effort=effort,
+                    )
+                )
+                used_model = model_name
+                used_provider = provider
+                break
+            except Exception as exc:
+                last_exc = exc
+                if index + 1 < len(configs) and _is_failover_error(exc):
+                    log.warning(
+                        "intelligence llm failover from %s/%s model=%s: %s",
+                        cfg.get("role"),
+                        provider,
+                        cfg.get("model"),
+                        exc,
+                    )
+                    continue
+                raise
+        if summary_payload is None or event_payload is None:
+            raise last_exc or RuntimeError("Intelligence extraction failed")
+
     headline = str(summary_payload.get("headline") or f"{meeting_name or title} summary").strip()[:512]
     summary_text = str(summary_payload.get("summary") or "").strip()
     points = summary_payload.get("key_points") or []
@@ -444,7 +650,8 @@ def extract_intelligence(
             }
         )
     return {
-        "model": chosen,
+        "model": used_model,
+        "provider": used_provider,
         "summary": {
             "headline": headline,
             "summary_text": summary_text,

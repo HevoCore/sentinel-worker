@@ -670,16 +670,30 @@ def _post_derived_intelligence(
         download_transcript_pages,
         embed_passages,
         extract_intelligence,
+        normalize_llm_configs,
         post_intelligence,
         split_passages,
     )
 
     meeting_id = str(payload.get("meeting_id") or "").strip()
-    api_key = (env.get("OPENAI_API_KEY") or "").strip()
     url = _intelligence_url(payload)
     include_passages = bool(payload.get("include_passages"))
     passages_only = bool(payload.get("passages_only"))
-    if not meeting_id or not api_key or not url or not transcript_url:
+    llm_configs = normalize_llm_configs(payload.get("llm"), env=env)
+    # Passage embeddings still need an OpenAI-compatible embedding key.
+    embed_key = next(
+        (
+            str(cfg.get("api_key") or "")
+            for cfg in llm_configs
+            if str(cfg.get("provider") or "") in {"", "openai", "azure_openai", "gemini"}
+        ),
+        "",
+    ) or (env.get("OPENAI_API_KEY") or "").strip()
+    if not meeting_id or not url or not transcript_url:
+        return {"intelligence": "skipped"}
+    if passages_only and not embed_key:
+        return {"intelligence": "skipped"}
+    if not passages_only and not llm_configs:
         return {"intelligence": "skipped"}
     token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
     if not passages_only:
@@ -698,7 +712,7 @@ def _post_derived_intelligence(
         if passages_only:
             derived = {
                 "passages_only": True,
-                "chunks": embed_passages(split_passages(pages), api_key=api_key),
+                "chunks": embed_passages(split_passages(pages), api_key=embed_key),
             }
         else:
             derived = extract_intelligence(
@@ -707,11 +721,11 @@ def _post_derived_intelligence(
                 location_name=str(payload.get("location_name") or ""),
                 meeting_name=str(payload.get("title") or ""),
                 session_date=str(payload.get("scheduled_at") or ""),
-                api_key=api_key,
+                llm_configs=llm_configs,
             )
             if include_passages:
                 try:
-                    derived["chunks"] = embed_passages(split_passages(pages), api_key=api_key)
+                    derived["chunks"] = embed_passages(split_passages(pages), api_key=embed_key)
                 except Exception:
                     log.exception("Passage index was not built for %s", meeting_id)
                     derived["chunks"] = []
@@ -733,6 +747,8 @@ def _post_derived_intelligence(
         "intelligence_events": len(derived.get("events") or []),
         "intelligence_chunks": len(derived.get("chunks") or []),
         "passages_only": passages_only,
+        "llm_provider": derived.get("provider"),
+        "llm_model": derived.get("model"),
     }
 
 

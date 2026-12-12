@@ -86,7 +86,7 @@ def test_extract_reads_r2_pages_and_does_not_return_the_transcript() -> None:
     assert derived["summary"]["headline"].startswith("Council prepares")
     assert derived["events"][0]["review_status"] == "accepted"
     assert "transcript" not in derived
-    assert set(derived) == {"model", "summary", "events"}
+    assert set(derived) == {"model", "provider", "summary", "events"}
 
 
 def test_passages_overlap_and_do_not_keep_the_pdf() -> None:
