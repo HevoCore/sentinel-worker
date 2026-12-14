@@ -265,6 +265,15 @@ def review_status(
     return "pending"
 
 
+def _usage_from_response(response: Any) -> tuple[int, int]:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return 0, 0
+    return int(getattr(usage, "prompt_tokens", 0) or 0), int(
+        getattr(usage, "completion_tokens", 0) or 0
+    )
+
+
 def _complete(
     client: Any,
     *,
@@ -274,7 +283,7 @@ def _complete(
     user: str,
     max_tokens: int | None = None,
     reasoning_effort: str = "",
-) -> str:
+) -> tuple[str, int, int]:
     kwargs: dict[str, Any] = {
         "model": model,
         "temperature": temperature,
@@ -289,7 +298,9 @@ def _complete(
     if (reasoning_effort or "").strip():
         kwargs["reasoning_effort"] = reasoning_effort.strip()
     response = client.chat.completions.create(**kwargs)
-    return response.choices[0].message.content or "{}"
+    text = response.choices[0].message.content or "{}"
+    inp, out = _usage_from_response(response)
+    return text, inp, out
 
 
 def _openai_client(
@@ -487,6 +498,9 @@ def extract_intelligence(
         raise ValueError("No transcript text available for intelligence extraction")
 
     configs = list(llm_configs or [])
+    llm_tried: list[dict[str, Any]] = []
+    input_tokens = 0
+    output_tokens = 0
     if client is not None:
         # Test/injected client path keeps the old single-shot behavior.
         chosen = (model or os.environ.get("OPENAI_CHAT_MODEL") or "gpt-4.1-mini").strip()
@@ -496,14 +510,28 @@ def extract_intelligence(
             f"Date: {(session_date or '')[:10]}\n\n"
             f"Transcript excerpts:\n{text}"
         )
-        summary_payload = _parse_json(
-            _complete(client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context)
+        summary_text_raw, s_in, s_out = _complete(
+            client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context
         )
-        event_payload = _parse_json(
-            _complete(client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context)
+        event_text_raw, e_in, e_out = _complete(
+            client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context
         )
+        summary_payload = _parse_json(summary_text_raw)
+        event_payload = _parse_json(event_text_raw)
         used_model = chosen
         used_provider = "openai"
+        input_tokens = s_in + e_in
+        output_tokens = s_out + e_out
+        llm_tried.append(
+            {
+                "role": "primary",
+                "provider": used_provider,
+                "model": used_model,
+                "ok": True,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+            }
+        )
     else:
         if not configs:
             configs = normalize_llm_configs(
@@ -534,10 +562,21 @@ def extract_intelligence(
         used_provider = "openai"
         for index, cfg in enumerate(configs):
             provider = str(cfg.get("provider") or "openai")
+            model_name = str(cfg.get("model") or "").strip()
+            role = str(cfg.get("role") or ("primary" if index == 0 else "secondary"))
             if provider == "anthropic":
                 last_exc = RuntimeError(
                     "Anthropic is not supported on the worker OpenAI-compatible client; "
                     "use an OpenAI/Gemini/Azure OpenAI-compatible profile"
+                )
+                llm_tried.append(
+                    {
+                        "role": role,
+                        "provider": provider,
+                        "model": model_name,
+                        "ok": False,
+                        "error": str(last_exc)[:300],
+                    }
                 )
                 continue
             try:
@@ -546,36 +585,54 @@ def extract_intelligence(
                     base_url=cfg.get("base_url"),
                     timeout=float(cfg.get("timeout") or 90.0),
                 )
-                model_name = str(cfg.get("model") or "").strip()
                 max_tokens = int(cfg.get("max_tokens") or 2000)
                 effort = str(cfg.get("reasoning_effort") or "").strip()
-                summary_payload = _parse_json(
-                    _complete(
-                        runtime,
-                        model=model_name,
-                        temperature=float(cfg.get("temperature") or 0.2),
-                        system=SUMMARY_SYSTEM,
-                        user=context,
-                        max_tokens=max_tokens,
-                        reasoning_effort=effort,
-                    )
+                summary_text_raw, s_in, s_out = _complete(
+                    runtime,
+                    model=model_name,
+                    temperature=float(cfg.get("temperature") or 0.2),
+                    system=SUMMARY_SYSTEM,
+                    user=context,
+                    max_tokens=max_tokens,
+                    reasoning_effort=effort,
                 )
-                event_payload = _parse_json(
-                    _complete(
-                        runtime,
-                        model=model_name,
-                        temperature=min(0.1, float(cfg.get("temperature") or 0.1)),
-                        system=EVENT_SYSTEM,
-                        user=context,
-                        max_tokens=max_tokens,
-                        reasoning_effort=effort,
-                    )
+                event_text_raw, e_in, e_out = _complete(
+                    runtime,
+                    model=model_name,
+                    temperature=min(0.1, float(cfg.get("temperature") or 0.1)),
+                    system=EVENT_SYSTEM,
+                    user=context,
+                    max_tokens=max_tokens,
+                    reasoning_effort=effort,
                 )
+                summary_payload = _parse_json(summary_text_raw)
+                event_payload = _parse_json(event_text_raw)
                 used_model = model_name
                 used_provider = provider
+                input_tokens = s_in + e_in
+                output_tokens = s_out + e_out
+                llm_tried.append(
+                    {
+                        "role": role,
+                        "provider": provider,
+                        "model": model_name,
+                        "ok": True,
+                        "input_tokens": input_tokens,
+                        "output_tokens": output_tokens,
+                    }
+                )
                 break
             except Exception as exc:
                 last_exc = exc
+                llm_tried.append(
+                    {
+                        "role": role,
+                        "provider": provider,
+                        "model": model_name,
+                        "ok": False,
+                        "error": str(exc)[:300],
+                    }
+                )
                 if index + 1 < len(configs) and _is_failover_error(exc):
                     log.warning(
                         "intelligence llm failover from %s/%s model=%s: %s",
@@ -587,7 +644,9 @@ def extract_intelligence(
                     continue
                 raise
         if summary_payload is None or event_payload is None:
-            raise last_exc or RuntimeError("Intelligence extraction failed")
+            err = last_exc or RuntimeError("Intelligence extraction failed")
+            setattr(err, "llm_tried", llm_tried)
+            raise err
 
     headline = str(summary_payload.get("headline") or f"{meeting_name or title} summary").strip()[:512]
     summary_text = str(summary_payload.get("summary") or "").strip()
@@ -652,6 +711,9 @@ def extract_intelligence(
     return {
         "model": used_model,
         "provider": used_provider,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "llm_tried": llm_tried,
         "summary": {
             "headline": headline,
             "summary_text": summary_text,

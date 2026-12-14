@@ -657,6 +657,17 @@ def _intelligence_url(payload: dict[str, Any]) -> str:
     return ""
 
 
+def _keywords_url(payload: dict[str, Any], *, intelligence_url: str = "") -> str:
+    explicit = str(payload.get("keywords_url") or "").strip()
+    if explicit:
+        return explicit
+    intel = (intelligence_url or _intelligence_url(payload)).rstrip("/")
+    suffix = "/v1/workers/intelligence"
+    if intel.endswith(suffix):
+        return intel[: -len(suffix)] + "/v1/workers/watch-keywords"
+    return ""
+
+
 def _post_derived_intelligence(
     payload: dict[str, Any],
     env: dict[str, str],
@@ -674,9 +685,11 @@ def _post_derived_intelligence(
         post_intelligence,
         split_passages,
     )
+    from jobs.keyword_search import search_meeting_keywords
 
     meeting_id = str(payload.get("meeting_id") or "").strip()
     url = _intelligence_url(payload)
+    keywords_url = _keywords_url(payload, intelligence_url=url)
     include_passages = bool(payload.get("include_passages"))
     passages_only = bool(payload.get("passages_only"))
     llm_configs = normalize_llm_configs(payload.get("llm"), env=env)
@@ -730,7 +743,16 @@ def _post_derived_intelligence(
                     log.exception("Passage index was not built for %s", meeting_id)
                     derived["chunks"] = []
             else:
+                # Command only stores chunks when chat requested them.
                 derived["chunks"] = []
+            keyword_result = search_meeting_keywords(
+                pages,
+                keywords_url=keywords_url,
+                token=token,
+                worker_id=worker_id,
+            )
+            derived["keyword_matches"] = keyword_result.get("keyword_matches") or []
+            derived["keyword_error"] = str(keyword_result.get("keyword_error") or "")
         pages = []
         post_intelligence(
             url=url,
@@ -741,11 +763,30 @@ def _post_derived_intelligence(
         )
     except Exception as exc:
         log.exception("Intelligence extraction was not posted for %s", meeting_id)
-        return {"intelligence": "failed", "intelligence_error": str(exc)[:200]}
+        error = str(exc)[:200]
+        tried = getattr(exc, "llm_tried", None)
+        fail_payload: dict[str, Any] = {"status": "failed", "error": error}
+        if isinstance(tried, list) and tried:
+            fail_payload["llm_tried"] = tried
+            last = tried[-1] if isinstance(tried[-1], dict) else {}
+            fail_payload["provider"] = str(last.get("provider") or "")
+            fail_payload["model"] = str(last.get("model") or "")
+        try:
+            post_intelligence(
+                url=url,
+                token=token,
+                worker_id=worker_id,
+                meeting_id=meeting_id,
+                payload=fail_payload,
+            )
+        except Exception:
+            log.exception("Could not mark intelligence generation failed for %s", meeting_id)
+        return {"intelligence": "failed", "intelligence_error": error}
     return {
         "intelligence": "posted",
         "intelligence_events": len(derived.get("events") or []),
         "intelligence_chunks": len(derived.get("chunks") or []),
+        "intelligence_keyword_hits": len(derived.get("keyword_matches") or []),
         "passages_only": passages_only,
         "llm_provider": derived.get("provider"),
         "llm_model": derived.get("model"),

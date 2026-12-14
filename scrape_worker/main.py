@@ -243,6 +243,7 @@ class IntelligenceCommand(BaseModel):
     scheduled_at: str | None = None
     video_id: str | None = None
     intelligence_url: str
+    keywords_url: str | None = None
     include_passages: bool = False
     passages_only: bool = False
     llm: list[LLMRuntimeConfig] = []
