@@ -219,12 +219,27 @@ def _future(text: str) -> bool:
     return any(pat.search(text) for pat in _FUTURE)
 
 
-def _post_award(attributes: dict[str, Any]) -> bool:
+_RFX = r"(?:rfps?|rfqs?|rfis?|rfxs?|ifbs?|itbs?)"
+_AWARDED_RFX = (
+    re.compile(rf"\bawarded\s+(?:the\s+)?{_RFX}\b", re.I),
+    re.compile(rf"\b{_RFX}\b.{{0,80}}\b(?:was|were|been)\s+awarded\b", re.I),
+    re.compile(rf"\baward\s+of\s+(?:the\s+)?{_RFX}\b", re.I),
+    re.compile(rf"\b(?:successful|winning)\s+(?:bidder|proposer|proposal)\b.{{0,80}}\b{_RFX}\b", re.I),
+)
+_PORTFOLIO = re.compile(
+    r"\b(?:citywide|countywide|multi-year)\s+capital\s+(?:investment|improvement)\s+plan\b",
+    re.I,
+)
+
+
+def _post_award(attributes: dict[str, Any], text: str = "") -> bool:
     phase = str(attributes.get("procurement_phase") or attributes.get("pre_rfp_stage") or "").strip().lower()
     if phase in POST_AWARD_PHASES:
         return True
     outcome = str(attributes.get("outcome") or "").strip().lower()
-    return outcome in {"awarded", "award", "selected", "bid_accepted", "change_order"}
+    if outcome in {"awarded", "award", "selected", "bid_accepted", "change_order"}:
+        return True
+    return any(pat.search(text) for pat in _AWARDED_RFX)
 
 
 def _actionable(title: str, summary: str, excerpt: str, attributes: dict[str, Any]) -> bool:
@@ -249,7 +264,10 @@ def review_status(
     attributes: dict[str, Any],
 ) -> str:
     """Same gate as the desktop auto-accept: pre-RFP first, then awards."""
-    post = _post_award(attributes)
+    blob = " ".join(part for part in (title, summary, excerpt) if part)
+    post = _post_award(attributes, blob)
+    if not post and (_FEE.search(blob) or _PORTFOLIO.search(blob)):
+        return "pending"
     if (
         not post
         and _actionable(title, summary, excerpt, attributes)
@@ -274,6 +292,31 @@ def _usage_from_response(response: Any) -> tuple[int, int]:
     )
 
 
+def _parameter_rejected(exc: BaseException) -> bool:
+    """GPT-6 and other reasoning models reject temperature and max_tokens."""
+    return _parameter_rejected_text(str(exc))
+
+
+def _parameter_rejected_text(text: str) -> bool:
+    lowered = (text or "").lower()
+    return any(
+        marker in lowered
+        for marker in (
+            "temperature",
+            "max_tokens",
+            "max_completion_tokens",
+            "unsupported parameter",
+            "unsupported value",
+        )
+    )
+
+
+def _prefers_completion_tokens(model: str) -> bool:
+    """GPT-5 and later reject max_tokens. Older chat models still accept it."""
+    name = (model or "").strip().lower()
+    return name.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
+
+
 def _complete(
     client: Any,
     *,
@@ -284,23 +327,42 @@ def _complete(
     max_tokens: int | None = None,
     reasoning_effort: str = "",
 ) -> tuple[str, int, int]:
-    kwargs: dict[str, Any] = {
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+    base: dict[str, Any] = {
         "model": model,
-        "temperature": temperature,
         "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
+        "messages": messages,
     }
-    if max_tokens is not None and int(max_tokens) > 0:
-        kwargs["max_tokens"] = int(max_tokens)
-    if (reasoning_effort or "").strip():
-        kwargs["reasoning_effort"] = reasoning_effort.strip()
-    response = client.chat.completions.create(**kwargs)
-    text = response.choices[0].message.content or "{}"
-    inp, out = _usage_from_response(response)
-    return text, inp, out
+    effort = (reasoning_effort or "").strip()
+    if effort:
+        base["reasoning_effort"] = effort
+    budget = int(max_tokens) if max_tokens is not None and int(max_tokens) > 0 else 0
+    classic = dict(base)
+    classic["temperature"] = temperature
+    if budget:
+        classic["max_tokens"] = budget
+    modern = dict(base)
+    if budget:
+        modern["max_completion_tokens"] = budget
+    payloads = (modern, classic) if _prefers_completion_tokens(model) else (classic, modern)
+    last_exc: BaseException | None = None
+    for index, payload in enumerate(payloads):
+        try:
+            response = client.chat.completions.create(**payload)
+        except Exception as exc:
+            last_exc = exc
+            if index == 0 and _parameter_rejected(exc):
+                log.warning("LLM rejected temperature/max_tokens for %s; retrying with the other token field", model)
+                continue
+            raise
+        text = response.choices[0].message.content or "{}"
+        inp, out = _usage_from_response(response)
+        return text, inp, out
+    assert last_exc is not None
+    raise last_exc
 
 
 def _openai_client(

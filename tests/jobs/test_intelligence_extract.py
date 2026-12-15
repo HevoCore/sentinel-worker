@@ -10,7 +10,13 @@ SCRAPE_WORKER = Path(__file__).resolve().parents[2] / "scrape_worker"
 if str(SCRAPE_WORKER) not in sys.path:
     sys.path.insert(0, str(SCRAPE_WORKER))
 
-from jobs.intelligence_extract import embed_passages, extract_intelligence, split_passages
+from jobs.intelligence_extract import (
+    _complete,
+    embed_passages,
+    extract_intelligence,
+    review_status,
+    split_passages,
+)
 
 
 class _Message:
@@ -89,6 +95,134 @@ def test_extract_reads_r2_pages_and_does_not_return_the_transcript() -> None:
     assert set(derived) >= {"model", "provider", "summary", "events"}
     assert "input_tokens" in derived
     assert "llm_tried" in derived
+
+
+def test_awarded_rfx_is_an_award_and_fee_hikes_stay_pending() -> None:
+    attrs = {"pre_rfp_stage": "procurement_planning"}
+    status = review_status(
+        "procurement",
+        90,
+        title="Roof replacement",
+        summary="Council awarded the RFP to Acme Roofing.",
+        excerpt="RFP 2026-14 was awarded to Acme Roofing for $480,000.",
+        attributes=attrs,
+    )
+    assert status == "accepted"
+    assert attrs["signal_kind"] == "award"
+    assert "pre_rfp_stage" not in attrs
+    assert (
+        review_status(
+            "budget",
+            90,
+            title="Recreation fees",
+            summary="The board approved a recreation fee increase.",
+            excerpt="",
+            attributes={"pre_rfp_stage": "budget", "amount": "$25"},
+        )
+        == "pending"
+    )
+
+
+def test_gpt6_sends_max_completion_tokens() -> None:
+    calls: list[dict] = []
+
+    class _Completions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            if "max_tokens" in kwargs:
+                raise RuntimeError(
+                    "Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. "
+                    "Use 'max_completion_tokens' instead."
+                )
+            return _Response("{}")
+
+    class _Chat:
+        completions = _Completions()
+
+    class _Client:
+        chat = _Chat()
+
+    text, _inp, _out = _complete(
+        _Client(),
+        model="gpt-6.1-terra",
+        temperature=0.4,
+        system="system",
+        user="user",
+        max_tokens=8192,
+        reasoning_effort="low",
+    )
+    assert text == "{}"
+    assert len(calls) == 1
+    assert calls[0]["max_completion_tokens"] == 8192
+    assert "max_tokens" not in calls[0]
+    assert "temperature" not in calls[0]
+    assert calls[0]["reasoning_effort"] == "low"
+
+
+def test_complete_retries_when_the_model_rejects_temperature() -> None:
+    calls: list[dict] = []
+
+    class _Completions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            if "temperature" in kwargs or "max_tokens" in kwargs:
+                raise RuntimeError(
+                    "Unsupported parameter: 'temperature' is not supported with this model. "
+                    "Use max_completion_tokens instead of max_tokens."
+                )
+            return _Response("{}")
+
+    class _Chat:
+        completions = _Completions()
+
+    class _Client:
+        chat = _Chat()
+
+    text, _inp, _out = _complete(
+        _Client(),
+        model="gpt-4.1-mini",
+        temperature=0.4,
+        system="system",
+        user="user",
+        max_tokens=8192,
+        reasoning_effort="low",
+    )
+    assert text == "{}"
+    assert len(calls) == 2
+    assert "temperature" not in calls[1]
+    assert "max_tokens" not in calls[1]
+    assert calls[1]["max_completion_tokens"] == 8192
+    assert calls[1]["reasoning_effort"] == "low"
+
+
+def test_complete_does_not_retry_an_unknown_model() -> None:
+    calls: list[dict] = []
+
+    class _Completions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            raise RuntimeError("The model 'missing' does not exist")
+
+    class _Chat:
+        completions = _Completions()
+
+    class _Client:
+        chat = _Chat()
+
+    try:
+        _complete(
+            _Client(),
+            model="missing",
+            temperature=0.2,
+            system="system",
+            user="user",
+            max_tokens=2000,
+        )
+    except RuntimeError as exc:
+        assert "does not exist" in str(exc)
+    else:
+        raise AssertionError("expected the unknown-model error")
+    assert len(calls) == 1
 
 
 def test_passages_overlap_and_do_not_keep_the_pdf() -> None:
