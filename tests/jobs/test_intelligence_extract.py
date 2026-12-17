@@ -12,6 +12,7 @@ if str(SCRAPE_WORKER) not in sys.path:
 
 from jobs.intelligence_extract import (
     _complete,
+    collect_references,
     embed_passages,
     extract_intelligence,
     review_status,
@@ -223,6 +224,46 @@ def test_complete_does_not_retry_an_unknown_model() -> None:
     else:
         raise AssertionError("expected the unknown-model error")
     assert len(calls) == 1
+
+
+def test_references_keep_each_facet_from_its_own_passage() -> None:
+    references = collect_references(
+        {
+            "references": [
+                {
+                    "heading": "First mention",
+                    "quote": "Staff first raised the Oak Street water main during the work session.",
+                },
+                {
+                    "heading": "Budget allocation",
+                    "quote": "The council set aside $2 million for the Oak Street water main.",
+                },
+                {
+                    "heading": "Presentation",
+                    "quote": "The engineer presented the Oak Street replacement scope.",
+                },
+            ],
+            "excerpts": ["This neighboring item should not replace the references."],
+        }
+    )
+    assert [item["heading"] for item in references] == [
+        "First mention",
+        "Budget allocation",
+        "Presentation",
+    ]
+    assert references[1]["quote"].startswith("The council set aside $2 million")
+
+    markdown = collect_references(
+        {
+            "excerpts": [
+                "# First mention\n\nStaff first raised the Oak Street water main.",
+                "The council set aside $2 million for the Oak Street water main.",
+            ]
+        }
+    )
+    assert markdown[0]["heading"] == "First mention"
+    assert markdown[0]["quote"] == "Staff first raised the Oak Street water main."
+    assert markdown[1]["heading"] == ""
 
 
 def test_passages_overlap_and_do_not_keep_the_pdf() -> None:

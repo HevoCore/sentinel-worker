@@ -79,11 +79,20 @@ Return strict JSON:
       "event_type": "decision|motion|vote|action_item|deadline|budget|procurement|hearing|policy|public_comment|other",
       "title": "short title",
       "summary": "1-2 sentences naming the project/topic, dollar amounts when stated, and what action foreshadows a future solicitation",
-      "excerpts": [
-        "verbatim passage 1 with surrounding context",
-        "verbatim passage 2 if a distinct supporting mention exists"
+      "references": [
+        {
+          "heading": "First mention",
+          "quote": "verbatim contiguous passage where this signal is first raised"
+        },
+        {
+          "heading": "Budget allocation",
+          "quote": "a different verbatim passage, from another part of the transcript, that states the money for this same signal"
+        }
       ],
-      "excerpt": "optional alias for the primary passage when excerpts is omitted",
+      "excerpts": [
+        "the same quote strings, in the same order, without the headings"
+      ],
+      "excerpt": "optional alias for the first quote when references is omitted",
       "page_number": 1,
       "confidence": 0-100,
       "attributes": {
@@ -160,19 +169,85 @@ Rules:
 - Title by stable project topic (what is being procured/funded), not by speech act or stage.
   Prefer the same short topic across related mentions (e.g. "Water main replacement on Oak St")
   instead of "Council discusses RFP timing" or "Budget amendment for water work".
-- Evidence quotes (critical):
-  - Provide "excerpts": 1 to 5 distinct verbatim passages from the transcript that support the claim.
-  - Each passage must be self-contained and detailed: include who spoke or acted, what was authorized
-    or discussed, amounts/dates/project names when present, and enough surrounding sentences so a
-    reader understands the decision without the rest of the transcript.
-  - Prefer 2–5 complete sentences (roughly 200–700 characters) per passage. Never return a fragmentary
-    clause such as "the council gave the utilities commission the authority to approve uh that bond."
-    without the preceding/following discussion that names the bond, purpose, or next steps.
-  - Use multiple excerpts when the transcript covers the same signal in different places (motion,
-    staff briefing, amount discussion, vote). Cap at 5. Do not duplicate near-identical wording.
-  - Quotes must appear verbatim in the provided transcript text (filler words like "uh" may remain).
+- Evidence references (critical):
+  - Return "references": 1 to 5 objects. Each object is one facet of THIS signal.
+  - Shape: {"heading": "what this passage contributes", "quote": "verbatim passage"}.
+  - The heading names the role of that passage for this signal. Use a specific label such as
+    "First mention", "Budget allocation", "Presentation", "Staff recommendation", "Scope",
+    "Timeline", "Motion", or "Vote". Only include a facet the transcript actually contains.
+    Do not repeat the signal title as the heading, and do not invent a facet to fill the list.
+  - The quote must speak only to that facet of this signal. Name who acted, the project, and any
+    amount or date that facet states. Do not quote a neighboring agenda item. Do not stitch two
+    distant moments into one quote. Each quote is one contiguous verbatim passage.
+  - When the same signal appears in more than one place, take each reference from a different
+    place (the opening mention, the presentation, the budget figure, the motion or vote). Those
+    places may be different pages or chunks. Cap at 5. Drop a passage that repeats another quote.
+  - Prefer 2–5 complete sentences (roughly 200–700 characters) per quote. A fragment such as
+    "the council gave the utilities commission the authority to approve uh that bond" is not
+    enough unless the surrounding sentences name the bond, the purpose, or the next step.
+  - Also set "excerpts" to those quote strings in the same order, without headings.
+  - Every quote must appear verbatim in the provided transcript (filler words like "uh" may remain).
 - Do not invent facts. If nothing qualifies, return {"events": []}.
 """
+
+_MARKDOWN_REFERENCE = re.compile(r"^#+\s*(.+?)\s*\n+([\s\S]+)$")
+_MAX_REFERENCES = 5
+
+
+def _clean_quote(value: Any) -> str:
+    text = " ".join(str(value or "").split()).strip()
+    return text[:2000]
+
+
+def _split_reference(value: Any) -> tuple[str, str]:
+    """A labeled quote, a markdown section, or a plain passage."""
+    if isinstance(value, dict):
+        heading = _clean_quote(value.get("heading") or value.get("label") or "")[:80]
+        quote = _clean_quote(value.get("quote") or value.get("excerpt") or value.get("text") or "")
+        return heading, quote
+    text = str(value or "").strip()
+    match = _MARKDOWN_REFERENCE.match(text)
+    if match:
+        return _clean_quote(match.group(1))[:80], _clean_quote(match.group(2))
+    return "", _clean_quote(value)
+
+
+def collect_references(raw: dict[str, Any]) -> list[dict[str, str]]:
+    """Labeled quotes for one signal, drawn from references, excerpts, or excerpt.
+
+    References win when the model returned them. Each quote is kept once.
+    """
+    collected: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def push(value: Any) -> None:
+        heading, quote = _split_reference(value)
+        if not quote:
+            return
+        key = quote.lower()
+        if key in seen:
+            return
+        seen.add(key)
+        collected.append({"heading": heading, "quote": quote})
+
+    raw_refs = raw.get("references")
+    if isinstance(raw_refs, list) and raw_refs:
+        for item in raw_refs:
+            push(item)
+            if len(collected) >= _MAX_REFERENCES:
+                return collected
+        if collected:
+            return collected
+
+    raw_list = raw.get("excerpts")
+    if isinstance(raw_list, list):
+        for item in raw_list:
+            push(item)
+            if len(collected) >= _MAX_REFERENCES:
+                return collected
+    if not collected:
+        push(raw.get("excerpt"))
+    return collected[:_MAX_REFERENCES]
 
 
 def _parse_json(raw: str) -> dict[str, Any]:
@@ -721,11 +796,8 @@ def extract_intelligence(
         if not isinstance(item, dict):
             continue
         event_title = str(item.get("title") or "").strip()
-        excerpts = item.get("excerpts") if isinstance(item.get("excerpts"), list) else []
-        excerpts = [" ".join(str(part).split()) for part in excerpts if str(part).strip()]
-        if not excerpts and item.get("excerpt"):
-            excerpts = [" ".join(str(item.get("excerpt")).split())]
-        excerpts = [part[:2000] for part in excerpts[:5]]
+        references = collect_references(item)
+        excerpts = [part["quote"] for part in references]
         if not event_title or not excerpts:
             continue
         try:
@@ -738,6 +810,7 @@ def extract_intelligence(
         attributes = item.get("attributes") if isinstance(item.get("attributes"), dict) else {}
         attributes = dict(attributes)
         attributes["excerpts"] = excerpts
+        attributes["references"] = references
         event_type = str(item.get("event_type") or "other").strip().lower().replace(" ", "_").replace("-", "_")
         summary = str(item.get("summary") or event_title).strip()
         status = review_status(
