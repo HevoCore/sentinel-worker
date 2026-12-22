@@ -457,6 +457,88 @@ def _openai_client(
     return OpenAI(**kwargs)
 
 
+def describe_provider_error(exc: BaseException) -> dict[str, str]:
+    """Keep the provider status code and a readable failure message.
+
+    Some provider errors stringify as only ``Error code: 429`` when the response
+    body is empty. The HTTP reason phrase and any response body still describe
+    that failure.
+    """
+    import json
+    from http import HTTPStatus
+
+    text = str(exc).strip()
+    response = getattr(exc, "response", None)
+    status = getattr(exc, "status_code", None)
+    if status is None and response is not None:
+        status = getattr(response, "status_code", None)
+    code = str(status or "").strip()
+
+    if not code:
+        match = re.search(
+            r"(?:error\s*code|status\s*code)\s*[:=]?\s*([1-5]\d{2})\b",
+            text,
+            re.IGNORECASE,
+        )
+        if match:
+            code = match.group(1)
+
+    code_only = bool(
+        re.fullmatch(
+            r"(?:error\s*code|status\s*code)\s*[:=]?\s*[1-5]\d{2}",
+            text,
+            re.IGNORECASE,
+        )
+    )
+    details: list[str] = []
+    body = getattr(exc, "body", None)
+    if isinstance(body, dict):
+        error_body = body.get("error")
+        if isinstance(error_body, dict) and error_body.get("message"):
+            details.append(str(error_body["message"]).strip())
+        elif isinstance(error_body, str) and error_body.strip():
+            details.append(error_body.strip())
+        elif body.get("message"):
+            details.append(str(body["message"]).strip())
+        elif body:
+            details.append(json.dumps(body, ensure_ascii=False))
+    elif isinstance(body, list) and body:
+        details.append(json.dumps(body, ensure_ascii=False))
+    elif isinstance(body, str) and body.strip():
+        details.append(body.strip())
+
+    if not details and response is not None:
+        try:
+            content = response.text.strip()
+        except Exception:
+            content = ""
+        if content:
+            details.append(content)
+
+    if code_only or not text:
+        message = " - ".join(dict.fromkeys(part for part in details if part))
+        if not message and code.isdigit():
+            try:
+                message = HTTPStatus(int(code)).phrase
+            except ValueError:
+                message = ""
+        if not message and response is not None:
+            message = str(getattr(response, "reason_phrase", "") or "").strip()
+    else:
+        message = text
+
+    error = text
+    if code_only and message:
+        error = f"{text} - {message}"
+    elif not error:
+        error = message
+    return {
+        "error": error[:2000],
+        "error_code": code,
+        "error_message": (message or error)[:2000],
+    }
+
+
 def _is_failover_error(exc: BaseException) -> bool:
     text = str(exc).lower()
     markers = (
@@ -761,15 +843,16 @@ def extract_intelligence(
                 break
             except Exception as exc:
                 last_exc = exc
+                described = describe_provider_error(exc)
                 llm_tried.append(
                     {
                         "role": role,
                         "provider": provider,
                         "model": model_name,
                         "ok": False,
-                        "error": str(exc)[:2000],
-                        "error_code": str(getattr(exc, "status_code", "") or ""),
-                        "error_message": str(exc)[:2000],
+                        "error": described["error"][:2000],
+                        "error_code": described["error_code"],
+                        "error_message": described["error_message"][:2000],
                     }
                 )
                 if index + 1 < len(configs) and _is_failover_error(exc):
@@ -778,9 +861,10 @@ def extract_intelligence(
                         cfg.get("role"),
                         provider,
                         cfg.get("model"),
-                        exc,
+                        described["error"],
                     )
                     continue
+                setattr(exc, "llm_tried", llm_tried)
                 raise
         if summary_payload is None or event_payload is None:
             err = last_exc or RuntimeError("Intelligence extraction failed")

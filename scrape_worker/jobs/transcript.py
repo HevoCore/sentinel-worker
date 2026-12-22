@@ -763,10 +763,17 @@ def _post_derived_intelligence(
         )
     except Exception as exc:
         log.exception("Intelligence extraction was not posted for %s", meeting_id)
-        error = str(exc)[:2000]
-        status_code = getattr(exc, "status_code", None)
+        from jobs.intelligence_extract import describe_provider_error
+
+        described = describe_provider_error(exc)
+        error = described["error"][:2000]
+        status_code = described["error_code"] or getattr(exc, "status_code", None)
         tried = getattr(exc, "llm_tried", None)
-        fail_payload: dict[str, Any] = {"status": "failed", "error": error}
+        fail_payload: dict[str, Any] = {
+            "status": "failed",
+            "error": error,
+            "error_message": described["error_message"][:2000],
+        }
         if status_code:
             fail_payload["error_code"] = str(status_code)
         if isinstance(tried, list) and tried:
