@@ -763,9 +763,12 @@ def _post_derived_intelligence(
         )
     except Exception as exc:
         log.exception("Intelligence extraction was not posted for %s", meeting_id)
-        error = str(exc)[:200]
+        error = str(exc)[:2000]
+        status_code = getattr(exc, "status_code", None)
         tried = getattr(exc, "llm_tried", None)
         fail_payload: dict[str, Any] = {"status": "failed", "error": error}
+        if status_code:
+            fail_payload["error_code"] = str(status_code)
         if isinstance(tried, list) and tried:
             fail_payload["llm_tried"] = tried
             last = tried[-1] if isinstance(tried[-1], dict) else {}

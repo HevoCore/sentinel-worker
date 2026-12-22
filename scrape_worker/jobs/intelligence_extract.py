@@ -767,7 +767,9 @@ def extract_intelligence(
                         "provider": provider,
                         "model": model_name,
                         "ok": False,
-                        "error": str(exc)[:300],
+                        "error": str(exc)[:2000],
+                        "error_code": str(getattr(exc, "status_code", "") or ""),
+                        "error_message": str(exc)[:2000],
                     }
                 )
                 if index + 1 < len(configs) and _is_failover_error(exc):
