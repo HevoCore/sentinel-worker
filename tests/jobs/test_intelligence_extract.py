@@ -226,6 +226,68 @@ def test_complete_does_not_retry_an_unknown_model() -> None:
     assert len(calls) == 1
 
 
+def test_payment_required_on_primary_falls_back_to_secondary(monkeypatch) -> None:
+    from jobs import intelligence_extract
+
+    calls: list[str] = []
+
+    class PaymentRequired(Exception):
+        status_code = 402
+
+    class _FailingCompletions:
+        def create(self, **kwargs):
+            calls.append("primary")
+            raise PaymentRequired("Error code: 402")
+
+    class _FailingClient:
+        class chat:
+            completions = _FailingCompletions()
+
+    def fake_client(*, api_key, base_url=None, timeout=90.0):
+        if api_key == "primary-key":
+            return _FailingClient()
+        calls.append(f"secondary:{base_url}")
+        return _Client()
+
+    monkeypatch.setattr(intelligence_extract, "_openai_client", fake_client)
+    assert intelligence_extract._is_failover_error(PaymentRequired("Error code: 402"))
+
+    derived = extract_intelligence(
+        pages=[(1, "The council will issue an RFP for the Oak Street water main.")],
+        title="Council",
+        location_name="Austin, TX",
+        meeting_name="Council",
+        session_date="2026-12-21",
+        llm_configs=[
+            {
+                "role": "primary",
+                "provider": "openai",
+                "model": "gpt-6.1-terra",
+                "api_key": "primary-key",
+            },
+            {
+                "role": "secondary",
+                "provider": "gemini",
+                "model": "gemini-3.8-flash",
+                "api_key": "secondary-key",
+            },
+        ],
+    )
+    assert derived["provider"] == "gemini"
+    assert derived["model"] == "gemini-3.8-flash"
+    assert [item["ok"] for item in derived["llm_tried"]] == [False, True]
+    assert derived["llm_tried"][0]["error_code"] == "402"
+    assert derived["llm_tried"][0]["error_message"] == "Payment Required"
+    assert derived["llm_tried"][0]["failover"] == "occurred"
+    assert derived["llm_tried"][0]["provider"] == "openai"
+    assert derived["llm_tried"][0]["model"] == "gpt-6.1-terra"
+    assert derived["llm_tried"][1]["status_code"] == "200"
+    assert derived["llm_tried"][1]["status_message"] == "OK"
+    assert derived["llm_tried"][1]["provider"] == "gemini"
+    assert derived["llm_tried"][1]["model"] == "gemini-3.8-flash"
+    assert "secondary:https://generativelanguage.googleapis.com/v1beta/openai" in calls
+
+
 def test_references_keep_each_facet_from_its_own_passage() -> None:
     references = collect_references(
         {

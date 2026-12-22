@@ -754,6 +754,15 @@ def _post_derived_intelligence(
             derived["keyword_matches"] = keyword_result.get("keyword_matches") or []
             derived["keyword_error"] = str(keyword_result.get("keyword_error") or "")
         pages = []
+        derived["llm_configured"] = [
+            {
+                "role": str(cfg.get("role") or ("primary" if index == 0 else "secondary")),
+                "provider": str(cfg.get("provider") or ""),
+                "model": str(cfg.get("model") or ""),
+                "position": index + 1,
+            }
+            for index, cfg in enumerate(llm_configs)
+        ]
         post_intelligence(
             url=url,
             token=token,
@@ -776,6 +785,34 @@ def _post_derived_intelligence(
         }
         if status_code:
             fail_payload["error_code"] = str(status_code)
+        if not (isinstance(tried, list) and tried):
+            tried = [
+                {
+                    "role": str(cfg.get("role") or ("primary" if index == 0 else "secondary")),
+                    "provider": str(cfg.get("provider") or ""),
+                    "model": str(cfg.get("model") or ""),
+                    "position": index + 1,
+                    "ok": False,
+                    "called": False,
+                    "error": error,
+                    "error_code": str(status_code or ""),
+                    "error_message": described["error_message"][:2000],
+                    "status_code": str(status_code or ""),
+                    "status_message": described["error_message"][:2000],
+                    "failover": "skipped",
+                    "failover_reason": "The run failed before this provider was called.",
+                }
+                for index, cfg in enumerate(llm_configs)
+            ]
+        fail_payload["llm_configured"] = [
+            {
+                "role": str(cfg.get("role") or ("primary" if index == 0 else "secondary")),
+                "provider": str(cfg.get("provider") or ""),
+                "model": str(cfg.get("model") or ""),
+                "position": index + 1,
+            }
+            for index, cfg in enumerate(llm_configs)
+        ]
         if isinstance(tried, list) and tried:
             fail_payload["llm_tried"] = tried
             last = tried[-1] if isinstance(tried[-1], dict) else {}

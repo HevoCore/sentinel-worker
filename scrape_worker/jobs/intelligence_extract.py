@@ -546,7 +546,9 @@ def _is_failover_error(exc: BaseException) -> bool:
         "timeout",
         "connection",
         "401",
+        "402",
         "403",
+        "404",
         "429",
         "500",
         "502",
@@ -558,8 +560,22 @@ def _is_failover_error(exc: BaseException) -> bool:
         "incorrect api key",
         "invalid api key",
         "authentication",
+        "payment required",
+        "insufficient_quota",
+        "quota",
+        "billing",
     )
-    return any(m in text for m in markers)
+    if any(m in text for m in markers):
+        return True
+    status = getattr(exc, "status_code", None)
+    response = getattr(exc, "response", None)
+    if status is None and response is not None:
+        status = getattr(response, "status_code", None)
+    try:
+        code = int(status) if status is not None else None
+    except (TypeError, ValueError):
+        code = None
+    return code in {401, 402, 403, 404, 429, 500, 502, 503, 504}
 
 
 def normalize_llm_configs(
@@ -593,7 +609,14 @@ def normalize_llm_configs(
                 "role": str(item.get("role") or "primary"),
                 "provider": str(item.get("provider") or "openai").strip().lower() or "openai",
                 "model": model,
-                "base_url": (str(item.get("base_url") or "").strip().rstrip("/") or None),
+                "base_url": (
+                    str(item.get("base_url") or "").strip().rstrip("/")
+                    or (
+                        "https://generativelanguage.googleapis.com/v1beta/openai"
+                        if str(item.get("provider") or "").strip().lower() == "gemini"
+                        else None
+                    )
+                ),
                 "api_key": api_key,
                 "timeout": timeout,
                 "max_tokens": max_tokens,
@@ -747,6 +770,10 @@ def extract_intelligence(
                 "provider": used_provider,
                 "model": used_model,
                 "ok": True,
+                "status_code": "200",
+                "status_message": "OK",
+                "failover": "not_needed",
+                "failover_reason": "Provider 1 succeeded, so failover was not needed.",
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
             }
@@ -788,20 +815,35 @@ def extract_intelligence(
                     "Anthropic is not supported on the worker OpenAI-compatible client; "
                     "use an OpenAI/Gemini/Azure OpenAI-compatible profile"
                 )
+                has_next = index + 1 < len(configs)
                 llm_tried.append(
                     {
                         "role": role,
                         "provider": provider,
                         "model": model_name,
+                        "position": index + 1,
                         "ok": False,
-                        "error": str(last_exc)[:300],
+                        "error": str(last_exc)[:2000],
+                        "error_code": "",
+                        "error_message": str(last_exc)[:2000],
+                        "status_code": "",
+                        "status_message": str(last_exc)[:2000],
+                        "failover": "occurred" if has_next else "skipped",
+                        "failover_reason": (
+                            "The next configured provider was tried."
+                            if has_next
+                            else "No further provider is configured."
+                        ),
                     }
                 )
                 continue
             try:
+                provider_base_url = cfg.get("base_url")
+                if not provider_base_url and provider == "gemini":
+                    provider_base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
                 runtime = _openai_client(
                     api_key=str(cfg["api_key"]),
-                    base_url=cfg.get("base_url"),
+                    base_url=provider_base_url,
                     timeout=float(cfg.get("timeout") or 90.0),
                 )
                 max_tokens = int(cfg.get("max_tokens") or 2000)
@@ -835,7 +877,14 @@ def extract_intelligence(
                         "role": role,
                         "provider": provider,
                         "model": model_name,
+                        "position": index + 1,
                         "ok": True,
+                        "status_code": "200",
+                        "status_message": "OK",
+                        "failover": "not_needed",
+                        "failover_reason": (
+                            f"Provider {index + 1} succeeded, so failover was not needed."
+                        ),
                         "input_tokens": input_tokens,
                         "output_tokens": output_tokens,
                     }
@@ -844,18 +893,34 @@ def extract_intelligence(
             except Exception as exc:
                 last_exc = exc
                 described = describe_provider_error(exc)
+                has_next = index + 1 < len(configs)
+                can_failover = has_next and _is_failover_error(exc)
+                if can_failover:
+                    failover = "occurred"
+                    failover_reason = "The next configured provider was tried."
+                elif not has_next:
+                    failover = "skipped"
+                    failover_reason = "No further provider is configured."
+                else:
+                    failover = "skipped"
+                    failover_reason = "This failure did not qualify for failover to the next provider."
                 llm_tried.append(
                     {
                         "role": role,
                         "provider": provider,
                         "model": model_name,
+                        "position": index + 1,
                         "ok": False,
                         "error": described["error"][:2000],
                         "error_code": described["error_code"],
                         "error_message": described["error_message"][:2000],
+                        "status_code": described["error_code"],
+                        "status_message": described["error_message"][:2000],
+                        "failover": failover,
+                        "failover_reason": failover_reason,
                     }
                 )
-                if index + 1 < len(configs) and _is_failover_error(exc):
+                if can_failover:
                     log.warning(
                         "intelligence llm failover from %s/%s model=%s: %s",
                         cfg.get("role"),
