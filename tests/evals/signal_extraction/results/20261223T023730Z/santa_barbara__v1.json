@@ -1,0 +1,505 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 13792,
+ "output_tokens": 4809,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 13792,
+   "output_tokens": 4809
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Cabrillo rail bridge and Los Patos underpass replacements",
+    "summary": "Santa Barbara approved a fiscal 2027 budget amendment allocating funds to the Cabrillo Boulevard–Union Pacific railroad bridge project. The consent item also identified increased grant funding and a design contract for the bridge and Los Patos underpass replacements; no amount or future solicitation date was stated.",
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso"
+     },
+     {
+      "heading": "Budget allocation",
+      "quote": "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific"
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso",
+     "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 6,
+    "confidence": 85,
+    "attributes": {
+     "amount": null,
+     "outcome": "Budget amendment approved on consent",
+     "deadline": null,
+     "actor": "Santa Barbara City Council",
+     "agency": "City of Santa Barbara",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "Coastal Zone Adaptation Plan contract",
+    "summary": "Santa Barbara approved a consent item described as a contract amendment with Stantec Consulting Services for the Coastal Zone Adaptation Plan. The excerpt does not state the amendment's scope or amount.",
+    "references": [
+     {
+      "heading": "Contract amendment",
+      "quote": "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 7,
+    "confidence": 88,
+    "attributes": {
+     "amount": null,
+     "outcome": "Approved on consent",
+     "deadline": null,
+     "actor": "Santa Barbara City Council",
+     "agency": "City of Santa Barbara",
+     "pre_rfp_stage": null,
+     "procurement_phase": "change_order",
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "Santa Barbara Airport food and beverage concession",
+    "summary": "The council approved a lease for nonexclusive food and beverage concession services at Santa Barbara Airport. The stated term is five years with an option to extend for another five years; the transcript's rendering of the concessionaire's name is unclear.",
+    "references": [
+     {
+      "heading": "Concession agreement",
+      "quote": "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 7,
+    "confidence": 85,
+    "attributes": {
+     "amount": null,
+     "outcome": "Lease approved on consent",
+     "deadline": null,
+     "actor": "Santa Barbara City Council",
+     "agency": "Santa Barbara Airport",
+     "pre_rfp_stage": null,
+     "procurement_phase": "awarded",
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "budget",
+    "title": "César Chávez street-renaming business assistance",
+    "summary": "Santa Barbara approved a small-business assistance program for direct costs associated with the César Chávez street renaming and increased fiscal 2027 appropriations by $150,000 in emergency funds.",
+    "references": [
+     {
+      "heading": "Program and budget",
+      "quote": "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 8,
+    "confidence": 96,
+    "attributes": {
+     "amount": 150000,
+     "outcome": "Program and appropriation approved on consent",
+     "deadline": null,
+     "actor": "Santa Barbara City Council",
+     "agency": "City of Santa Barbara",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "Employee classification and salary adjustments",
+    "summary": "Santa Barbara approved position reclassifications and title changes, as well as negotiated salary adjustments, effective January 9, 2027.",
+    "references": [
+     {
+      "heading": "Classification changes",
+      "quote": "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027."
+     },
+     {
+      "heading": "Salary adjustments",
+      "quote": "24:13 Enmienda a la resolución de control salarial de puestos 202616. 24:27 Para implementar la recomendación de ajustes salariales negociados. El Consejo adopta una resolución del Consejo de la Ciudad de Santa Bárbara, resolución 202616, resolución de control 24:36 salarial para el año fiscal 2027 para enmendar los salarios establecidos para los puestos que se enumeran con vigencia a partir del 9 de enero de 2027."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027.",
+     "24:13 Enmienda a la resolución de control salarial de puestos 202616. 24:27 Para implementar la recomendación de ajustes salariales negociados. El Consejo adopta una resolución del Consejo de la Ciudad de Santa Bárbara, resolución 202616, resolución de control 24:36 salarial para el año fiscal 2027 para enmendar los salarios establecidos para los puestos que se enumeran con vigencia a partir del 9 de enero de 2027.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 7,
+    "confidence": 94,
+    "attributes": {
+     "amount": null,
+     "outcome": "Approved on consent",
+     "deadline": "2027-01-09",
+     "actor": "Santa Barbara City Council",
+     "agency": "City of Santa Barbara",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "2027 council meeting calendar",
+    "summary": "The council approved its consent calendar with a change specifying a special meeting on January 12, 2027, at 2:30 p.m. solely for council-member swearing-in.",
+    "references": [
+     {
+      "heading": "Calendar change",
+      "quote": "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde."
+     },
+     {
+      "heading": "Motion",
+      "quote": "27:51 Muchas gracias, señor alcalde. Tenemos una moción para que todos los puntos del orden del día, excepto los puntos 12 y 13, se incluyan en el calendario de 27:59 asuntos por consentimiento. Moción presentada por el concejal Jordan y secundada por el concejal Hartman. y simplemente solo para asegurarme de que incluye el 28:07 idioma que mencioné el cambio al punto 18."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "excerpts": [
+     "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde.",
+     "27:51 Muchas gracias, señor alcalde. Tenemos una moción para que todos los puntos del orden del día, excepto los puntos 12 y 13, se incluyan en el calendario de 27:59 asuntos por consentimiento. Moción presentada por el concejal Jordan y secundada por el concejal Hartman. y simplemente solo para asegurarme de que incluye el 28:07 idioma que mencioné el cambio al punto 18.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "page_number": 6,
+    "confidence": 94,
+    "attributes": {
+     "amount": null,
+     "outcome": "Calendar change approved on consent",
+     "deadline": "2027-01-12 14:30",
+     "actor": "Santa Barbara City Council",
+     "agency": "City of Santa Barbara",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Santa Barbara council honors retiring fire chief and unanimously approves consent calendar excluding two items.",
+  "summary_text": "The council recognized the fire chief, who is scheduled to retire on December 26, 2026, after nearly 34 years of service. A proclamation highlighted his emergency-response leadership, vegetation-management work and transition of fire communications to a regional center.\n\nThe council unanimously approved the consent calendar except for items 12 and 13, which were to be taken up after public comment. The approved calendar included funding for a small-business assistance program and a change to the 2027 meeting schedule.\n\nThe transcript gives inconsistent versions of the chief’s name and states 2020 at the meeting opening, although the meeting information and later references indicate 2026.",
+  "key_points": [
+   "The fire chief joined the department in 1993 and was appointed chief on March 27, 2021, according to the proclamation.",
+   "The consent calendar passed unanimously, with items 12 and 13 held for later consideration.",
+   "The calendar included $150,000 in emergency funds for small businesses’ direct costs related to the César Chávez street-name change.",
+   "The January 12, 2027, council meeting was designated a special meeting for council-member swearing-in, beginning at 2:30 p.m.",
+   "Classification and negotiated salary changes listed on the consent calendar were to take effect January 9, 2027.",
+   "Public comment was scheduled for two minutes per speaker."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Cabrillo rail bridge and Los Patos underpass replacements",
+   "summary": "Santa Barbara approved a fiscal 2027 budget amendment allocating funds to the Cabrillo Boulevard–Union Pacific railroad bridge project. The consent item also identified increased grant funding and a design contract for the bridge and Los Patos underpass replacements; no amount or future solicitation date was stated.",
+   "excerpt": "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso",
+   "excerpts": [
+    "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso",
+    "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 85,
+   "attributes": {
+    "amount": null,
+    "outcome": "Budget amendment approved on consent",
+    "deadline": null,
+    "actor": "Santa Barbara City Council",
+    "agency": "City of Santa Barbara",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso",
+     "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso"
+     },
+     {
+      "heading": "Budget allocation",
+      "quote": "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific"
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "22bbd2f52c9500c890fdfe9c5f52107f82916970593870ed53d41eb88817ac4d"
+  },
+  {
+   "event_type": "decision",
+   "title": "Coastal Zone Adaptation Plan contract",
+   "summary": "Santa Barbara approved a consent item described as a contract amendment with Stantec Consulting Services for the Coastal Zone Adaptation Plan. The excerpt does not state the amendment's scope or amount.",
+   "excerpt": "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+   "excerpts": [
+    "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 88,
+   "attributes": {
+    "amount": null,
+    "outcome": "Approved on consent",
+    "deadline": null,
+    "actor": "Santa Barbara City Council",
+    "agency": "City of Santa Barbara",
+    "procurement_phase": "change_order",
+    "horizon": null,
+    "excerpts": [
+     "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "Contract amendment",
+      "quote": "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55",
+    "signal_kind": "award"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "ab6bdacee553d631092dc036cceb4e560dc8448cf3052aefbb843127ce5ad7dc"
+  },
+  {
+   "event_type": "decision",
+   "title": "Santa Barbara Airport food and beverage concession",
+   "summary": "The council approved a lease for nonexclusive food and beverage concession services at Santa Barbara Airport. The stated term is five years with an option to extend for another five years; the transcript's rendering of the concessionaire's name is unclear.",
+   "excerpt": "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio.",
+   "excerpts": [
+    "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio.",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 85,
+   "attributes": {
+    "amount": null,
+    "outcome": "Lease approved on consent",
+    "deadline": null,
+    "actor": "Santa Barbara City Council",
+    "agency": "Santa Barbara Airport",
+    "procurement_phase": "awarded",
+    "horizon": null,
+    "excerpts": [
+     "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "Concession agreement",
+      "quote": "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55",
+    "signal_kind": "award"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "5167a6f62e578ec7cff3f8432ca55911384e0603cb2c0795b101d35e54419568"
+  },
+  {
+   "event_type": "budget",
+   "title": "César Chávez street-renaming business assistance",
+   "summary": "Santa Barbara approved a small-business assistance program for direct costs associated with the César Chávez street renaming and increased fiscal 2027 appropriations by $150,000 in emergency funds.",
+   "excerpt": "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+   "excerpts": [
+    "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 96,
+   "attributes": {
+    "amount": 150000,
+    "outcome": "Program and appropriation approved on consent",
+    "deadline": null,
+    "actor": "Santa Barbara City Council",
+    "agency": "City of Santa Barbara",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "Program and budget",
+      "quote": "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "8a322dfd9bca7ac44484ab4156d3da6e2c76c7a287a073096ba945cbbcc90d1a"
+  },
+  {
+   "event_type": "decision",
+   "title": "Employee classification and salary adjustments",
+   "summary": "Santa Barbara approved position reclassifications and title changes, as well as negotiated salary adjustments, effective January 9, 2027.",
+   "excerpt": "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027.",
+   "excerpts": [
+    "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027.",
+    "24:13 Enmienda a la resolución de control salarial de puestos 202616. 24:27 Para implementar la recomendación de ajustes salariales negociados. El Consejo adopta una resolución del Consejo de la Ciudad de Santa Bárbara, resolución 202616, resolución de control 24:36 salarial para el año fiscal 2027 para enmendar los salarios establecidos para los puestos que se enumeran con vigencia a partir del 9 de enero de 2027.",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 94,
+   "attributes": {
+    "amount": null,
+    "outcome": "Approved on consent",
+    "deadline": "2027-01-09",
+    "actor": "Santa Barbara City Council",
+    "agency": "City of Santa Barbara",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027.",
+     "24:13 Enmienda a la resolución de control salarial de puestos 202616. 24:27 Para implementar la recomendación de ajustes salariales negociados. El Consejo adopta una resolución del Consejo de la Ciudad de Santa Bárbara, resolución 202616, resolución de control 24:36 salarial para el año fiscal 2027 para enmendar los salarios establecidos para los puestos que se enumeran con vigencia a partir del 9 de enero de 2027.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "Classification changes",
+      "quote": "Punto 6, clasificación y compensación. 23:34 Recomendaciones para el estudio de fase uno. Resolución. Recomendación. 23:40 El Consejo aprueba mediante la simple lectura del título resolución del Consejo de la ciudad de Santa Bárbara por la que se aprueba la posición adjunta reclasificaciones y cambios de 23:48 título con el fin de reestructurar los cambios de clasificación. Se modifica la resolución salarial número 202616 para los puestos autorizados para el año 23:56 fiscal 2027. Los cambios entrarán en vigor el 9 de enero de 2027."
+     },
+     {
+      "heading": "Salary adjustments",
+      "quote": "24:13 Enmienda a la resolución de control salarial de puestos 202616. 24:27 Para implementar la recomendación de ajustes salariales negociados. El Consejo adopta una resolución del Consejo de la Ciudad de Santa Bárbara, resolución 202616, resolución de control 24:36 salarial para el año fiscal 2027 para enmendar los salarios establecidos para los puestos que se enumeran con vigencia a partir del 9 de enero de 2027."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "45912224170a4bfe04577b6800c6cce2589f2d1abeb677507578de8407454f2b"
+  },
+  {
+   "event_type": "decision",
+   "title": "2027 council meeting calendar",
+   "summary": "The council approved its consent calendar with a change specifying a special meeting on January 12, 2027, at 2:30 p.m. solely for council-member swearing-in.",
+   "excerpt": "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde.",
+   "excerpts": [
+    "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde.",
+    "27:51 Muchas gracias, señor alcalde. Tenemos una moción para que todos los puntos del orden del día, excepto los puntos 12 y 13, se incluyan en el calendario de 27:59 asuntos por consentimiento. Moción presentada por el concejal Jordan y secundada por el concejal Hartman. y simplemente solo para asegurarme de que incluye el 28:07 idioma que mencioné el cambio al punto 18.",
+    "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+   ],
+   "page_number": 1,
+   "confidence": 94,
+   "attributes": {
+    "amount": null,
+    "outcome": "Calendar change approved on consent",
+    "deadline": "2027-01-12 14:30",
+    "actor": "Santa Barbara City Council",
+    "agency": "City of Santa Barbara",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde.",
+     "27:51 Muchas gracias, señor alcalde. Tenemos una moción para que todos los puntos del orden del día, excepto los puntos 12 y 13, se incluyan en el calendario de 27:59 asuntos por consentimiento. Moción presentada por el concejal Jordan y secundada por el concejal Hartman. y simplemente solo para asegurarme de que incluye el 28:07 idioma que mencioné el cambio al punto 18.",
+     "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+    ],
+    "references": [
+     {
+      "heading": "Calendar change",
+      "quote": "Y el segundo cambio se refiere al punto 18, que es el 22:05 calendario de reuniones del consejo para 2027. Como parte de nuestra inclusión, el calendario de reuniones del Consejo para el próximo año indica que el 12 de 22:13 enero será una reunión especial solo para la toma de posesión de los miembros del Consejo y comenzará a las 2:30 de la tarde."
+     },
+     {
+      "heading": "Motion",
+      "quote": "27:51 Muchas gracias, señor alcalde. Tenemos una moción para que todos los puntos del orden del día, excepto los puntos 12 y 13, se incluyan en el calendario de 27:59 asuntos por consentimiento. Moción presentada por el concejal Jordan y secundada por el concejal Hartman. y simplemente solo para asegurarme de que incluye el 28:07 idioma que mencioné el cambio al punto 18."
+     },
+     {
+      "heading": "Vote",
+      "quote": "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "1806daa825a3bb11f5e145c3c805406b24e9303726e8ed375416fff0b0ca7702"
+  }
+ ],
+ "eval": {
+  "case": "santa_barbara",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 255.6,
+  "error": ""
+ }
+}

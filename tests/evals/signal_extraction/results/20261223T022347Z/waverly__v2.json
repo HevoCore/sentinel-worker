@@ -1,0 +1,1845 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 37967,
+ "output_tokens": 9545,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 14337,
+   "output_tokens": 7977
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 13,
+  "shipped": 6,
+  "watch": 0,
+  "dropped": [
+   {
+    "title": "Fire chief appointment",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Retaining wall and fence encroachment easement",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 94,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 1,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Golf course fees",
+    "stage": "gate",
+    "reason": "signal_class policy_or_revenue is not a procurement lead",
+    "signal_class": "policy_or_revenue",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 92,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 1,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "City code adoption",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 1,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Airport commission ordinance",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 1,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Waverly Homes and Waverly Manor development agreement",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 92,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 4,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Hinds edition tree vouchers",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "scores": {
+     "evidence_support": 75,
+     "procurement_likelihood": 10
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Waverly",
+   "state_code": "AL",
+   "state_name": "Alabama",
+   "status": "conflict",
+   "ambiguous_place": true,
+   "suggested_state_code": "IA",
+   "evidence": [
+    "transcript names Iowa 4x and Alabama 0x",
+    "web sources place this agency in IA"
+   ],
+   "topic_allowed": false
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 1,
+   "input_tokens": 23630,
+   "output_tokens": 1568,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "decision",
+    "title": "Fire chief appointment",
+    "summary": "The council appointed Bryce McKenzie as fire chief for 2027.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Appointment; no solicitation discussed."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "2:44 I. I. Tremendously. On to regular business. Appointment of the fire chief for 2027 council. Do I have a motion? 2:53 Move to approve the appointment of fire chief for 2027. I'll second. Any discussion? 3:03 Who it is now? 3:04 It is Bryce McKenzie. Sorry, it wasn't written on here. Congratulations, Bryce. Hey, this is how many years? 3:12 Five. 3:13 Five. Sweet. Congratulations. Um, any other discussion? Voiceville. All in favor say I. I. 3:20 I. passed unanimously.",
+      "start_sec": 164,
+      "end_sec": 200
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Bryce McKenzie",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2027",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": "Bryce McKenzie",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "decision",
+    "title": "Retaining wall and fence encroachment easement",
+    "summary": "The council approved an encroachment easement for an existing retaining wall and fence adjacent to 322nd Avenue Southeast.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The action concerns an existing encroachment."
+    },
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "3:20 I. passed unanimously. Resolution 26-215, a resolution approving an encroachment 3:28 easement for the existing retaining wall and fence located within the city's right ofway adjacent to 322nd Avenue Southeast. Do I have a motion? 3:39 We'll move approval of resolution 26-215, a resolution approving an encroachment easement with Glenn and Borwig for the 3:46 existing retaining wall and fence located within the city's right ofway adjacent to 322nd Avenue Southeast. 3:54 Second.",
+      "start_sec": 200,
+      "end_sec": 234
+     },
+     {
+      "heading": "Discussion and vote",
+      "quote": "3:57 So, basically, this was found to be on city property, but she's going to maintain it. Yes. 4:04 Okay. And if it needs to be replaced again, we'll have a little bit more discussion about it. But it was kind of done without our knowledge, which unfortunately happens at times. And once 4:12 discovered, it's a lot of it's on city property. So there's not much we can do unless you wanted to tear it out. So no. 4:23 Any other discussion? 4:26 Roll call vote, please. Armen, yes. 4:29 Mackey, yes. 4:30 Myers, yes. 4:31 Rafie, yes. 4:32 Wolf, yes.",
+      "start_sec": 237,
+      "end_sec": 272
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "322nd Avenue Southeast",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 94,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Waverly Aquatic Center",
+    "summary": "The council approved change order number 7, decreasing the Waverly Aquatic Center contract by $46,153.89, and a $1,493.80 pay application to Woodroof Construction LLC.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Change order and payment on existing work."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "4:49 Do I have a motion? 4:52 I'll move to approve resolution 26-216, a resolution approving change order number 7 for the Waverly Aquatic Center 5:00 for a decrease of $46,153.89 and approving pay application number 18 5:07 in the amount of $1,493.80 to Woodroof Construction LLC of Fort Dodge, Iowa. 5:14 Second. Any discussion? 5:21 Roll call vote, please. Maggie, yes. 5:24 Myers, yes. 5:25 Roie, yes. 5:26 Wolf, yes. 5:27 Harmon, yes.",
+      "start_sec": 289,
+      "end_sec": 327
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Waverly Aquatic Center",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$46,153.89",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$1,493.80",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Woodroof Construction LLC",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$46,153.89",
+     "deadline": null,
+     "actor": "Woodroof Construction LLC",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "change_order",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "Golf course fees",
+    "summary": "The council approved golf course fees for the 2027 golf season. A speaker said most junior fees stayed the same.",
+    "signal_class": "policy_or_revenue",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Fee-setting action."
+    },
+    "references": [
+     {
+      "heading": "Motion and discussion",
+      "quote": "5:35 Resolution 26-27, a resolution approving proposed golf course fees ahead of the 2027 golf season. Do I have a motion? 5:45 I'll move to approve resolution 26-27, a resolution approving proposed golf course fees ahead of the 2027 golf season. 5:55 Second. Any discussion? 5:58 I was happy to see that most of the junior fees stayed the same and these are still very competitive overall.",
+      "start_sec": 335,
+      "end_sec": 358
+     },
+     {
+      "heading": "Vote",
+      "quote": "6:20 Okay. 6:20 But but competitive as well, but yes, we're a good deal. Any other discussion? 6:29 So, roll call vote, please. 6:31 Mackey, yes. Myers, yes. 6:33 Rocky, yes. 6:34 Wolf, yes. Harmon, yes.",
+      "start_sec": 380,
+      "end_sec": 394
+     }
+    ],
+    "claims": [
+     {
+      "type": "date",
+      "value": "2027",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 92,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "2026 Cemetery Road and Parking",
+    "summary": "The council approved two change orders for the 2026 Cemetery Road and Parking work: an increase of $4,310 and a decrease of $2,730. It also approved a pay application to Baker Enterprises Incorporated.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Change orders and payment on existing work."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "6:42 Resolution 26-218, a resolution approving change order number one, change order number two, and pay application number one for Baker 6:51 Enterprises, Inc. for the 2026 Cemetery Road and Parking. Do I have a motion? 6:57 I'll move approval of resolution 26-218, a resolution approving change order number one for an increased amount of 7:04 $4,310, change order number two for a decreased amount of $2,730, and approving pay application number one 7:13 in the amount of $95,76325 in Baker Enterprises Incorporated of Waverly, Iowa. 7:22 Second. Any discussion? 7:27 Roll call vote, please. Mackey, yes. 7:30 Myers, yes. 7:31 Roie, yes. 7:32 Wolf, yes. 7:32 Harmon, yes.",
+      "start_sec": 402,
+      "end_sec": 452
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "2026 Cemetery Road and Parking",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$4,310",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$2,730",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Baker Enterprises Incorporated",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": "Baker Enterprises Incorporated",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "change_order",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 94,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "asr_uncertain_number",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "decision",
+    "title": "10th Avenue Southwest repairs",
+    "summary": "The council accepted the 10th Avenue Southwest repairs project as complete and approved pay applications of $36,487.80 and $9,479, the latter as final payment.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Project completion and final payment."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "7:40 A resolution accepting the 10th Avenue Southwest repairs project as complete and approving pay application number one and pay application number two as the final payment. Do I have a motion? 7:53 Move to approve resolution 26-219, a resol resolution accepting the 10th Avenue Southwest repairs project as 8:01 complete and approving pay application number one in the amount of $36,487.80 8:10 and pay application number two in the amount of $9,479 as the final payment. 8:17 Second. Is there any discussion? Roll call vote, please. 8:28 Myers, yes. 8:28 Rocky, yes. 8:29 Wolf, yes. 8:30 Harmon, yes. 8:31 Mackey, yes.",
+      "start_sec": 460,
+      "end_sec": 511
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "10th Avenue Southwest",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$36,487.80",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$9,479",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "awarded",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Hines Edition water and sanitary sewer extension",
+    "summary": "The council approved a $35,000 real estate purchase agreement with H2A Homeowners Association for parcel 0526377006 for the Hines Edition water and sanitary sewer extension.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The action approves a specific real estate purchase; no solicitation for extension work is discussed."
+    },
+    "references": [
+     {
+      "heading": "Purchase agreement and vote",
+      "quote": "8:36 Resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners Association for the Hines Edition Water 8:45 and Sanitary Sewer Extension. Do I have a motion? 8:49 I'll move to approve resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners 8:57 Association for purchase of parcel 0526377006 for the amount of $35,000 for the Hines 9:07 Edition water and sanitary sewer extension. Second. 9:15 Is there any discussion? Roll call vote, please. 9:21 Rocky, yes. 9:22 Wolf, yes. 9:23 Harmon, yes. 9:24 Matthew, yes. 9:25 Myers, yes.",
+      "start_sec": 516,
+      "end_sec": 565
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$35,000",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "H2A Homeowners Association",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "parcel 0526377006",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Hines Edition water and sanitary sewer extension",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$35,000",
+     "deadline": null,
+     "actor": "H2A Homeowners Association",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "awarded",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Yard waste site brush grinding",
+    "summary": "The council approved a $19,000 quote from Tooff's Outdoor Supply for brush grinding services at the yard waste site.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "A named provider's quote was approved."
+    },
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "10:19 Resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply to provide brush 10:27 grinding services at the yard waist site. Do I have a motion? 10:34 I'll move to approve resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply of Malvin, 10:42 Minnesota to provide brush grinding services at the yardway site for a cost of $19,000. Second.",
+      "start_sec": 619,
+      "end_sec": 642
+     },
+     {
+      "heading": "Discussion and vote",
+      "quote": "11:11 throughout the year. So this year there people have been very active so there's a pile started already that we'll have to pay additional for last year we uh 11:19 kind of got caught where some got piled into it uh before they came and did it and then so then there was some additional cost so we separated everything this year. 11:31 Thank you. Any other discussion? Roll call vote, please. 11:36 Harmon, yes. 11:38 Mackey, yes. 11:39 Myers, yes. 11:39 Roie, yes. 11:40 Wolf, yes.",
+      "start_sec": 671,
+      "end_sec": 700
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$19,000",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Tooff's Outdoor Supply",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "brush grinding services",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$19,000",
+     "deadline": null,
+     "actor": "Tooff's Outdoor Supply",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "awarded",
+     "horizon": null,
+     "awarded_scope": [
+      "services"
+     ],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "13th Avenue Southwest reconstruction",
+    "summary": "The council set January 19th, 2027 as the bid letting date and February 1st, 2027 as the public hearing date for the 13th Avenue Southwest reconstruction project. The hearing will review the plans, specifications, form of contract and estimated cost.",
+    "signal_class": "bid_stage",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "explicit",
+     "basis": "Reference 0 sets a bid letting date; reference 1 discusses bidding."
+    },
+    "references": [
+     {
+      "heading": "Bid and hearing dates",
+      "quote": "11:44 Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+      "start_sec": 704,
+      "end_sec": 742
+     },
+     {
+      "heading": "Discussion and vote",
+      "quote": "12:30 Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes.",
+      "start_sec": 750,
+      "end_sec": 786
+     }
+    ],
+    "claims": [
+     {
+      "type": "date",
+      "value": "January 19th, 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "February 1st, 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "13th Avenue Southwest reconstruction project",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": "January 19th, 2027",
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": "bid_stage",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 85
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "City code adoption",
+    "summary": "The council approved the third and final reading of ordinance 1189 adopting the city code.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Code adoption; no procurement discussed."
+    },
+    "references": [
+     {
+      "heading": "Final reading and vote",
+      "quote": "13:11 Third and final reading of ordinance 1189, an ordinance adopting city code of the city of Waverly, Iowa, and setting a public hearing. Do I have a motion? 13:21 I move to approve the third and final reading of ordinance 1189, an ordinance adopting city code of the city of Waverly. 13:32 Second. Is there any discussion? Roll call vote, please. 13:40 Mackey, yes. 13:42 Myers, yes. 13:42 Rocky, yes. 13:43 Wolf, yes. 13:45 Harmon, yes.",
+      "start_sec": 791,
+      "end_sec": 825
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "ordinance 1189",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "Airport commission ordinance",
+    "summary": "The council approved the second reading of ordinance 1190, amending the airport commission section of the municipal code.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Ordinance reading; no procurement discussed."
+    },
+    "references": [
+     {
+      "heading": "Second reading and vote",
+      "quote": "13:50 Second reading of ordinance 1190, an ordinance amending section 37.4, airport commission, paragraph 1 of 13:58 chapter 37, to the Waverly Municipal Code of Ordinances. Do I have a motion? 14:04 I'll move to approve the second reading of ordinance 1190, an ordinance a submitting section 37.4, airport commission, paragraph 1 of 14:12 chapter 37 to the Waverly Municipal Code of Ordinances. Second. 14:19 Is there any discussion? Roll call vote, please. 14:25 Mackey, yes. 14:26 Myers, yes. 14:27 Rafie, yes. 14:28 Wolf, yes. 14:28 Harmon, yes.",
+      "start_sec": 830,
+      "end_sec": 868
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "ordinance 1190",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "decision",
+    "title": "Waverly Homes and Waverly Manor development agreement",
+    "summary": "The council approved a second amendment to the Waverly Homes and Waverly Manor purchase, sale and development agreement. Discussion described the amendment as an extension to allow further processing of paperwork.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The excerpt discusses an amendment to an existing agreement, not a future solicitation."
+    },
+    "references": [
+     {
+      "heading": "Motion and explanation",
+      "quote": "16:33 That resolution 26-224, a resolution approving second amendment to purchase sale and development agreement Waverly Homes and Waverly Manor. Do I have a motion? 16:45 Move to approve resolution 26-224, a resolution approving second amendment to purchase sale and development agreement Waverly Homes Waverly Manor. 16:57 Second. Is there any discussion? 17:00 I just had a quick question for clarification. Um, is is this basically to just allow the further processing of 17:09 all the HUD stuff that has to be taken care of? Yeah, we're still working on getting the proper paperwork together.",
+      "start_sec": 993,
+      "end_sec": 1029
+     },
+     {
+      "heading": "Extension and vote",
+      "quote": "18:14 we'll probably be back about midFebruary and maybe when we'll go to July one then just to make sure because it's uh 18:21 it's a process more than we ever thought it would be and uh like I said it's a lot of paperwork so we had no idea. 18:32 Roll call vote please. 18:34 Roie yes. Wolf? Yes. Carmen? Yes. Mackey? Yes. Myers? Yes.",
+      "start_sec": 1094,
+      "end_sec": 1114
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Waverly Homes",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Waverly Manor",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 92,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "other",
+    "title": "Hinds edition tree vouchers",
+    "summary": "Trees Forever is looking at offering $250 vouchers per tree, starting with residents who lost trees in the Hinds edition. A speaker said volunteers would visit the neighborhood to find interested residents.",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The excerpt describes resident vouchers and volunteer outreach, not a vendor solicitation."
+    },
+    "references": [
+     {
+      "heading": "Voucher proposal",
+      "quote": "19:31 Um, so we talked a little bit about or it was on here anyway. Uh, the sewer improvements going into the Hinds 19:38 edition. Uh, along with that, uh, they that area is losing a lot of trees. Uh, 19:46 Trees Forever is uh doing a little thing where we're looking at uh offering 19:53 vouchers for 200 $250 voucher per tree for we're starting out 20:01 with uh residents that lost a tree or multiple trees. And then if they decide they don't want trees or you know, 20:09 however far we can go, then we're going to move on to other folks in the neighborhood uh to try to get more trees planted up there.",
+      "start_sec": 1171,
+      "end_sec": 1209
+     },
+     {
+      "heading": "Outreach",
+      "quote": "20:18 of course is do not plant the trees in the rightway. They need to be planted on your private property. 20:25 Uh and yeah, so we're just starting out uh right now. We'll have volunteers out um not sure if we'll get out next week 20:33 or if it'll be the following week. uh just to kind of go through the neighborhood and find out uh who's interested in those trees.",
+      "start_sec": 1218,
+      "end_sec": 1233
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Trees Forever",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$250",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Hinds edition",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$250",
+     "deadline": null,
+     "actor": "Trees Forever",
+     "agency": "Waverly City Council",
+     "state": "AL",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 75,
+     "procurement_likelihood": 10
+    },
+    "flags": [
+     "self_correction",
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Waverly council approves infrastructure spending, airport planning and a development agreement extension",
+  "summary_text": "The council approved several infrastructure and service measures, including an aquatic center change order, cemetery road work, a land purchase for water and sewer extensions, and an airport capital improvement plan. The recorded roll-call votes on these items were 5–0.\n\nThe council also extended the Waverly Homes and Waverly Manor development agreement timeline while staff work on federal paperwork and audits. The excerpts identify the meeting as being in Waverly, Iowa, although the supplied location says Waverly, Alabama.",
+  "key_points": [
+   "The council unanimously appointed Bryce McKenzie fire chief for 2027.",
+   "The council approved a $46,153.89 decrease to the aquatic center contract and a $1,493.80 payment to Woodruff Construction.",
+   "For the 2026 Cemetery Road and Parking project, the council approved change orders increasing costs by $4,310 and decreasing them by $2,730, plus a payment reported as $95,763.25.",
+   "The council approved a $35,000 parcel purchase for the Hines Edition water and sanitary sewer extension and a $19,000 quote for brush grinding at the yard waste site.",
+   "The council approved the airport's federal fiscal years 2028–2032 capital improvement plan and set January 19, 2027, for bids and February 1, 2027, for a public hearing on the 13th Avenue Southwest reconstruction.",
+   "The council approved an extension to the Waverly Homes and Waverly Manor agreement; staff said federal paperwork and audits remained in progress.",
+   "The council canceled its December 28, 2026, study session because of the holiday."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "procurement",
+   "title": "Waverly Aquatic Center",
+   "summary": "The council approved change order number 7, decreasing the Waverly Aquatic Center contract by $46,153.89, and a $1,493.80 pay application to Woodroof Construction LLC.",
+   "excerpt": "Do I have a motion? 4:52 I'll move to approve resolution 26-216, a resolution approving change order number 7 for the Waverly Aquatic Center 5:00 for a decrease of $46,153.89 and approving pay application number 18 5:07 in the amount of $1,493.80 to Woodroof Construction LLC of Fort Dodge, Iowa. 5:14 Second. Any discussion? 5:21 Roll call vote, please. Maggie, yes. 5:24 Myers, yes. 5:25 Roie, yes. 5:26 Wolf, yes. 5:27 Harmon, yes.",
+   "excerpts": [
+    "Do I have a motion? 4:52 I'll move to approve resolution 26-216, a resolution approving change order number 7 for the Waverly Aquatic Center 5:00 for a decrease of $46,153.89 and approving pay application number 18 5:07 in the amount of $1,493.80 to Woodroof Construction LLC of Fort Dodge, Iowa. 5:14 Second. Any discussion? 5:21 Roll call vote, please. Maggie, yes. 5:24 Myers, yes. 5:25 Roie, yes. 5:26 Wolf, yes. 5:27 Harmon, yes."
+   ],
+   "page_number": 2,
+   "confidence": 0,
+   "attributes": {
+    "amount": "$46,153.89",
+    "deadline": null,
+    "actor": "Woodroof Construction LLC",
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "change_order",
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "signal_class": "closed_procurement",
+    "signal_tier": "award",
+    "signal_kind": "award",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Change order and payment on existing work."
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "model_scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "name",
+      "value": "Waverly Aquatic Center",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$46,153.89",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$1,493.80",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Woodroof Construction LLC",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 7,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 259,
+     "end_sec": 380,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "Do I have a motion? 4:52 I'll move to approve resolution 26-216, a resolution approving change order number 7 for the Waverly Aquatic Center 5:00 for a decrease of $46,153.89 and approving pay application number 18 5:07 in the amount of $1,493.80 to Woodroof Construction LLC of Fort Dodge, Iowa. 5:14 Second. Any discussion? 5:21 Roll call vote, please. Maggie, yes. 5:24 Myers, yes. 5:25 Roie, yes. 5:26 Wolf, yes. 5:27 Harmon, yes.",
+      "start_sec": 289,
+      "end_sec": 335,
+      "page_number": 2,
+      "clip": {
+       "start_sec": 259,
+       "end_sec": 380,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Do I have a motion? 4:52 I'll move to approve resolution 26-216, a resolution approving change order number 7 for the Waverly Aquatic Center 5:00 for a decrease of $46,153.89 and approving pay application number 18 5:07 in the amount of $1,493.80 to Woodroof Construction LLC of Fort Dodge, Iowa. 5:14 Second. Any discussion? 5:21 Roll call vote, please. Maggie, yes. 5:24 Myers, yes. 5:25 Roie, yes. 5:26 Wolf, yes. 5:27 Harmon, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "c620122730db50d6bc20992012b72274f2c7af6600778910b30e5d6964a55a66"
+  },
+  {
+   "event_type": "procurement",
+   "title": "2026 Cemetery Road and Parking",
+   "summary": "The council approved two change orders for the 2026 Cemetery Road and Parking work: an increase of $4,310 and a decrease of $2,730. It also approved a pay application to Baker Enterprises Incorporated.",
+   "excerpt": "Resolution 26-218, a resolution approving change order number one, change order number two, and pay application number one for Baker 6:51 Enterprises, Inc. for the 2026 Cemetery Road and Parking. Do I have a motion? 6:57 I'll move approval of resolution 26-218, a resolution approving change order number one for an increased amount of 7:04 $4,310, change order number two for a decreased amount of $2,730, and approving pay application number one 7:13 in the amount of $95,76325 in Baker Enterprises Incorporated of Waverly, Iowa. 7:22 Second. Any discussion? 7:27 Roll call vote, please. Mackey, yes. 7:30 Myers, yes. 7:31 Roie, yes. 7:32 Wolf, yes. 7:32 Harmon, yes.",
+   "excerpts": [
+    "Resolution 26-218, a resolution approving change order number one, change order number two, and pay application number one for Baker 6:51 Enterprises, Inc. for the 2026 Cemetery Road and Parking. Do I have a motion? 6:57 I'll move approval of resolution 26-218, a resolution approving change order number one for an increased amount of 7:04 $4,310, change order number two for a decreased amount of $2,730, and approving pay application number one 7:13 in the amount of $95,76325 in Baker Enterprises Incorporated of Waverly, Iowa. 7:22 Second. Any discussion? 7:27 Roll call vote, please. Mackey, yes. 7:30 Myers, yes. 7:31 Roie, yes. 7:32 Wolf, yes. 7:32 Harmon, yes."
+   ],
+   "page_number": 3,
+   "confidence": 0,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": "Baker Enterprises Incorporated",
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "change_order",
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "signal_class": "closed_procurement",
+    "signal_tier": "award",
+    "signal_kind": "award",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Change orders and payment on existing work."
+    },
+    "scores": {
+     "evidence_support": 94,
+     "procurement_likelihood": 0
+    },
+    "model_scores": {
+     "evidence_support": 94,
+     "procurement_likelihood": 0
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "asr_uncertain_number",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "name",
+      "value": "2026 Cemetery Road and Parking",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$4,310",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$2,730",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Baker Enterprises Incorporated",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 372,
+     "end_sec": 505,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "Resolution 26-218, a resolution approving change order number one, change order number two, and pay application number one for Baker 6:51 Enterprises, Inc. for the 2026 Cemetery Road and Parking. Do I have a motion? 6:57 I'll move approval of resolution 26-218, a resolution approving change order number one for an increased amount of 7:04 $4,310, change order number two for a decreased amount of $2,730, and approving pay application number one 7:13 in the amount of $95,76325 in Baker Enterprises Incorporated of Waverly, Iowa. 7:22 Second. Any discussion? 7:27 Roll call vote, please. Mackey, yes. 7:30 Myers, yes. 7:31 Roie, yes. 7:32 Wolf, yes. 7:32 Harmon, yes.",
+      "start_sec": 402,
+      "end_sec": 460,
+      "page_number": 3,
+      "clip": {
+       "start_sec": 372,
+       "end_sec": 505,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Resolution 26-218, a resolution approving change order number one, change order number two, and pay application number one for Baker 6:51 Enterprises, Inc. for the 2026 Cemetery Road and Parking. Do I have a motion? 6:57 I'll move approval of resolution 26-218, a resolution approving change order number one for an increased amount of 7:04 $4,310, change order number two for a decreased amount of $2,730, and approving pay application number one 7:13 in the amount of $95,76325 in Baker Enterprises Incorporated of Waverly, Iowa. 7:22 Second. Any discussion? 7:27 Roll call vote, please. Mackey, yes. 7:30 Myers, yes. 7:31 Roie, yes. 7:32 Wolf, yes. 7:32 Harmon, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "a4644d08139ae2af08cbcf8349578f8337b1eeed99fbaf7f27c5fc9629ab0436"
+  },
+  {
+   "event_type": "decision",
+   "title": "10th Avenue Southwest repairs",
+   "summary": "The council accepted the 10th Avenue Southwest repairs project as complete and approved pay applications of $36,487.80 and $9,479, the latter as final payment.",
+   "excerpt": "A resolution accepting the 10th Avenue Southwest repairs project as complete and approving pay application number one and pay application number two as the final payment. Do I have a motion? 7:53 Move to approve resolution 26-219, a resol resolution accepting the 10th Avenue Southwest repairs project as 8:01 complete and approving pay application number one in the amount of $36,487.80 8:10 and pay application number two in the amount of $9,479 as the final payment. 8:17 Second. Is there any discussion? Roll call vote, please. 8:28 Myers, yes. 8:28 Rocky, yes. 8:29 Wolf, yes. 8:30 Harmon, yes. 8:31 Mackey, yes.",
+   "excerpts": [
+    "A resolution accepting the 10th Avenue Southwest repairs project as complete and approving pay application number one and pay application number two as the final payment. Do I have a motion? 7:53 Move to approve resolution 26-219, a resol resolution accepting the 10th Avenue Southwest repairs project as 8:01 complete and approving pay application number one in the amount of $36,487.80 8:10 and pay application number two in the amount of $9,479 as the final payment. 8:17 Second. Is there any discussion? Roll call vote, please. 8:28 Myers, yes. 8:28 Rocky, yes. 8:29 Wolf, yes. 8:30 Harmon, yes. 8:31 Mackey, yes."
+   ],
+   "page_number": 3,
+   "confidence": 0,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "awarded",
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "signal_class": "closed_procurement",
+    "signal_tier": "award",
+    "signal_kind": "award",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "Project completion and final payment."
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "model_scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "place",
+      "value": "10th Avenue Southwest",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$36,487.80",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$9,479",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 430,
+     "end_sec": 561,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "A resolution accepting the 10th Avenue Southwest repairs project as complete and approving pay application number one and pay application number two as the final payment. Do I have a motion? 7:53 Move to approve resolution 26-219, a resol resolution accepting the 10th Avenue Southwest repairs project as 8:01 complete and approving pay application number one in the amount of $36,487.80 8:10 and pay application number two in the amount of $9,479 as the final payment. 8:17 Second. Is there any discussion? Roll call vote, please. 8:28 Myers, yes. 8:28 Rocky, yes. 8:29 Wolf, yes. 8:30 Harmon, yes. 8:31 Mackey, yes.",
+      "start_sec": 460,
+      "end_sec": 516,
+      "page_number": 3,
+      "clip": {
+       "start_sec": 430,
+       "end_sec": 561,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "A resolution accepting the 10th Avenue Southwest repairs project as complete and approving pay application number one and pay application number two as the final payment. Do I have a motion? 7:53 Move to approve resolution 26-219, a resol resolution accepting the 10th Avenue Southwest repairs project as 8:01 complete and approving pay application number one in the amount of $36,487.80 8:10 and pay application number two in the amount of $9,479 as the final payment. 8:17 Second. Is there any discussion? Roll call vote, please. 8:28 Myers, yes. 8:28 Rocky, yes. 8:29 Wolf, yes. 8:30 Harmon, yes. 8:31 Mackey, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "cfd022edbf2462ccd9edd7bb02d99cd10ef513f66c7c0fad726da29aea54c6d3"
+  },
+  {
+   "event_type": "procurement",
+   "title": "Hines Edition water and sanitary sewer extension",
+   "summary": "The council approved a $35,000 real estate purchase agreement with H2A Homeowners Association for parcel 0526377006 for the Hines Edition water and sanitary sewer extension.",
+   "excerpt": "Resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners Association for the Hines Edition Water 8:45 and Sanitary Sewer Extension. Do I have a motion? 8:49 I'll move to approve resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners 8:57 Association for purchase of parcel 0526377006 for the amount of $35,000 for the Hines 9:07 Edition water and sanitary sewer extension. Second. 9:15 Is there any discussion? Roll call vote, please. 9:21 Rocky, yes. 9:22 Wolf, yes. 9:23 Harmon, yes. 9:24 Matthew, yes. 9:25 Myers, yes.",
+   "excerpts": [
+    "Resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners Association for the Hines Edition Water 8:45 and Sanitary Sewer Extension. Do I have a motion? 8:49 I'll move to approve resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners 8:57 Association for purchase of parcel 0526377006 for the amount of $35,000 for the Hines 9:07 Edition water and sanitary sewer extension. Second. 9:15 Is there any discussion? Roll call vote, please. 9:21 Rocky, yes. 9:22 Wolf, yes. 9:23 Harmon, yes. 9:24 Matthew, yes. 9:25 Myers, yes."
+   ],
+   "page_number": 4,
+   "confidence": 0,
+   "attributes": {
+    "amount": "$35,000",
+    "deadline": null,
+    "actor": "H2A Homeowners Association",
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "awarded",
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "signal_class": "closed_procurement",
+    "signal_tier": "award",
+    "signal_kind": "award",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The action approves a specific real estate purchase; no solicitation for extension work is discussed."
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "model_scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$35,000",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "H2A Homeowners Association",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "parcel 0526377006",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Hines Edition water and sanitary sewer extension",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 7,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 486,
+     "end_sec": 616,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Purchase agreement and vote",
+      "quote": "Resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners Association for the Hines Edition Water 8:45 and Sanitary Sewer Extension. Do I have a motion? 8:49 I'll move to approve resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners 8:57 Association for purchase of parcel 0526377006 for the amount of $35,000 for the Hines 9:07 Edition water and sanitary sewer extension. Second. 9:15 Is there any discussion? Roll call vote, please. 9:21 Rocky, yes. 9:22 Wolf, yes. 9:23 Harmon, yes. 9:24 Matthew, yes. 9:25 Myers, yes.",
+      "start_sec": 516,
+      "end_sec": 571,
+      "page_number": 4,
+      "clip": {
+       "start_sec": 486,
+       "end_sec": 616,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners Association for the Hines Edition Water 8:45 and Sanitary Sewer Extension. Do I have a motion? 8:49 I'll move to approve resolution 26-220, a resolution approving a real estate purchase agreement with H2A Homeowners 8:57 Association for purchase of parcel 0526377006 for the amount of $35,000 for the Hines 9:07 Edition water and sanitary sewer extension. Second. 9:15 Is there any discussion? Roll call vote, please. 9:21 Rocky, yes. 9:22 Wolf, yes. 9:23 Harmon, yes. 9:24 Matthew, yes. 9:25 Myers, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "42ff5e8915487e6a95c32cd5046b2d249d61e57a8983a60fbb1727591bc36bf9"
+  },
+  {
+   "event_type": "procurement",
+   "title": "Yard waste site brush grinding",
+   "summary": "The council approved a $19,000 quote from Tooff's Outdoor Supply for brush grinding services at the yard waste site.",
+   "excerpt": "Resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply to provide brush 10:27 grinding services at the yard waist site. Do I have a motion? 10:34 I'll move to approve resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply of Malvin, 10:42 Minnesota to provide brush grinding services at the yardway site for a cost of $19,000. Second.",
+   "excerpts": [
+    "Resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply to provide brush 10:27 grinding services at the yard waist site. Do I have a motion? 10:34 I'll move to approve resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply of Malvin, 10:42 Minnesota to provide brush grinding services at the yardway site for a cost of $19,000. Second.",
+    "throughout the year. So this year there people have been very active so there's a pile started already that we'll have to pay additional for last year we uh 11:19 kind of got caught where some got piled into it uh before they came and did it and then so then there was some additional cost so we separated everything this year. 11:31 Thank you. Any other discussion? Roll call vote, please. 11:36 Harmon, yes. 11:38 Mackey, yes. 11:39 Myers, yes. 11:39 Roie, yes. 11:40 Wolf, yes."
+   ],
+   "page_number": 4,
+   "confidence": 0,
+   "attributes": {
+    "amount": "$19,000",
+    "deadline": null,
+    "actor": "Tooff's Outdoor Supply",
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "awarded",
+    "horizon": null,
+    "awarded_scope": [
+     "services"
+    ],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "signal_class": "closed_procurement",
+    "signal_tier": "award",
+    "signal_kind": "award",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "A named provider's quote was approved."
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "model_scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "asr_uncertain_name",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$19,000",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Tooff's Outdoor Supply",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "brush grinding services",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 5,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 589,
+     "end_sec": 706,
+     "extended_to_vote": true
+    },
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "Resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply to provide brush 10:27 grinding services at the yard waist site. Do I have a motion? 10:34 I'll move to approve resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply of Malvin, 10:42 Minnesota to provide brush grinding services at the yardway site for a cost of $19,000. Second.",
+      "start_sec": 619,
+      "end_sec": 649,
+      "page_number": 4,
+      "clip": {
+       "start_sec": 589,
+       "end_sec": 706,
+       "extended_to_vote": true
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Discussion and vote",
+      "quote": "throughout the year. So this year there people have been very active so there's a pile started already that we'll have to pay additional for last year we uh 11:19 kind of got caught where some got piled into it uh before they came and did it and then so then there was some additional cost so we separated everything this year. 11:31 Thank you. Any other discussion? Roll call vote, please. 11:36 Harmon, yes. 11:38 Mackey, yes. 11:39 Myers, yes. 11:39 Roie, yes. 11:40 Wolf, yes.",
+      "start_sec": 671,
+      "end_sec": 704,
+      "page_number": 5,
+      "clip": {
+       "start_sec": 641,
+       "end_sec": 749,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply to provide brush 10:27 grinding services at the yard waist site. Do I have a motion? 10:34 I'll move to approve resolution 26-222, a resolution approving quote from Tooff's Outdoor Supply of Malvin, 10:42 Minnesota to provide brush grinding services at the yardway site for a cost of $19,000. Second.",
+     "throughout the year. So this year there people have been very active so there's a pile started already that we'll have to pay additional for last year we uh 11:19 kind of got caught where some got piled into it uh before they came and did it and then so then there was some additional cost so we separated everything this year. 11:31 Thank you. Any other discussion? Roll call vote, please. 11:36 Harmon, yes. 11:38 Mackey, yes. 11:39 Myers, yes. 11:39 Roie, yes. 11:40 Wolf, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "9cdaba658518ccb27f902dde9d8d6bc93fa8c46513eb31d64a4a29cf02fb8495"
+  },
+  {
+   "event_type": "procurement",
+   "title": "13th Avenue Southwest reconstruction",
+   "summary": "The council set January 19th, 2027 as the bid letting date and February 1st, 2027 as the public hearing date for the 13th Avenue Southwest reconstruction project. The hearing will review the plans, specifications, form of contract and estimated cost.",
+   "excerpt": "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+   "excerpts": [
+    "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+    "Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes."
+   ],
+   "page_number": 5,
+   "confidence": 85,
+   "attributes": {
+    "amount": null,
+    "deadline": "January 19th, 2027",
+    "actor": null,
+    "agency": "Waverly City Council",
+    "state": "AL",
+    "pre_rfp_stage": null,
+    "procurement_phase": "bid_stage",
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Waverly",
+     "state_code": "AL",
+     "state_name": "Alabama",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "IA",
+     "evidence": [
+      "transcript names Iowa 4x and Alabama 0x",
+      "web sources place this agency in IA"
+     ],
+     "topic_allowed": false
+    },
+    "web_verification": {
+     "status": "not_found",
+     "state_code": "IA",
+     "sources": [
+      {
+       "url": "https://www.waverlyia.com/public-works/services/construction-projects.aspx",
+       "title": "Construction Projects - The City of Waverly",
+       "supports": "Lists current Waverly construction projects and bid dates, but does not show a 13th Avenue Southwest reconstruction project, January 19, 2027 bid letting, or February 1, 2027 public hearing."
+      },
+      {
+       "url": "https://www.waverlyia.com/city-information/city-administration/city-council/city-council-minutes.aspx",
+       "title": "City Council Agendas & Minutes - The City of Waverly",
+       "supports": "City council agendas and minutes repository for Waverly, but no cited page here confirms the specific 13th Avenue Southwest reconstruction signal."
+      },
+      {
+       "url": "https://www.waverlyia.com/webres/File/Annual%20Report/Administration%20Annual%20Report%20-%202022-2023.pdf#page=11",
+       "title": "Administration Annual Report - 2022-2023",
+       "supports": "Shows Waverly had previously supported extension work for 13th Avenue SW west of 4th Street SW, indicating the corridor exists in city records, but not the claimed 2027 reconstruction bid letting/hearing."
+      }
+     ],
+     "notes": "I could verify that Waverly, Iowa has references to 13th Ave SW in prior city records, but I did not find a source confirming the exact reconstruction project, the January 19, 2027 bid letting date, or the February 1, 2027 public hearing date. The state on file should be IA, not AL."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [],
+     "notes": "No exact-project prior awards or solicitations were found in the searched city sources."
+    },
+    "research_changes": [
+     "jurisdiction conflict: web says IA"
+    ],
+    "signal_class": "bid_stage",
+    "signal_tier": "bid_stage",
+    "signal_kind": "bid_stage",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "explicit",
+     "basis": "Reference 0 sets a bid letting date; reference 1 discusses bidding."
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 85
+    },
+    "model_scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 85
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "date",
+      "value": "January 19th, 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "February 1st, 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "13th Avenue Southwest reconstruction project",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 8,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 674,
+     "end_sec": 795,
+     "extended_to_vote": true
+    },
+    "references": [
+     {
+      "heading": "Bid and hearing dates",
+      "quote": "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+      "start_sec": 704,
+      "end_sec": 750,
+      "page_number": 5,
+      "clip": {
+       "start_sec": 674,
+       "end_sec": 795,
+       "extended_to_vote": true
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Discussion and vote",
+      "quote": "Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes.",
+      "start_sec": 750,
+      "end_sec": 791,
+      "page_number": 5,
+      "clip": {
+       "start_sec": 720,
+       "end_sec": 836,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+     "Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "f7d078ad30147ac42fc63b2e1e9fbb487ac335d70f73b3dc3b6f588e11f14559"
+  }
+ ],
+ "eval": {
+  "case": "waverly",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 171.6,
+  "error": ""
+ }
+}

@@ -1,0 +1,413 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 13906,
+ "output_tokens": 4644,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 13906,
+   "output_tokens": 4644
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Griffin Memorial School renovation and addition",
+    "summary": "Litchfield School District proposes a $38,943,744 warrant article for design, construction, furnishing and equipping of the Griffin Memorial School renovation and addition. The funding proposal is under review for the March ballot; a designer and construction manager are already involved, but the excerpt does not establish whether construction work will be separately solicited.",
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification."
+     },
+     {
+      "heading": "Budget allocation",
+      "quote": "23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020"
+     },
+     {
+      "heading": "Funding details",
+      "quote": "25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now. Um, and then that would go 25:27 towards we just take a little less out for the actual bond."
+     },
+     {
+      "heading": "Existing project roles",
+      "quote": "6:13 And um I know you can't see it, but this when you go into this chart indicates how the OPM functions. It it it is a go 6:22 between before between the construction manager which in our case is I'm drawing a blank. 6:32 I can't remember the name of the firm. 6:33 Sorry. Uh and the designer which is Heramman. I can't remember the name. Harvey, sorry."
+     }
+    ],
+    "excerpts": [
+     "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification.",
+     "23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020",
+     "25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now. Um, and then that would go 25:27 towards we just take a little less out for the actual bond.",
+     "6:13 And um I know you can't see it, but this when you go into this chart indicates how the OPM functions. It it it is a go 6:22 between before between the construction manager which in our case is I'm drawing a blank. 6:32 I can't remember the name of the firm. 6:33 Sorry. Uh and the designer which is Heramman. I can't remember the name. Harvey, sorry."
+    ],
+    "page_number": 1,
+    "confidence": 90,
+    "attributes": {
+     "amount": "$38,943,744",
+     "outcome": "Proposed warrant article; trust fund contribution not finalized",
+     "deadline": "March ballot",
+     "actor": "Litchfield School District",
+     "agency": "Litchfield School District",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "public_comment",
+    "title": "Griffin Memorial School renovation and addition",
+    "summary": "A resident urged the committee not to support the Griffin Memorial School warrant article, arguing that a repair option would be preferable. He also questioned the project's design maturity and whether a guaranteed maximum price had been signed.",
+    "references": [
+     {
+      "heading": "Design concerns",
+      "quote": "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be"
+     },
+     {
+      "heading": "Public recommendation",
+      "quote": "14:04 I am I believe the analysis as led us to this discussion and this conclusion is wrong. 14:12 I believe the repair option is the proper solution. [clears throat] It's somewhere in the order of six times cheaper. I can show you how it can be done far easier construction-wise. 14:24 So ultimately then your position would be to vote against that warrant article because we can't we cannot currently 14:31 direct them as to if it fails what to do. This is the if it fails what to do. 14:36 No, this is this is the reason why I recommend to you to vote not to support this."
+     },
+     {
+      "heading": "Price concerns",
+      "quote": "16:28 of three years.\" It's going to be completely different. That's the analogy. And then finally, it has been said that we have a guarantee maximum price for the school project. 16:40 This is the first page of what's known as exhibit A. And I understand we are using what's called the AIA uh contract for construction management. 16:54 This is the document that identifies and codifies the guarantee maximum price. 17:01 And until this document is signed, we do not have a guarantee maximum price. So I I've asked the school board and I've not 17:10 yet heard back whether we do have one of these signed documents."
+     }
+    ],
+    "excerpts": [
+     "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be",
+     "14:04 I am I believe the analysis as led us to this discussion and this conclusion is wrong. 14:12 I believe the repair option is the proper solution. [clears throat] It's somewhere in the order of six times cheaper. I can show you how it can be done far easier construction-wise. 14:24 So ultimately then your position would be to vote against that warrant article because we can't we cannot currently 14:31 direct them as to if it fails what to do. This is the if it fails what to do. 14:36 No, this is this is the reason why I recommend to you to vote not to support this.",
+     "16:28 of three years.\" It's going to be completely different. That's the analogy. And then finally, it has been said that we have a guarantee maximum price for the school project. 16:40 This is the first page of what's known as exhibit A. And I understand we are using what's called the AIA uh contract for construction management. 16:54 This is the document that identifies and codifies the guarantee maximum price. 17:01 And until this document is signed, we do not have a guarantee maximum price. So I I've asked the school board and I've not 17:10 yet heard back whether we do have one of these signed documents."
+    ],
+    "page_number": 2,
+    "confidence": 98,
+    "attributes": {
+     "amount": null,
+     "outcome": "Resident recommended opposition",
+     "deadline": null,
+     "actor": "Ronald",
+     "agency": "Litchfield Budget Committee",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "action_item",
+    "title": "School and town warrant article recommendations",
+    "summary": "The Budget Committee said it would vote on whether to support the proposed school and town warrant articles at its January 7 meeting. The articles are proposed for the March ballot.",
+    "references": [
+     {
+      "heading": "Timeline",
+      "quote": "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+     }
+    ],
+    "excerpts": [
+     "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+    ],
+    "page_number": 8,
+    "confidence": 99,
+    "attributes": {
+     "amount": null,
+     "outcome": "Recommendation votes scheduled",
+     "deadline": "January 7",
+     "actor": "Litchfield Budget Committee",
+     "agency": "Litchfield Budget Committee",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "vote",
+    "title": "Remote participation",
+    "summary": "The Budget Committee approved remote participation for the meeting by a 7-0-0 vote.",
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening."
+     }
+    ],
+    "excerpts": [
+     "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening."
+    ],
+    "page_number": 1,
+    "confidence": 98,
+    "attributes": {
+     "amount": null,
+     "outcome": "Approved 7-0-0",
+     "deadline": null,
+     "actor": "Litchfield Budget Committee",
+     "agency": "Litchfield Budget Committee",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "vote",
+    "title": "December 10 meeting minutes",
+    "summary": "The Budget Committee approved the December 10 minutes as amended, with seven votes in favor and one abstention. The amendment corrected a reported revenue-projection adjustment from about $50,000 to $30,000.",
+    "references": [
+     {
+      "heading": "Amendment",
+      "quote": "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30."
+     },
+     {
+      "heading": "Vote",
+      "quote": "20:37 All right, so motion to approve and second as amended by Mr. Perry. Any additional discussion? Seeing none, roll call vote. U Mr. Hayes, yes. 20:47 U Mr. Dwit, abstain.\n\n[Page 8]\n20:50 Mr. Perry, yes. 20:52 Miss Douglas, yes. 20:53 I am a yes. Mr. Lant, yes. Uh, Mr. Burke. Yes. And Mr. Lassard. Yes. Yes. 21:00 Motion carries 701."
+     }
+    ],
+    "excerpts": [
+     "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30.",
+     "20:37 All right, so motion to approve and second as amended by Mr. Perry. Any additional discussion? Seeing none, roll call vote. U Mr. Hayes, yes. 20:47 U Mr. Dwit, abstain.\n\n[Page 8]\n20:50 Mr. Perry, yes. 20:52 Miss Douglas, yes. 20:53 I am a yes. Mr. Lant, yes. Uh, Mr. Burke. Yes. And Mr. Lassard. Yes. Yes. 21:00 Motion carries 701."
+    ],
+    "page_number": 7,
+    "confidence": 99,
+    "attributes": {
+     "amount": "$30,000",
+     "outcome": "Minutes approved as amended, 7-0-1",
+     "deadline": null,
+     "actor": "Litchfield Budget Committee",
+     "agency": "Litchfield Budget Committee",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Lichfield Budget Committee reviewed a proposed $38.94 million Griffin Memorial School project and scheduled warrant article support votes for January 7.",
+  "summary_text": "On December 17, the committee heard public comment and began reviewing proposed school warrant articles. The chair said the meeting was for presentations and questions, with no votes on whether to support the articles that evening.\n\nThe school proposal would fund renovations and an addition to Griffin Memorial School through a bond and a proposed trust-fund withdrawal. A resident urged the committee not to support it, arguing that repairs would be cheaper and that the project needed further design work. Those assertions were not independently resolved in the excerpts.\n\nThe excerpts end during discussion of the first school article; they do not show the full warrant review or any later decisions.",
+  "key_points": [
+   "The committee authorized remote participation by a 7-0 vote and said subsequent votes would be by roll call.",
+   "The December 10 minutes were approved 7-0-1 after a correction to a reported revenue-projection increase from about $50,000 to $30,000.",
+   "The school article proposes $38,943,744 for the project, including $38,693,744 in bonds or notes and a $250,000 trust-fund withdrawal.",
+   "The $250,000 trust-fund amount is a placeholder; the school board must decide the final amount.",
+   "The article also proposes an additional $972,500 appropriation for the first year's bond or note payment and requires a three-fifths vote.",
+   "The committee plans to vote on whether to support the warrant articles at its January 7 meeting."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Griffin Memorial School renovation and addition",
+   "summary": "Litchfield School District proposes a $38,943,744 warrant article for design, construction, furnishing and equipping of the Griffin Memorial School renovation and addition. The funding proposal is under review for the March ballot; a designer and construction manager are already involved, but the excerpt does not establish whether construction work will be separately solicited.",
+   "excerpt": "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification.",
+   "excerpts": [
+    "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification.",
+    "23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020",
+    "25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now. Um, and then that would go 25:27 towards we just take a little less out for the actual bond.",
+    "6:13 And um I know you can't see it, but this when you go into this chart indicates how the OPM functions. It it it is a go 6:22 between before between the construction manager which in our case is I'm drawing a blank. 6:32 I can't remember the name of the firm. 6:33 Sorry. Uh and the designer which is Heramman. I can't remember the name. Harvey, sorry."
+   ],
+   "page_number": 1,
+   "confidence": 90,
+   "attributes": {
+    "amount": "$38,943,744",
+    "outcome": "Proposed warrant article; trust fund contribution not finalized",
+    "deadline": "March ballot",
+    "actor": "Litchfield School District",
+    "agency": "Litchfield School District",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification.",
+     "23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020",
+     "25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now. Um, and then that would go 25:27 towards we just take a little less out for the actual bond.",
+     "6:13 And um I know you can't see it, but this when you go into this chart indicates how the OPM functions. It it it is a go 6:22 between before between the construction manager which in our case is I'm drawing a blank. 6:32 I can't remember the name of the firm. 6:33 Sorry. Uh and the designer which is Heramman. I can't remember the name. Harvey, sorry."
+    ],
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification."
+     },
+     {
+      "heading": "Budget allocation",
+      "quote": "23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020"
+     },
+     {
+      "heading": "Funding details",
+      "quote": "25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now. Um, and then that would go 25:27 towards we just take a little less out for the actual bond."
+     },
+     {
+      "heading": "Existing project roles",
+      "quote": "6:13 And um I know you can't see it, but this when you go into this chart indicates how the OPM functions. It it it is a go 6:22 between before between the construction manager which in our case is I'm drawing a blank. 6:32 I can't remember the name of the firm. 6:33 Sorry. Uh and the designer which is Heramman. I can't remember the name. Harvey, sorry."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "4d97b3567a0070571499aec71c661682c6217fd9715fb08444a30ca0d6a01d89"
+  },
+  {
+   "event_type": "public_comment",
+   "title": "Griffin Memorial School renovation and addition",
+   "summary": "A resident urged the committee not to support the Griffin Memorial School warrant article, arguing that a repair option would be preferable. He also questioned the project's design maturity and whether a guaranteed maximum price had been signed.",
+   "excerpt": "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be",
+   "excerpts": [
+    "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be",
+    "14:04 I am I believe the analysis as led us to this discussion and this conclusion is wrong. 14:12 I believe the repair option is the proper solution. [clears throat] It's somewhere in the order of six times cheaper. I can show you how it can be done far easier construction-wise. 14:24 So ultimately then your position would be to vote against that warrant article because we can't we cannot currently 14:31 direct them as to if it fails what to do. This is the if it fails what to do. 14:36 No, this is this is the reason why I recommend to you to vote not to support this.",
+    "16:28 of three years.\" It's going to be completely different. That's the analogy. And then finally, it has been said that we have a guarantee maximum price for the school project. 16:40 This is the first page of what's known as exhibit A. And I understand we are using what's called the AIA uh contract for construction management. 16:54 This is the document that identifies and codifies the guarantee maximum price. 17:01 And until this document is signed, we do not have a guarantee maximum price. So I I've asked the school board and I've not 17:10 yet heard back whether we do have one of these signed documents."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": null,
+    "outcome": "Resident recommended opposition",
+    "deadline": null,
+    "actor": "Ronald",
+    "agency": "Litchfield Budget Committee",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be",
+     "14:04 I am I believe the analysis as led us to this discussion and this conclusion is wrong. 14:12 I believe the repair option is the proper solution. [clears throat] It's somewhere in the order of six times cheaper. I can show you how it can be done far easier construction-wise. 14:24 So ultimately then your position would be to vote against that warrant article because we can't we cannot currently 14:31 direct them as to if it fails what to do. This is the if it fails what to do. 14:36 No, this is this is the reason why I recommend to you to vote not to support this.",
+     "16:28 of three years.\" It's going to be completely different. That's the analogy. And then finally, it has been said that we have a guarantee maximum price for the school project. 16:40 This is the first page of what's known as exhibit A. And I understand we are using what's called the AIA uh contract for construction management. 16:54 This is the document that identifies and codifies the guarantee maximum price. 17:01 And until this document is signed, we do not have a guarantee maximum price. So I I've asked the school board and I've not 17:10 yet heard back whether we do have one of these signed documents."
+    ],
+    "references": [
+     {
+      "heading": "Design concerns",
+      "quote": "4:43 Um and so as we heard at the public forum the other evening, uh we are not at 50% 4:51 design level. uh the project manager for the consultant said we're conceptual level that's roughly 15% design 5:00 so we really don't have sufficient design done to look into and understand what this is going to be"
+     },
+     {
+      "heading": "Public recommendation",
+      "quote": "14:04 I am I believe the analysis as led us to this discussion and this conclusion is wrong. 14:12 I believe the repair option is the proper solution. [clears throat] It's somewhere in the order of six times cheaper. I can show you how it can be done far easier construction-wise. 14:24 So ultimately then your position would be to vote against that warrant article because we can't we cannot currently 14:31 direct them as to if it fails what to do. This is the if it fails what to do. 14:36 No, this is this is the reason why I recommend to you to vote not to support this."
+     },
+     {
+      "heading": "Price concerns",
+      "quote": "16:28 of three years.\" It's going to be completely different. That's the analogy. And then finally, it has been said that we have a guarantee maximum price for the school project. 16:40 This is the first page of what's known as exhibit A. And I understand we are using what's called the AIA uh contract for construction management. 16:54 This is the document that identifies and codifies the guarantee maximum price. 17:01 And until this document is signed, we do not have a guarantee maximum price. So I I've asked the school board and I've not 17:10 yet heard back whether we do have one of these signed documents."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "db290409f2297a4e102b4310f6c4abf3b28254ee6aacd1cda6e930ba2b507a28"
+  },
+  {
+   "event_type": "action_item",
+   "title": "School and town warrant article recommendations",
+   "summary": "The Budget Committee said it would vote on whether to support the proposed school and town warrant articles at its January 7 meeting. The articles are proposed for the March ballot.",
+   "excerpt": "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles.",
+   "excerpts": [
+    "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+   ],
+   "page_number": 1,
+   "confidence": 99,
+   "attributes": {
+    "amount": null,
+    "outcome": "Recommendation votes scheduled",
+    "deadline": "January 7",
+    "actor": "Litchfield Budget Committee",
+    "agency": "Litchfield Budget Committee",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+    ],
+    "references": [
+     {
+      "heading": "Timeline",
+      "quote": "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "f5c250e3b35cfb8eac615d453a36ba28f63777b0ec0b9e9db1b0d2e9721d6f91"
+  },
+  {
+   "event_type": "vote",
+   "title": "Remote participation",
+   "summary": "The Budget Committee approved remote participation for the meeting by a 7-0-0 vote.",
+   "excerpt": "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening.",
+   "excerpts": [
+    "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": null,
+    "outcome": "Approved 7-0-0",
+    "deadline": null,
+    "actor": "Litchfield Budget Committee",
+    "agency": "Litchfield Budget Committee",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening."
+    ],
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "0:26 Have one item. We need um I need to entertain a motion to allow remote participation this evening. 0:33 So second motion by Miss [laughter] Douglas. Second. Second. 0:38 Second by Mr. Llant. Um all those in favor signify by saying I. 0:42 I opposed after this. Yeah. Yeah. Is it? No. 0:49 Oh yeah. Yeah. Uh 1 2 3 4 5 6 7. So that carries 700. Um so Mr. Lassard is remote 0:57 this evening."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "d5e43382275c8132758be91a8ac1b73d59d872b8a53604de6d995869bd14b764"
+  },
+  {
+   "event_type": "vote",
+   "title": "December 10 meeting minutes",
+   "summary": "The Budget Committee approved the December 10 minutes as amended, with seven votes in favor and one abstention. The amendment corrected a reported revenue-projection adjustment from about $50,000 to $30,000.",
+   "excerpt": "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30.",
+   "excerpts": [
+    "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30.",
+    "20:37 All right, so motion to approve and second as amended by Mr. Perry. Any additional discussion? Seeing none, roll call vote. U Mr. Hayes, yes. 20:47 U Mr. Dwit, abstain. [Page 8] 20:50 Mr. Perry, yes. 20:52 Miss Douglas, yes. 20:53 I am a yes. Mr. Lant, yes. Uh, Mr. Burke. Yes. And Mr. Lassard. Yes. Yes. 21:00 Motion carries 701."
+   ],
+   "page_number": 1,
+   "confidence": 99,
+   "attributes": {
+    "amount": "$30,000",
+    "outcome": "Minutes approved as amended, 7-0-1",
+    "deadline": null,
+    "actor": "Litchfield Budget Committee",
+    "agency": "Litchfield Budget Committee",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30.",
+     "20:37 All right, so motion to approve and second as amended by Mr. Perry. Any additional discussion? Seeing none, roll call vote. U Mr. Hayes, yes. 20:47 U Mr. Dwit, abstain. [Page 8] 20:50 Mr. Perry, yes. 20:52 Miss Douglas, yes. 20:53 I am a yes. Mr. Lant, yes. Uh, Mr. Burke. Yes. And Mr. Lassard. Yes. Yes. 21:00 Motion carries 701."
+    ],
+    "references": [
+     {
+      "heading": "Amendment",
+      "quote": "19:54 Second by Miss Douglas. Discussion I um Mr. Perry on page four, the bottom of page four, revenue adjustments and tax cap, Mr. 20:02 Perry reported revenue projections were raised by about 50,000. That number should have been 30. I don't know if I misspoke or I didn't have a chance to go 20:10 back into the meeting and okay and see what it was. But the intent was 30."
+     },
+     {
+      "heading": "Vote",
+      "quote": "20:37 All right, so motion to approve and second as amended by Mr. Perry. Any additional discussion? Seeing none, roll call vote. U Mr. Hayes, yes. 20:47 U Mr. Dwit, abstain. [Page 8] 20:50 Mr. Perry, yes. 20:52 Miss Douglas, yes. 20:53 I am a yes. Mr. Lant, yes. Uh, Mr. Burke. Yes. And Mr. Lassard. Yes. Yes. 21:00 Motion carries 701."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "a16777ca1e1fae9e2e807b1ef1fc79361cdb659d23bbb903bcc841a8e4589610"
+  }
+ ],
+ "eval": {
+  "case": "litchfield",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 128.5,
+  "error": ""
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 13264,
+ "output_tokens": 3766,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 13264,
+   "output_tokens": 3766
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Kansas State Fairgrounds LED lighting",
+    "summary": "The Kansas State Fair requested $250,000 for fiscal year 2027 to complete the fairgrounds’ transition to LED lighting after previously approved ARPA funding was canceled. Committee members discussed whether the ARPA money could still be allocated.",
+    "references": [
+     {
+      "heading": "Funding request",
+      "quote": "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs."
+     },
+     {
+      "heading": "Funding discussion",
+      "quote": "Thank Mr. Chairman. So on this topic of the lighting, I don't know if this is for you for research. I don't know if it's necessarily for our 5:12 fiscal analyst, but the money was approved by us then denied by the administration. 5:20 And so we're up against the clock. We've got a a few days before the money has to be out the door. Can the money still be allocated to the lighting, the $250,000?"
+     }
+    ],
+    "excerpts": [
+     "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+     "Thank Mr. Chairman. So on this topic of the lighting, I don't know if this is for you for research. I don't know if it's necessarily for our 5:12 fiscal analyst, but the money was approved by us then denied by the administration. 5:20 And so we're up against the clock. We've got a a few days before the money has to be out the door. Can the money still be allocated to the lighting, the $250,000?"
+    ],
+    "page_number": 1,
+    "confidence": 98,
+    "attributes": {
+     "amount": "$250,000",
+     "outcome": "Funding requested; ARPA allocation discussed",
+     "deadline": null,
+     "actor": "Kansas State Fair",
+     "agency": "Kansas State Fair",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "budget",
+    "title": "Kansas State Fairgrounds dairy barn upgrades",
+    "summary": "The Kansas State Fair requested a one-time $750,000 state general fund addition for fiscal year 2027 to upgrade the dairy barn. The building needs electrical and structural work, and the agency is seeking additional funding with partners.",
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+     }
+    ],
+    "excerpts": [
+     "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+    ],
+    "page_number": 2,
+    "confidence": 98,
+    "attributes": {
+     "amount": "$750,000",
+     "outcome": "Funding requested",
+     "deadline": null,
+     "actor": "Kansas State Fair",
+     "agency": "Kansas State Fair",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "budget",
+    "title": "Bison Arena agricultural innovation center",
+    "summary": "The Kansas State Fair requested an additional $5 million for fiscal year 2028 to continue renovating Bison Arena into an agricultural innovation center. The transcript identifies $10 million previously approved for the ongoing project but does not identify an award for the additional work.",
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays."
+     },
+     {
+      "heading": "Additional funding",
+      "quote": "Uh, Mr. Chair, uh my understanding is that there was uh not a uh there was no 9:04 proviso language uh that would require a uh match from private uh sources. Uh 9:13 however, my understanding is that the agency is still hoping to raise uh some funds uh to contribute to this project uh through private uh avenues."
+     }
+    ],
+    "excerpts": [
+     "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+     "Uh, Mr. Chair, uh my understanding is that there was uh not a uh there was no 9:04 proviso language uh that would require a uh match from private uh sources. Uh 9:13 however, my understanding is that the agency is still hoping to raise uh some funds uh to contribute to this project uh through private uh avenues."
+    ],
+    "page_number": 3,
+    "confidence": 88,
+    "attributes": {
+     "amount": "$5 million requested; $10 million previously approved",
+     "outcome": "Additional funding requested",
+     "deadline": null,
+     "actor": "Kansas State Fair",
+     "agency": "Kansas State Fair",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "budget",
+    "title": "Water appropriation database portal improvements",
+    "summary": "The Kansas Department of Agriculture requested $100,000 from the state water plan fund for fiscal year 2028 to accelerate development and improve the interfaces of its water appropriation digital portals.",
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+     }
+    ],
+    "excerpts": [
+     "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+    ],
+    "page_number": 6,
+    "confidence": 90,
+    "attributes": {
+     "amount": "$100,000",
+     "outcome": "Funding requested",
+     "deadline": null,
+     "actor": "Kansas Department of Agriculture",
+     "agency": "Kansas Department of Agriculture",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "Western Kansas GMD3 water rights reductions",
+    "summary": "A committee member said the chief engineer had made a decision affecting agricultural water rights in western Kansas’s GMD3, with reductions of 68%, 75% or 100% for some rights holders. The member disputed the decision and its relationship to the district’s conservation plan.",
+    "references": [
+     {
+      "heading": "Reported decision",
+      "quote": "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision."
+     }
+    ],
+    "excerpts": [
+     "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision."
+    ],
+    "page_number": 9,
+    "confidence": 78,
+    "attributes": {
+     "amount": null,
+     "outcome": "Water rights reductions reported by a committee member",
+     "deadline": null,
+     "actor": "Chief engineer",
+     "agency": null,
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Kansas budget committee reviewed State Fair and Agriculture Department requests and discussed disputed water management and ARPA funding issues.",
+  "summary_text": "A legislative fiscal analyst presented the Kansas State Fair’s fiscal year 2027 and 2028 budget requests. Members discussed a canceled $250,000 ARPA allocation for fairgrounds lighting and a possible letter asking the governor’s office to prioritize previously approved ARPA items. The chair and analyst also differed on whether private matching funds had been required for the Bison Arena project.\n\nThe analyst then presented Department of Agriculture requests, including funding for food safety, dam inspections and groundwater management. Representative Gats criticized a chief engineer’s water-rights decision in western Kansas. The excerpts end during another member’s question and do not show any committee votes or final decisions.",
+  "key_points": [
+   "For fiscal year 2027, the State Fair requested $250,000 in State General Fund money for LED lighting after its previously approved ARPA funding was canceled, and $750,000 for dairy barn upgrades.",
+   "A preliminary estimate presented at the meeting put the remaining ARPA balance at about $40 million at the beginning of December. Members discussed, but did not decide on, a letter to the governor’s office.",
+   "For fiscal year 2028, the State Fair requested $5 million in State General Fund money to continue renovating Bison Arena; the analyst said $10 million had previously been approved.",
+   "The Agriculture Department requested ongoing fiscal year 2028 funding of $500,000 for food safety and lodging, $650,000 for water structures and flood management, and $500,000 plus five full-time positions for groundwater project management.",
+   "Representative Gats said a chief engineer’s decision had substantially cut some agricultural water rights in western Kansas and criticized the proposed groundwater management funding.",
+   "The Agriculture Department’s revised fiscal year 2027 request included a $2 million increase for water-rights transition assistance and a $2.8 million decrease in federal conservation grants."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Kansas State Fairgrounds LED lighting",
+   "summary": "The Kansas State Fair requested $250,000 for fiscal year 2027 to complete the fairgrounds’ transition to LED lighting after previously approved ARPA funding was canceled. Committee members discussed whether the ARPA money could still be allocated.",
+   "excerpt": "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+   "excerpts": [
+    "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+    "Thank Mr. Chairman. So on this topic of the lighting, I don't know if this is for you for research. I don't know if it's necessarily for our 5:12 fiscal analyst, but the money was approved by us then denied by the administration. 5:20 And so we're up against the clock. We've got a a few days before the money has to be out the door. Can the money still be allocated to the lighting, the $250,000?"
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": "$250,000",
+    "outcome": "Funding requested; ARPA allocation discussed",
+    "deadline": null,
+    "actor": "Kansas State Fair",
+    "agency": "Kansas State Fair",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+     "Thank Mr. Chairman. So on this topic of the lighting, I don't know if this is for you for research. I don't know if it's necessarily for our 5:12 fiscal analyst, but the money was approved by us then denied by the administration. 5:20 And so we're up against the clock. We've got a a few days before the money has to be out the door. Can the money still be allocated to the lighting, the $250,000?"
+    ],
+    "references": [
+     {
+      "heading": "Funding request",
+      "quote": "Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs."
+     },
+     {
+      "heading": "Funding discussion",
+      "quote": "Thank Mr. Chairman. So on this topic of the lighting, I don't know if this is for you for research. I don't know if it's necessarily for our 5:12 fiscal analyst, but the money was approved by us then denied by the administration. 5:20 And so we're up against the clock. We've got a a few days before the money has to be out the door. Can the money still be allocated to the lighting, the $250,000?"
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "9dc7293c39c77b2498ca9a1aba0cf66bb3ace522202cb80cae8838a2a7dfee4e"
+  },
+  {
+   "event_type": "budget",
+   "title": "Kansas State Fairgrounds dairy barn upgrades",
+   "summary": "The Kansas State Fair requested a one-time $750,000 state general fund addition for fiscal year 2027 to upgrade the dairy barn. The building needs electrical and structural work, and the agency is seeking additional funding with partners.",
+   "excerpt": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades.",
+   "excerpts": [
+    "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": "$750,000",
+    "outcome": "Funding requested",
+    "deadline": null,
+    "actor": "Kansas State Fair",
+    "agency": "Kansas State Fair",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+    ],
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "7dccc621811191d23ecaa19e13780fe0d40635e7428721a5a22d31cd8b0961f8"
+  },
+  {
+   "event_type": "budget",
+   "title": "Bison Arena agricultural innovation center",
+   "summary": "The Kansas State Fair requested an additional $5 million for fiscal year 2028 to continue renovating Bison Arena into an agricultural innovation center. The transcript identifies $10 million previously approved for the ongoing project but does not identify an award for the additional work.",
+   "excerpt": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+   "excerpts": [
+    "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+    "Uh, Mr. Chair, uh my understanding is that there was uh not a uh there was no 9:04 proviso language uh that would require a uh match from private uh sources. Uh 9:13 however, my understanding is that the agency is still hoping to raise uh some funds uh to contribute to this project uh through private uh avenues."
+   ],
+   "page_number": 1,
+   "confidence": 88,
+   "attributes": {
+    "amount": "$5 million requested; $10 million previously approved",
+    "outcome": "Additional funding requested",
+    "deadline": null,
+    "actor": "Kansas State Fair",
+    "agency": "Kansas State Fair",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+     "Uh, Mr. Chair, uh my understanding is that there was uh not a uh there was no 9:04 proviso language uh that would require a uh match from private uh sources. Uh 9:13 however, my understanding is that the agency is still hoping to raise uh some funds uh to contribute to this project uh through private uh avenues."
+    ],
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events. As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays."
+     },
+     {
+      "heading": "Additional funding",
+      "quote": "Uh, Mr. Chair, uh my understanding is that there was uh not a uh there was no 9:04 proviso language uh that would require a uh match from private uh sources. Uh 9:13 however, my understanding is that the agency is still hoping to raise uh some funds uh to contribute to this project uh through private uh avenues."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "23effa9b9c40775431f0fc8a3f269ec77ae422b0edb640b41e5eb3bb2d9988e4"
+  },
+  {
+   "event_type": "budget",
+   "title": "Water appropriation database portal improvements",
+   "summary": "The Kansas Department of Agriculture requested $100,000 from the state water plan fund for fiscal year 2028 to accelerate development and improve the interfaces of its water appropriation digital portals.",
+   "excerpt": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology.",
+   "excerpts": [
+    "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+   ],
+   "page_number": 1,
+   "confidence": 90,
+   "attributes": {
+    "amount": "$100,000",
+    "outcome": "Funding requested",
+    "deadline": null,
+    "actor": "Kansas Department of Agriculture",
+    "agency": "Kansas Department of Agriculture",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+    ],
+    "references": [
+     {
+      "heading": "Funding request and scope",
+      "quote": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "827a7b05f0fb1327ca533a119ffccfa4944d288654f1806fa4fc7a6be8a05f55"
+  },
+  {
+   "event_type": "decision",
+   "title": "Western Kansas GMD3 water rights reductions",
+   "summary": "A committee member said the chief engineer had made a decision affecting agricultural water rights in western Kansas’s GMD3, with reductions of 68%, 75% or 100% for some rights holders. The member disputed the decision and its relationship to the district’s conservation plan.",
+   "excerpt": "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision.",
+   "excerpts": [
+    "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision."
+   ],
+   "page_number": 1,
+   "confidence": 78,
+   "attributes": {
+    "amount": null,
+    "outcome": "Water rights reductions reported by a committee member",
+    "deadline": null,
+    "actor": "Chief engineer",
+    "agency": null,
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision."
+    ],
+    "references": [
+     {
+      "heading": "Reported decision",
+      "quote": "Over the last several weeks, the chief engineer made made a decision that actually violates that sentiment uh very 23:48 boldly. and maybe it was for conversation purposes, but then then 23:54 coming and having a $500,000 ask for a purpose that has already been violated. 24:02 Pumpers of in agriculture, 75% of their water rights got cut, 24:11 68% of their water rights, some of them 100% of their water rights. when the GMD3 24:17 had a 10-year plan that would have cut twice as much water, would have conserved twice as much water than this 24:27 pick and choose and don't really know how the decision was made because then there wasn't any negotiations after that decision."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "0743bd4648d9dd7382fc85530d6aa5fa6693f04b6fff5b269663002f2976fb72"
+  }
+ ],
+ "eval": {
+  "case": "kansas_agriculture",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 224.8,
+  "error": ""
+ }
+}

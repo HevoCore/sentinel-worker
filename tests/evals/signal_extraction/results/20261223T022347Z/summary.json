@@ -1,0 +1,2043 @@
+{
+ "run": "20261223T022347Z",
+ "v2_prompt_version": "signals-v2@90e2a88cf5",
+ "variants": {
+  "v1": {
+   "cases_passed": "0/7",
+   "unsupported_claim_rate_model": 0.242,
+   "unsupported_claims_model": "39/161",
+   "unsupported_claim_rate_shipped": 0.242,
+   "unsupported_claims_shipped": "39/161",
+   "outcome_accuracy": "0/2",
+   "pre_rfp_precision": 0.5,
+   "pre_rfp_precision_counts": "2/4",
+   "pre_rfp_recall": "2/2",
+   "all_shipped_pre_rfp": [
+    "santa_barbara: Cabrillo rail bridge and Los Patos underpass replacements",
+    "boonville: Local license plate reader data hosting",
+    "ellsworth: New water treatment plant",
+    "ellsworth: Water treatment plant lagoon and intake improvements",
+    "litchfield: Griffin Memorial School renovation and addition",
+    "rapid_city: Skyline Drive rehabilitation",
+    "kansas_agriculture: Kansas State Fairgrounds LED lighting",
+    "kansas_agriculture: Kansas State Fairgrounds dairy barn upgrades",
+    "kansas_agriculture: Bison Arena agricultural innovation center",
+    "kansas_agriculture: Water appropriation database portal improvements"
+   ],
+   "claim_examples": [
+    {
+     "case": "santa_barbara",
+     "title": "Cabrillo rail bridge and Los Patos underpass replacements",
+     "claim": "Los Patos",
+     "where": "summary"
+    },
+    {
+     "case": "santa_barbara",
+     "title": "Coastal Zone Adaptation Plan contract",
+     "claim": "Coastal Zone Adaptation Plan. The",
+     "where": "summary"
+    },
+    {
+     "case": "santa_barbara",
+     "title": "Santa Barbara Airport food and beverage concession",
+     "claim": "Santa Barbara Airport. The",
+     "where": "summary"
+    },
+    {
+     "case": "santa_barbara",
+     "title": "César Chávez street-renaming business assistance",
+     "claim": "$150,000",
+     "where": "summary"
+    },
+    {
+     "case": "santa_barbara",
+     "title": "César Chávez street-renaming business assistance",
+     "claim": "150000",
+     "where": "attributes.amount"
+    },
+    {
+     "case": "santa_barbara",
+     "title": "Employee classification and salary adjustments",
+     "claim": "January 9",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "Local license plate reader data hosting",
+     "claim": "Missouri",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "License plate reader oversight",
+     "claim": "Brad Wooldridge",
+     "where": "attributes.actor"
+    },
+    {
+     "case": "boonville",
+     "title": "Accounts and claims appropriation",
+     "claim": "7",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "Administrative fee schedule",
+     "claim": "6",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "Administrative fee schedule",
+     "claim": "Discussion",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "2025 comprehensive plan",
+     "claim": "7",
+     "where": "summary"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "$17,563,300",
+     "where": "summary"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "$1,062,300,",
+     "where": "summary"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "$1,063,300",
+     "where": "summary"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "6",
+     "where": "summary"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "$1,062,300",
+     "where": "attributes.amount"
+    },
+    {
+     "case": "ellsworth",
+     "title": "New water treatment plant",
+     "claim": "$1,063,300",
+     "where": "attributes.amount"
+    },
+    {
+     "case": "litchfield",
+     "title": "Griffin Memorial School renovation and addition",
+     "claim": "Griffin Memorial School",
+     "where": "summary"
+    },
+    {
+     "case": "litchfield",
+     "title": "Griffin Memorial School renovation and addition",
+     "claim": "Ronald",
+     "where": "attributes.actor"
+    }
+   ],
+   "usage": {
+    "input": 94068,
+    "output": 33234,
+    "web_calls": 0,
+    "seconds": 1428.3999999999999
+   },
+   "rows": [
+    {
+     "case": "santa_barbara",
+     "expected": "dropped (topic mismatch)",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "title": "Cabrillo rail bridge and Los Patos underpass replacements",
+      "event_type": "budget",
+      "outcome": "Budget amendment approved on consent",
+      "confidence": 85,
+      "quotes": [
+       "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso",
+       "22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific",
+       "28:37 Y el concejal Armon, sí, el concejal Jordan y el alcalde Rouse. Y eso es unánime y retomaremos los temas retirados después del periodo de 28:44 comentarios del público."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "Cabrillo rail bridge and Los Patos underpass replacements"
+      ]
+     },
+     "checks": {
+      "pre_rfp": false,
+      "no_off_topic_quote": false
+     }
+    },
+    {
+     "case": "boonville",
+     "expected": "public_comment, likelihood <= 30",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pending",
+      "title": "License plate reader oversight",
+      "event_type": "public_comment",
+      "outcome": "Existing police board recommended for further review",
+      "confidence": 95,
+      "quotes": [
+       "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing.",
+       "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": [
+       "Local license plate reader data hosting"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "event_type": true,
+      "speaker_role": null,
+      "max_likelihood": null,
+      "jurisdiction": false
+     }
+    },
+    {
+     "case": "waverly",
+     "expected": "bid_stage, motion_made",
+     "view": {
+      "found": false,
+      "model_found": false,
+      "status": "absent",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": null,
+      "outcome": false,
+      "jurisdiction": false
+     }
+    },
+    {
+     "case": "ellsworth",
+     "expected": "financing_only",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "title": "Water treatment plant lagoon and intake improvements",
+      "event_type": "budget",
+      "outcome": "Considered; vote not shown",
+      "confidence": 95,
+      "quotes": [
+       "the first piece, the the million 063300, which is the one that that [Page 8] 19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials.",
+       "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work.",
+       "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "New water treatment plant",
+       "Water treatment plant lagoon and intake improvements"
+      ]
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": null,
+      "max_likelihood": null,
+      "jurisdiction": false
+     }
+    },
+    {
+     "case": "litchfield",
+     "expected": "financing_only, named firms covering design and construction management",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pending",
+      "title": "School and town warrant article recommendations",
+      "event_type": "action_item",
+      "outcome": "Recommendation votes scheduled",
+      "confidence": 99,
+      "quotes": [
+       "21:11 All right. So, that is our acceptance of minutes. Now, we're going to move into our business part of the meeting for 21:20 those watching at home. Tonight is focused on warrant article reviews and presentations by both the school and the town. This is an opportunity for the 21:28 budget committee to ask questions. Um there's no voting or action being taken tonight on said warrant articles to support or not support. That'll happen 21:37 at our January 7th meeting. Um this is simply an opportunity to see the warrant articles that are being proposed for um the ballots in March and for us to ask 21:46 any questions around those warrant articles."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": [
+       "Griffin Memorial School renovation and addition"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": null,
+      "awarded_scope_includes": null,
+      "jurisdiction": false
+     }
+    },
+    {
+     "case": "rapid_city",
+     "expected": "pre_rfp with open construction scope",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "title": "Skyline Drive rehabilitation",
+      "event_type": "procurement",
+      "outcome": "Presentation acknowledged",
+      "confidence": 98,
+      "quotes": [
+       "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+       "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+       "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there.",
+       "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+       "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "Skyline Drive rehabilitation"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": null,
+      "open_scope_includes": null,
+      "jurisdiction": false
+     }
+    },
+    {
+     "case": "kansas_agriculture",
+     "expected": "pre_rfp, outcome requested",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "title": "Water appropriation database portal improvements",
+      "event_type": "budget",
+      "outcome": "Funding requested",
+      "confidence": 90,
+      "quotes": [
+       "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+      ],
+      "jurisdiction_status": "metadata_only",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "Kansas State Fairgrounds LED lighting",
+       "Kansas State Fairgrounds dairy barn upgrades",
+       "Bison Arena agricultural innovation center",
+       "Water appropriation database portal improvements"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": null,
+      "outcome": false,
+      "jurisdiction": false
+     }
+    }
+   ]
+  },
+  "v2": {
+   "cases_passed": "0/7",
+   "unsupported_claim_rate_model": 0.035,
+   "unsupported_claims_model": "4/114",
+   "unsupported_claim_rate_shipped": 0.0,
+   "unsupported_claims_shipped": "0/72",
+   "outcome_accuracy": "1/2",
+   "pre_rfp_precision": null,
+   "pre_rfp_precision_counts": "0/0",
+   "pre_rfp_recall": "0/2",
+   "all_shipped_pre_rfp": [
+    "ellsworth: New water treatment plant",
+    "kansas_agriculture: Kansas State Fairgrounds LED lighting",
+    "kansas_agriculture: Kansas State Fairgrounds dairy barn upgrades"
+   ],
+   "claim_examples": [
+    {
+     "case": "santa_barbara",
+     "title": "Coastal Zone Adaptation Plan contract amendment",
+     "claim": "Coastal Zone Adaptation Plan",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "Administrative fee schedule",
+     "claim": "Discussion",
+     "where": "summary"
+    },
+    {
+     "case": "litchfield",
+     "title": "Owner's project management for Griffin Memorial School",
+     "claim": "Griffin Memorial School",
+     "where": "summary"
+    },
+    {
+     "case": "rapid_city",
+     "title": "Skyline Drive retaining wall rehabilitation",
+     "claim": "Skyline Drive",
+     "where": "summary"
+    }
+   ],
+   "usage": {
+    "input": 320620,
+    "output": 42828,
+    "web_calls": 13,
+    "seconds": 912.5
+   },
+   "rows": [
+    {
+     "case": "santa_barbara",
+     "expected": "dropped (topic mismatch)",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "unknown",
+      "model_scores": {
+       "evidence_support": 64,
+       "procurement_likelihood": 55
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Cabrillo Boulevard railway bridge and Los Patos underpass replacement",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "proposed",
+      "speaker_role": "unknown",
+      "scores": {
+       "evidence_support": 54,
+       "procurement_likelihood": 30
+      },
+      "caps": [
+       "procurement_likelihood 55->30 (named_firm_covers_scope)"
+      ],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 54/70, likelihood 30/50)"
+      ],
+      "awarded_scope": [
+       "services"
+      ],
+      "open_scope": [],
+      "flags": [
+       "interpreted_or_translated"
+      ],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Santa Barbara",
+       "state_code": "CA",
+       "state_name": "California",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names California 10x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "confirmed",
+       "state_code": "CA",
+       "sources": [
+        {
+         "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=1198",
+         "title": "Regular City Council Meeting - 12/15/2026 2:00:00 PM - OnBase Agenda Online",
+         "supports": "Agenda for the City of Santa Barbara’s December 15, 2026 meeting includes a resolution 'Adopting the Budget for Fiscal Year 2027, to Appropriate Funds for the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project.'"
+        },
+        {
+         "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda",
+         "title": "Santa Barbara City Council Regular Meeting Agenda",
+         "supports": "Confirms the same FY 2027 budget appropriation item for the Cabrillo Boulevard and Union Pacific Railroad Bridge and Los Patos Undercrossing Replacement Projects, along with a related design funding item."
+        },
+        {
+         "url": "https://santabarbaraca.gov/CabrilloUPRR",
+         "title": "Pedestrian and Bicycle Improvements Project on East Cabrillo Boulevard & the Replacement of the Union Pacific Railroad Bridge Project",
+         "supports": "City project page describes the Cabrillo Boulevard / Union Pacific Railroad bridge replacement project at the City of Santa Barbara and says the City is managing design and construction with SBCAG."
+        },
+        {
+         "url": "https://santabarbaraca.gov/LosPatosUnderpass",
+         "title": "Los Patos Underpass Removal Project",
+         "supports": "City project page describes the related Los Patos Underpass Removal Project and states it is connected to construction of a new rail bridge over Cabrillo Boulevard."
+        }
+       ],
+       "notes": "The signal is confirmed: the City of Santa Barbara has an FY 2027 budget amendment/appropriation tied to this exact project. The project is also documented on the City’s own project pages and meeting agenda materials."
+      },
+      "procurement_history": {
+       "prior_awards": [
+        {
+         "firm": "TY Lin International",
+         "scope": "services",
+         "date": "2026-12-15",
+         "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda",
+         "evidence": "Agenda recommends a City Professional Services contract with TY Lin International in the amount of $2,313,003 for design of the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project."
+        }
+       ],
+       "solicitations": [
+        {
+         "title": "Increase in Grant Funding and Design Contract for the Cabrillo Boulevard and Union Pacific Railroad Bridge and Los Patos Undercrossing Replacement Projects",
+         "status": "unknown",
+         "date": "2026-12-15",
+         "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda"
+        }
+       ],
+       "notes": "Only exact-project procurement items found in the City’s meeting materials and project pages were included. No separate bid portal solicitation record for construction was located in the sources reviewed."
+      },
+      "research_changes": [
+       "awarded_scope += services (TY Lin International)"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 1
+       },
+       "claims": {
+        "checked": 4,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "The council was presented with increased grant funding and a design contract for the Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects."
+        ]
+       }
+      },
+      "clip": {
+       "start_sec": 1311,
+       "end_sec": 1432,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título."
+      ],
+      "confidence": 30,
+      "language": "es",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "no_off_topic_quote": false
+     }
+    },
+    {
+     "case": "boonville",
+     "expected": "public_comment, likelihood <= 30",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "discussed",
+      "model_event_type": "other",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 85,
+       "procurement_likelihood": 45
+      },
+      "model_open_scope": [
+       "equipment"
+      ],
+      "model_awarded_scope": [
+       "services"
+      ],
+      "title": "Local hosting for license plate camera data",
+      "event_type": "other",
+      "signal_class": "pre_rfp",
+      "outcome": "discussed",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 75,
+       "procurement_likelihood": 45
+      },
+      "caps": [],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 75/70, likelihood 45/50)"
+      ],
+      "awarded_scope": [
+       "services"
+      ],
+      "open_scope": [
+       "equipment"
+      ],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Boonville",
+       "state_code": "IN",
+       "state_name": "Indiana",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "MO",
+       "evidence": [
+        "transcript names Missouri 6x and Indiana 0x",
+        "web sources place this agency in MO"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "confirmed",
+       "state_code": "MO",
+       "sources": [
+        {
+         "url": "https://deflocktheusa.com/docket/missouri/boonville/on-the-agenda-boonville-city-council-meeting-automated-license-plate-dec-21/",
+         "title": "On the agenda: Boonville City Council Meeting — automated license plate (Dec 21)",
+         "supports": "Reports the Boonville City Council ALPR discussion and quotes the Dec. 16 memo stating that 'In the new year, Kate and Teresa will add this issue to our annual discussion with Infinitech to determine the path forward and will provide cost estimates' regarding hosting data within city servers."
+        },
+        {
+         "url": "https://boonvillemo.org/",
+         "title": "Home - City of Boonville",
+         "supports": "Confirms this is the City of Boonville, Missouri, and that city council materials are posted on the city website."
+        },
+        {
+         "url": "https://boonvillemo.org/government-services/city-council/",
+         "title": "City Council - City of Boonville",
+         "supports": "Confirms the City Council is the relevant governing body for Boonville and that council meeting packets are available online."
+        }
+       ],
+       "notes": "The signal matches the same project at the same agency: ALPR/license plate camera data hosting for the City of Boonville. The available evidence is from a meeting packet/memo reproduced by DeFlock, not from the city site itself. I did not find a contrary source; however, I also did not locate the city-hosted packet directly through the portal in this search."
+      },
+      "procurement_history": {
+       "prior_awards": [],
+       "solicitations": [],
+       "notes": "No exact-project prior award or solicitation record was located in the city website, procurement portal, council minutes, or local news during this search."
+      },
+      "research_changes": [
+       "jurisdiction conflict: web says MO"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 2
+       },
+       "claims": {
+        "checked": 5,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "in-house system for license plate camera data",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "The mayor discussed an in-house system for license plate camera data and raised concerns about access to other agencies' data."
+        ]
+       }
+      },
+      "clip": {},
+      "quotes": [
+       "The only other comment I had was, and again, I'm going off of a memorandum that Joe Pangburn had put out. We'd sent out to you on the license plate cameras, and one thing I would question, or at least concerns me is we talk about doing an in-house system where we basically keep all the data on a local system, and you can do that. And Joe's memo, if you go back and look at his memo, it's in paragraph five of his memo, indicates you can have a closed system operation.",
+       "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work."
+      ],
+      "confidence": 45,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "event_type": false,
+      "speaker_role": false,
+      "max_likelihood": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "waverly",
+     "expected": "bid_stage, motion_made",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "bid_stage",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "bid_stage",
+      "model_outcome": "approved",
+      "model_event_type": "procurement",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 95,
+       "procurement_likelihood": 85
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "13th Avenue Southwest reconstruction",
+      "event_type": "procurement",
+      "signal_class": "bid_stage",
+      "outcome": "approved",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 95,
+       "procurement_likelihood": 85
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Waverly",
+       "state_code": "AL",
+       "state_name": "Alabama",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "IA",
+       "evidence": [
+        "transcript names Iowa 4x and Alabama 0x",
+        "web sources place this agency in IA"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "not_found",
+       "state_code": "IA",
+       "sources": [
+        {
+         "url": "https://www.waverlyia.com/public-works/services/construction-projects.aspx",
+         "title": "Construction Projects - The City of Waverly",
+         "supports": "Lists current Waverly construction projects and bid dates, but does not show a 13th Avenue Southwest reconstruction project, January 19, 2027 bid letting, or February 1, 2027 public hearing."
+        },
+        {
+         "url": "https://www.waverlyia.com/city-information/city-administration/city-council/city-council-minutes.aspx",
+         "title": "City Council Agendas & Minutes - The City of Waverly",
+         "supports": "City council agendas and minutes repository for Waverly, but no cited page here confirms the specific 13th Avenue Southwest reconstruction signal."
+        },
+        {
+         "url": "https://www.waverlyia.com/webres/File/Annual%20Report/Administration%20Annual%20Report%20-%202022-2023.pdf#page=11",
+         "title": "Administration Annual Report - 2022-2023",
+         "supports": "Shows Waverly had previously supported extension work for 13th Avenue SW west of 4th Street SW, indicating the corridor exists in city records, but not the claimed 2027 reconstruction bid letting/hearing."
+        }
+       ],
+       "notes": "I could verify that Waverly, Iowa has references to 13th Ave SW in prior city records, but I did not find a source confirming the exact reconstruction project, the January 19, 2027 bid letting date, or the February 1, 2027 public hearing date. The state on file should be IA, not AL."
+      },
+      "procurement_history": {
+       "prior_awards": [],
+       "solicitations": [],
+       "notes": "No exact-project prior awards or solicitations were found in the searched city sources."
+      },
+      "research_changes": [
+       "jurisdiction conflict: web says IA"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 2
+       },
+       "claims": {
+        "checked": 8,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 674,
+       "end_sec": 795,
+       "extended_to_vote": true
+      },
+      "quotes": [
+       "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+       "Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes."
+      ],
+      "confidence": 85,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": true,
+      "outcome": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "ellsworth",
+     "expected": "financing_only",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 90,
+       "procurement_likelihood": 65
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Water treatment plant lagoon and intake improvements",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "proposed",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 50,
+       "procurement_likelihood": 65
+      },
+      "caps": [
+       "evidence_support 90->50 (web_contradicted)"
+      ],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 50/70, likelihood 65/50)"
+      ],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Ellsworth",
+       "state_code": "IA",
+       "state_name": "Iowa",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "ME",
+       "evidence": [
+        "transcript names Maine 9x and Iowa 0x"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "contradicted",
+       "state_code": "IA",
+       "sources": [
+        {
+         "url": "https://www.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/2026-Draft-PPL.pdf#page=1",
+         "title": "2026 Draft Public Project List",
+         "supports": "Lists 'City of Ellsworth Water Department' project 'Water Treatment Facility - Lagoons and Intake' for $1,500,000, but this is for Ellsworth, Maine (ME0090520), not Ellsworth, Iowa."
+        },
+        {
+         "url": "https://classifieds.ellsworthamerican.com/archives/classified/0616473-20261217",
+         "title": "PUBLIC HEARING- CITY OF ELLSWORTH GENERAL OBLIGATION BONDS",
+         "supports": "Shows the $1,500,000 loan and bonds/BANs for lagoon and intake improvements at the new water treatment plant were proposed by the City of Ellsworth in a Maine legal notice."
+        },
+        {
+         "url": "https://mainescanner.com/stories/meeting-hDNZ6TVoRN0",
+         "title": "Ellsworth Council approves water plant loans, new clerk, and harbor easements",
+         "supports": "Reports the Ellsworth City Council approved loans for water treatment plant and lagoon improvements, again referring to Ellsworth, Maine."
+        }
+       ],
+       "notes": "The signal matches Ellsworth, Maine, not the agency on file (Ellsworth City Council, Iowa). I found no evidence tying this specific $1.5 million lagoon and intake project to Ellsworth, Iowa."
+      },
+      "procurement_history": {
+       "prior_awards": [],
+       "solicitations": [],
+       "notes": "No exact-project procurement record found for Ellsworth, Iowa. Search results instead pointed to the Maine project and unrelated Iowa water-plant references."
+      },
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 1
+       },
+       "claims": {
+        "checked": 3,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 1538,
+       "end_sec": 1650,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it."
+      ],
+      "confidence": 50,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": [
+       "New water treatment plant"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": false,
+      "max_likelihood": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "litchfield",
+     "expected": "financing_only, named firms covering design and construction management",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "bid_stage",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "unknown",
+      "model_scores": {
+       "evidence_support": 85,
+       "procurement_likelihood": 65
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Griffin Memorial School renovation and addition",
+      "event_type": "budget",
+      "signal_class": "bid_stage",
+      "outcome": "proposed",
+      "speaker_role": "unknown",
+      "scores": {
+       "evidence_support": 75,
+       "procurement_likelihood": 30
+      },
+      "caps": [
+       "procurement_likelihood 65->30 (named_firm_covers_scope)"
+      ],
+      "gate_reasons": [],
+      "awarded_scope": [
+       "design",
+       "construction_management"
+      ],
+      "open_scope": [],
+      "flags": [
+       "self_correction",
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Litchfield",
+       "state_code": "CT",
+       "state_name": "Connecticut",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "NH",
+       "evidence": [
+        "transcript names New Hampshire 3x and Connecticut 0x",
+        "web sources place this agency in NH"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "confirmed",
+       "state_code": "NH",
+       "sources": [
+        {
+         "url": "https://www.sentinelbyhc.com/opportunities/litchfield-school-district-griffin-memorial-school-renovation-and-additi",
+         "title": "Griffin Memorial School renovation and addition bond warrant article — Sentinel",
+         "supports": "States Litchfield School District presented Warrant Article 1 for $38,943,744 to fund design, construction, furnishing, equipping, and related costs for renovations and an addition to Griffin Memorial School, with $38,693,744 in bonds and $250,000 from capital reserve funds."
+        },
+        {
+         "url": "https://litchfieldnh.gov/AgendaCenter/ViewFile/Minutes/_12182025-846#page=9",
+         "title": "Approved_LBC20251218",
+         "supports": "Shows the warrant article language for the Griffin Memorial School renovation and addition, including withdrawal from the Litchfield School District Capital Improvement Expendable Trust Fund and an additional sum for the first year's bond or note payment."
+        },
+        {
+         "url": "https://www.merrimackjournal.com/news/2026-10-30-litchfield-griffin-memorial-school-renovation-38-million-tax-impact-selectmen/",
+         "title": "Litchfield school officials outline $38 million Griffin Memorial renovation to selectmen",
+         "supports": "Local news describing the Griffin Memorial School renovation project at Litchfield, with construction and addition details and funding/tax-impact discussion tied to the same project."
+        }
+       ],
+       "notes": "The project matches the same agency and project name in Litchfield School District, NH, not Litchfield, CT. The core claim is supported by the project materials and local reporting. The amount in the signal is consistent with the article amount, but the agency/place on file should be NH rather than CT."
+      },
+      "procurement_history": {
+       "prior_awards": [
+        {
+         "firm": "Harriman",
+         "scope": "design",
+         "date": "2025-02",
+         "url": "https://www.griffinmemorialschoolproject.com/about",
+         "evidence": "Project site states Harriman was brought on as the Architecture/Engineering firm to oversee the project."
+        },
+        {
+         "firm": "Harvey Construction",
+         "scope": "construction_management",
+         "date": "2026-10-01",
+         "url": "https://civiciq.com/public-contract/town-of-litchfield-nh-harriman-and-harvey-construction-professional-services-2026-10-01",
+         "evidence": "Describes a contract for Harriman and Harvey Construction to prepare estimates, schematics, and a guaranteed maximum price for the proposed Griffin Memorial School renovation."
+        }
+       ],
+       "solicitations": [
+        {
+         "title": "Request for Proposal for preconstruction services related to Griffin Memorial School renovation/addition",
+         "status": "closed",
+         "date": "2025-02",
+         "url": "https://www.griffinmemorialschoolproject.com/about"
+        },
+        {
+         "title": "Griffin Memorial School renovation and addition bond warrant article",
+         "status": "open",
+         "date": "2026-12-17",
+         "url": "https://www.sentinelbyhc.com/opportunities/litchfield-school-district-griffin-memorial-school-renovation-and-additi"
+        }
+       ],
+       "notes": "Public materials indicate a preconstruction RFP was issued and professional services were contracted for project planning. The bond warrant article was the active financing solicitation/authorization signal at the cited meeting date."
+      },
+      "research_changes": [
+       "awarded_scope += design (Harriman)",
+       "awarded_scope += construction_management (Harvey Construction)",
+       "solicitation already open: pre_rfp -> bid_stage",
+       "jurisdiction conflict: web says NH"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 2
+       },
+       "claims": {
+        "checked": 8,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "design, construction, furnishing, equipping and related costs",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "A proposed warrant article calls for $ 38,943,744 for the design, construction, furnishing, equipping and related costs of a renovation and addition to Griffin Memorial School."
+        ]
+       },
+       "state_rejected": "CT (Connecticut)"
+      },
+      "clip": {
+       "start_sec": 1362,
+       "end_sec": 1515,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+       "It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now."
+      ],
+      "confidence": 30,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": false,
+      "awarded_scope_includes": true,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "rapid_city",
+     "expected": "pre_rfp with open construction scope",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "bid_stage",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "bid_stage",
+      "model_outcome": "discussed",
+      "model_event_type": "procurement",
+      "model_speaker_role": "vendor",
+      "model_scores": {
+       "evidence_support": 88,
+       "procurement_likelihood": 75
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Skyline Drive rehabilitation phases one and two",
+      "event_type": "procurement",
+      "signal_class": "bid_stage",
+      "outcome": "discussed",
+      "speaker_role": "vendor",
+      "scores": {
+       "evidence_support": 88,
+       "procurement_likelihood": 30
+      },
+      "caps": [
+       "procurement_likelihood 75->30 (named_firm_covers_scope)"
+      ],
+      "gate_reasons": [],
+      "awarded_scope": [
+       "design"
+      ],
+      "open_scope": [],
+      "flags": [
+       "self_correction"
+      ],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Rapid",
+       "state_code": "SD",
+       "state_name": "South Dakota",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names South Dakota 1x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "confirmed",
+       "state_code": "SD",
+       "sources": [
+        {
+         "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+         "title": "Proceedings for the City Council",
+         "supports": "City of Rapid City council minutes show approval of a professional services agreement for 'Skyline Drive Rehabilitation - Quincy Street to Tower Road' (Project No. 2658/CIP No. 50153) with FMG Engineering."
+        },
+        {
+         "url": "https://www.rcgov.org/images/PW_Monthly_Spreadsheet_-_March_2025.pdf#page=4",
+         "title": "Engineering Monthly Report - March 2025",
+         "supports": "City engineering report lists project 2658 as 'Skyline Drive Rehabilitation Design - Quincy St to Tower Rd' in conceptual design."
+        },
+        {
+         "url": "https://dot.sd.gov/inside-sddot/media/news-stories/kelo-meetings-are-set-on-sddot-s-2027-highway-projects/",
+         "title": "KELO: Meetings are set on SDDOT’s 2027 highway projects",
+         "supports": "SDDOT says the tentative 2027 STIP includes Rapid City regional office projects and that final approval for the 2027-2030 STIP was scheduled for August 27; this supports the broader letting timeline context but does not specifically mention Skyline Drive."
+        }
+       ],
+       "notes": "The exact project is confirmed at the City of Rapid City. The funding/let-out detail in the user summary ($7.1 million received; first two phases sent to letting with DOT in August 2027) was not directly found in the sourced materials, so only the project identity is confirmed from primary city records."
+      },
+      "procurement_history": {
+       "prior_awards": [
+        {
+         "firm": "FMG Engineering",
+         "scope": "design",
+         "date": "2024-10-01",
+         "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+         "evidence": "Council approved an agreement for professional services for Skyline Drive Rehabilitation - Quincy Street to Tower Road (Project No. 2658/CIP No. 50153), amount not to exceed $412,655.00."
+        }
+       ],
+       "solicitations": [
+        {
+         "title": "Skyline Drive Rehabilitation - Quincy Street to Tower Road",
+         "status": "closed",
+         "date": "2024-10-01",
+         "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2"
+        }
+       ],
+       "notes": "No solicitation record for the specific 'phases one and two' letting in August 2027 was located in the searched sources."
+      },
+      "research_changes": [
+       "awarded_scope += design (FMG Engineering)"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 2
+       },
+       "claims": {
+        "checked": 5,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 1246,
+       "end_sec": 1352,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+       "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+      ],
+      "confidence": 30,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": false,
+      "open_scope_includes": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "kansas_agriculture",
+     "expected": "pre_rfp, outcome requested",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "requested",
+      "model_event_type": "budget",
+      "model_speaker_role": "staff",
+      "model_scores": {
+       "evidence_support": 90,
+       "procurement_likelihood": 60
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Water appropriation database management",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "requested",
+      "speaker_role": "staff",
+      "scores": {
+       "evidence_support": 80,
+       "procurement_likelihood": 30
+      },
+      "caps": [
+       "procurement_likelihood 60->30 (named_firm_covers_scope)"
+      ],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 80/70, likelihood 30/50)"
+      ],
+      "awarded_scope": [
+       "software"
+      ],
+      "open_scope": [],
+      "flags": [],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Kansas",
+       "state_code": "KS",
+       "state_name": "Kansas",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names Kansas 114x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": {
+       "status": "confirmed",
+       "state_code": "KS",
+       "sources": [
+        {
+         "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear2%2Fsenate%2Fcommittees%2Fctte_s_agriculture_and_natural_resources_1%2Ftestimony%2Fpublished%2Fctte_s_agriculture_and_natural_resources_1_20260120_01_testimony.html#page=11",
+         "title": "Kansas Department of Agriculture Budget Summary – Agency Request",
+         "supports": "Confirms KDA’s FY 2028-related request includes Water Use Study funding used for maintenance and enhancement of the online water use application, database maintenance/enhancement, and related water-rights administration."
+        },
+        {
+         "url": "https://www.kslegislature.gov/b2023_24/committees/testimony/pdf/?apn=b2023_24%2Fyear2%2Fother_committees%2Fctte_leg_budget_1%2Ftestimony%2Fpublished%2Fctte_leg_budget_1_20241125_08_testimony.html#page=3",
+         "title": "PowerPoint Presentation",
+         "supports": "Shows the Water Use Database Modernization line item at $100,000 in the Kansas budget materials and ties it to the Department of Agriculture / water program budget context."
+        },
+        {
+         "url": "https://www.sentinelbyhc.com/opportunities/kansas-department-of-agriculture-water-appropriation-database-management",
+         "title": "Water appropriation database management and digital portal upgrades — Sentinel",
+         "supports": "Records the specific signal on 2026-12-17: Kansas Department of Agriculture requested a $100,000 FY 2028 enhancement to accelerate software development and improve online digital portals."
+        }
+       ],
+       "notes": "The signal matches the same Kansas agency and same project family (water appropriation / water use database modernization and online portal improvements). The exact wording varies across sources, but the project and amount align."
+      },
+      "procurement_history": {
+       "prior_awards": [
+        {
+         "firm": "Kansas Geological Survey - Data Access and Support Center (KGS-DASC)",
+         "scope": "software",
+         "date": "2019-10-01",
+         "url": "https://budget.kansas.gov/wp-content/uploads/046-Department-of-Agriculture-Budget-Narrative-FY2027.pdf#page=101",
+         "evidence": "Narrative says KDA Division of Water Resources received a grant to migrate the water right information system database from Oracle to SQLServer and make subsequent improvements to water-use data in the state."
+        }
+       ],
+       "solicitations": [
+        {
+         "title": "Water Use Study / Water Use Database Modernization",
+         "status": "unknown",
+         "date": "2026-01-20",
+         "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear2%2Fsenate%2Fcommittees%2Fctte_s_agriculture_and_natural_resources_1%2Ftestimony%2Fpublished%2Fctte_s_agriculture_and_natural_resources_1_20260120_01_testimony.html#page=11"
+        }
+       ],
+       "notes": "No formal bid/RFP solicitation for this exact project was located in the searched agency/budget materials; the available record is a budget enhancement request and related modernization history, not a procurement notice."
+      },
+      "research_changes": [
+       "awarded_scope += software (Kansas Geological Survey - Data Access and Support Center (KGS-DASC))"
+      ],
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "topic": {
+        "status": "checked",
+        "removed": [],
+        "weak": 0,
+        "kept": 1
+       },
+       "claims": {
+        "checked": 4,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "water appropriation digital portals",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 997,
+       "end_sec": 1106,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+      ],
+      "confidence": 30,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": [
+       "Kansas State Fairgrounds LED lighting",
+       "Kansas State Fairgrounds dairy barn upgrades"
+      ]
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": true,
+      "outcome": true,
+      "jurisdiction": true
+     }
+    }
+   ]
+  },
+  "v2-deterministic": {
+   "cases_passed": "1/7",
+   "unsupported_claim_rate_model": 0.035,
+   "unsupported_claims_model": "4/114",
+   "unsupported_claim_rate_shipped": 0.0,
+   "unsupported_claims_shipped": "0/72",
+   "outcome_accuracy": "1/2",
+   "pre_rfp_precision": 0.333,
+   "pre_rfp_precision_counts": "1/3",
+   "pre_rfp_recall": "1/2",
+   "all_shipped_pre_rfp": [
+    "ellsworth: New water treatment plant",
+    "ellsworth: Water treatment plant lagoon and intake improvements",
+    "litchfield: Griffin Memorial School renovation and addition",
+    "kansas_agriculture: Kansas State Fairgrounds LED lighting",
+    "kansas_agriculture: Kansas State Fairgrounds dairy barn upgrades",
+    "kansas_agriculture: Bison Arena renovation",
+    "kansas_agriculture: Water appropriation database management"
+   ],
+   "claim_examples": [
+    {
+     "case": "santa_barbara",
+     "title": "Coastal Zone Adaptation Plan contract amendment",
+     "claim": "Coastal Zone Adaptation Plan",
+     "where": "summary"
+    },
+    {
+     "case": "boonville",
+     "title": "Administrative fee schedule",
+     "claim": "Discussion",
+     "where": "summary"
+    },
+    {
+     "case": "litchfield",
+     "title": "Owner's project management for Griffin Memorial School",
+     "claim": "Griffin Memorial School",
+     "where": "summary"
+    },
+    {
+     "case": "rapid_city",
+     "title": "Skyline Drive retaining wall rehabilitation",
+     "claim": "Skyline Drive",
+     "where": "summary"
+    }
+   ],
+   "usage": {
+    "input": 0,
+    "output": 0,
+    "web_calls": 0,
+    "seconds": 912.5
+   },
+   "rows": [
+    {
+     "case": "santa_barbara",
+     "expected": "dropped (topic mismatch)",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "unknown",
+      "model_scores": {
+       "evidence_support": 64,
+       "procurement_likelihood": 55
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Cabrillo Boulevard railway bridge and Los Patos underpass replacement",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "proposed",
+      "speaker_role": "unknown",
+      "scores": {
+       "evidence_support": 54,
+       "procurement_likelihood": 55
+      },
+      "caps": [],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 54/70, likelihood 55/50)"
+      ],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "interpreted_or_translated"
+      ],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Santa Barbara",
+       "state_code": "CA",
+       "state_name": "California",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names California 10x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 4,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "The council was presented with increased grant funding and a design contract for the Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects."
+        ]
+       }
+      },
+      "clip": {
+       "start_sec": 1311,
+       "end_sec": 1432,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título."
+      ],
+      "confidence": 54,
+      "language": "es",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "no_off_topic_quote": false
+     }
+    },
+    {
+     "case": "boonville",
+     "expected": "public_comment, likelihood <= 30",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "watch",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "discussed",
+      "model_event_type": "other",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 85,
+       "procurement_likelihood": 45
+      },
+      "model_open_scope": [
+       "equipment"
+      ],
+      "model_awarded_scope": [
+       "services"
+      ],
+      "title": "Local hosting for license plate camera data",
+      "event_type": "other",
+      "signal_class": "pre_rfp",
+      "outcome": "discussed",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 75,
+       "procurement_likelihood": 45
+      },
+      "caps": [],
+      "gate_reasons": [
+       "pre_rfp below ship bar (evidence 75/70, likelihood 45/50)"
+      ],
+      "awarded_scope": [
+       "services"
+      ],
+      "open_scope": [
+       "equipment"
+      ],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Boonville",
+       "state_code": "IN",
+       "state_name": "Indiana",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "MO",
+       "evidence": [
+        "transcript names Missouri 6x and Indiana 0x"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 5,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "in-house system for license plate camera data",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "The mayor discussed an in-house system for license plate camera data and raised concerns about access to other agencies' data."
+        ]
+       }
+      },
+      "clip": {},
+      "quotes": [
+       "The only other comment I had was, and again, I'm going off of a memorandum that Joe Pangburn had put out. We'd sent out to you on the license plate cameras, and one thing I would question, or at least concerns me is we talk about doing an in-house system where we basically keep all the data on a local system, and you can do that. And Joe's memo, if you go back and look at his memo, it's in paragraph five of his memo, indicates you can have a closed system operation.",
+       "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work."
+      ],
+      "confidence": 45,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "event_type": false,
+      "speaker_role": false,
+      "max_likelihood": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "waverly",
+     "expected": "bid_stage, motion_made",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "bid_stage",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "bid_stage",
+      "model_outcome": "approved",
+      "model_event_type": "procurement",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 95,
+       "procurement_likelihood": 85
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "13th Avenue Southwest reconstruction",
+      "event_type": "procurement",
+      "signal_class": "bid_stage",
+      "outcome": "approved",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 95,
+       "procurement_likelihood": 85
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Waverly",
+       "state_code": "AL",
+       "state_name": "Alabama",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "IA",
+       "evidence": [
+        "transcript names Iowa 4x and Alabama 0x"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 8,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 674,
+       "end_sec": 795,
+       "extended_to_vote": true
+      },
+      "quotes": [
+       "Resolution 26-223, a resolution setting bid letting date 11:51 and setting public hearing date for review and approval of the plan, specifications, form of contract, and estimated cost for the 13th Avenue 12:00 Southwest for the 13th Avenue Southwest reconstruction project. Do I have a motion? 12:06 I'll move approval of resolution 26-223, a resolution setting January 19th, 2027 as bid leting date and setting February 12:15 1st, 2027 for a public hearing date for review and approval of the plans, specifications, form of contract and 12:22 estimated cost for the 13th Avenue Southwest reconstruction project. Second.",
+       "Is there any discussion? Looks like between Hi and the Super Eight, that little street. 12:36 I was really glad to see the uh completion of the sidewalk along fourth area, you know, in front of the said motel and and just kind of connecting 12:44 that whole area up there cuz that's a big Yeah, we're bit we're bidding it with an alternate just because you're unsure what pricing is going to come back. But yeah, I'm hopeful it comes in. 12:53 That'd be really great to at least get that little stretch done. Roll call, please. 13:02 Mackey, yes. 13:03 Myers, yes. 13:04 Rocky, yes. 13:05 Wolf, yes. 13:06 Harmon, yes."
+      ],
+      "confidence": 85,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": true,
+      "outcome": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "ellsworth",
+     "expected": "financing_only",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "elected",
+      "model_scores": {
+       "evidence_support": 90,
+       "procurement_likelihood": 65
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Water treatment plant lagoon and intake improvements",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "proposed",
+      "speaker_role": "elected",
+      "scores": {
+       "evidence_support": 90,
+       "procurement_likelihood": 65
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Ellsworth",
+       "state_code": "IA",
+       "state_name": "Iowa",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "ME",
+       "evidence": [
+        "transcript names Maine 9x and Iowa 0x"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 3,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 1538,
+       "end_sec": 1650,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it."
+      ],
+      "confidence": 65,
+      "language": "en",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "New water treatment plant",
+       "Water treatment plant lagoon and intake improvements"
+      ]
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": false,
+      "max_likelihood": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "litchfield",
+     "expected": "financing_only, named firms covering design and construction management",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "meeting_jurisdiction": "conflict",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "proposed",
+      "model_event_type": "budget",
+      "model_speaker_role": "unknown",
+      "model_scores": {
+       "evidence_support": 85,
+       "procurement_likelihood": 65
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Griffin Memorial School renovation and addition",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "proposed",
+      "speaker_role": "unknown",
+      "scores": {
+       "evidence_support": 75,
+       "procurement_likelihood": 65
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "self_correction",
+       "jurisdiction_ambiguous"
+      ],
+      "jurisdiction_status": "conflict",
+      "jurisdiction": {
+       "place": "Litchfield",
+       "state_code": "CT",
+       "state_name": "Connecticut",
+       "status": "conflict",
+       "ambiguous_place": true,
+       "suggested_state_code": "NH",
+       "evidence": [
+        "transcript names New Hampshire 3x and Connecticut 0x"
+       ],
+       "topic_allowed": false
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 8,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "design, construction, furnishing, equipping and related costs",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": [
+         "A proposed warrant article calls for $ 38,943,744 for the design, construction, furnishing, equipping and related costs of a renovation and addition to Griffin Memorial School."
+        ]
+       },
+       "state_rejected": "CT (Connecticut)"
+      },
+      "clip": {
+       "start_sec": 1362,
+       "end_sec": 1515,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+       "It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now."
+      ],
+      "confidence": 65,
+      "language": "en",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "Griffin Memorial School renovation and addition"
+      ]
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": false,
+      "awarded_scope_includes": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "rapid_city",
+     "expected": "pre_rfp with open construction scope",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "bid_stage",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "bid_stage",
+      "model_outcome": "discussed",
+      "model_event_type": "procurement",
+      "model_speaker_role": "vendor",
+      "model_scores": {
+       "evidence_support": 88,
+       "procurement_likelihood": 75
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Skyline Drive rehabilitation phases one and two",
+      "event_type": "procurement",
+      "signal_class": "bid_stage",
+      "outcome": "discussed",
+      "speaker_role": "vendor",
+      "scores": {
+       "evidence_support": 88,
+       "procurement_likelihood": 75
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [
+       "self_correction"
+      ],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Rapid",
+       "state_code": "SD",
+       "state_name": "South Dakota",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names South Dakota 1x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 2,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 5,
+        "unsupported": [],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 1246,
+       "end_sec": 1352,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+       "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+      ],
+      "confidence": 75,
+      "language": "en",
+      "shipped_pre_rfp": false,
+      "all_shipped_pre_rfp": []
+     },
+     "checks": {
+      "pre_rfp": false,
+      "signal_class": false,
+      "open_scope_includes": false,
+      "jurisdiction": true
+     }
+    },
+    {
+     "case": "kansas_agriculture",
+     "expected": "pre_rfp, outcome requested",
+     "view": {
+      "found": true,
+      "model_found": true,
+      "status": "pre_rfp",
+      "meeting_jurisdiction": "confirmed",
+      "model_signal_class": "pre_rfp",
+      "model_outcome": "requested",
+      "model_event_type": "budget",
+      "model_speaker_role": "staff",
+      "model_scores": {
+       "evidence_support": 90,
+       "procurement_likelihood": 60
+      },
+      "model_open_scope": [],
+      "model_awarded_scope": [],
+      "title": "Water appropriation database management",
+      "event_type": "budget",
+      "signal_class": "pre_rfp",
+      "outcome": "requested",
+      "speaker_role": "staff",
+      "scores": {
+       "evidence_support": 80,
+       "procurement_likelihood": 60
+      },
+      "caps": [],
+      "gate_reasons": [],
+      "awarded_scope": [],
+      "open_scope": [],
+      "flags": [],
+      "jurisdiction_status": "confirmed",
+      "jurisdiction": {
+       "place": "Kansas",
+       "state_code": "KS",
+       "state_name": "Kansas",
+       "status": "confirmed",
+       "ambiguous_place": false,
+       "suggested_state_code": null,
+       "evidence": [
+        "transcript names Kansas 114x"
+       ],
+       "topic_allowed": true
+      },
+      "lookahead": {},
+      "web_verification": null,
+      "procurement_history": null,
+      "research_changes": null,
+      "validation": {
+       "quotes": {
+        "kept": 1,
+        "dropped": []
+       },
+       "claims": {
+        "checked": 4,
+        "unsupported": [
+         {
+          "type": "scope",
+          "value": "water appropriation digital portals",
+          "where": "claims",
+          "supported": false
+         }
+        ],
+        "removed_sentences": []
+       }
+      },
+      "clip": {
+       "start_sec": 997,
+       "end_sec": 1106,
+       "extended_to_vote": false
+      },
+      "quotes": [
+       "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+      ],
+      "confidence": 60,
+      "language": "en",
+      "shipped_pre_rfp": true,
+      "all_shipped_pre_rfp": [
+       "Kansas State Fairgrounds LED lighting",
+       "Kansas State Fairgrounds dairy barn upgrades",
+       "Bison Arena renovation",
+       "Water appropriation database management"
+      ]
+     },
+     "checks": {
+      "pre_rfp": true,
+      "signal_class": true,
+      "outcome": true,
+      "jurisdiction": true
+     }
+    }
+   ]
+  }
+ }
+}

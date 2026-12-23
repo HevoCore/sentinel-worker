@@ -1,0 +1,708 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 38932,
+ "output_tokens": 5207,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 15700,
+   "output_tokens": 3586
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 5,
+  "shipped": 1,
+  "watch": 1,
+  "dropped": [
+   {
+    "title": "City Council meeting minutes",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "motion_made",
+    "scores": {
+     "evidence_support": 80,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 0,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Cemetery Commission appointment",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   },
+   {
+    "title": "Public comment on council agenda items",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 0,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Ellsworth",
+   "state_code": "IA",
+   "state_name": "Iowa",
+   "status": "conflict",
+   "ambiguous_place": true,
+   "suggested_state_code": "ME",
+   "evidence": [
+    "transcript names Maine 9x and Iowa 0x"
+   ],
+   "topic_allowed": false
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 2,
+   "input_tokens": 23232,
+   "output_tokens": 1621,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "motion",
+    "title": "City Council meeting minutes",
+    "summary": "A motion to approve the meeting minutes was made and seconded. The excerpt does not show a completed vote.",
+    "signal_class": "other",
+    "outcome": "motion_made",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "No purchase or solicitation is discussed."
+    },
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor? 1:40 Okay. Great.",
+      "start_sec": 67,
+      "end_sec": 100
+     }
+    ],
+    "claims": [],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Ellsworth City Council",
+     "state": "IA",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 80,
+     "procurement_likelihood": 0
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "decision",
+    "title": "Cemetery Commission appointment",
+    "summary": "The council appointed Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The event is a commission appointment."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "Um, we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board.",
+      "start_sec": 525,
+      "end_sec": 550
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Nancy Smith",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Cemetery Commission",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "June 30th, 2027",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": "Nancy Smith",
+     "agency": "Ellsworth City Council",
+     "state": "IA",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "Public comment on council agenda items",
+    "summary": "The council chair committed to opening agenda items to public comment even when not posted as such, so people can speak before a vote.",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The commitment concerns public participation, not a purchase."
+    },
+    "references": [
+     {
+      "heading": "Chair's commitment",
+      "quote": "I take that very seriously. Um and this council does 11:55 work for the people of Ellsworth and um the people of Ellsworth should never have to wonder if their voice made it into the room. So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote.",
+      "start_sec": 715,
+      "end_sec": 732
+     }
+    ],
+    "claims": [],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Ellsworth City Council",
+     "state": "IA",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 0
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "New water treatment plant",
+    "summary": "The council approved a loan and issuance of bonds and bond anticipation notes to finance part of the new water treatment plant project.",
+    "signal_class": "pre_rfp",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The loan finances a named capital project; the excerpt does not identify a construction provider."
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? 26:05 All right, that's 61 there.",
+      "start_sec": 1537,
+      "end_sec": 1565
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "new water treatment plant project",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Ellsworth City Council",
+     "state": "IA",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 75
+    },
+    "flags": [
+     "asr_uncertain_number"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "Water treatment plant lagoon and intake improvements",
+    "summary": "A $ 1.5 million loan and issuance of bonds and bond anticipation notes were proposed to finance part of the lagoon and intake improvements at the new water treatment plant.",
+    "signal_class": "pre_rfp",
+    "outcome": "proposed",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The proposed financing is for named capital improvements; the excerpt does not identify a construction provider."
+    },
+    "references": [
+     {
+      "heading": "Financing proposal",
+      "quote": "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it.",
+      "start_sec": 1576,
+      "end_sec": 1598
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$ 1.5 million",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "lagoon and intake improvements",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$ 1.5 million",
+     "deadline": null,
+     "actor": null,
+     "agency": "Ellsworth City Council",
+     "state": "IA",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 65
+    },
+    "flags": [],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Ellsworth council approved water treatment plant financing and appointed a Cemetery Commission member.",
+  "summary_text": "The council voted 6–1 to authorize a drinking water loan and related bonds for the new water treatment plant. The finance director estimated the project cost at $17,563,300 and said approximately $7.7 million in principal would be forgiven under the financing package.\n\nThe council also appointed Nancy Smith to the Cemetery Commission. Chair White committed to allowing public comment on agenda items before votes, even when comment is not specifically posted.\n\nThe excerpt ends during discussion of a separate $1.5 million water project loan, before any recorded action. The supplied location is Ellsworth, Iowa, but the transcript references Maine institutions and Hancock County; the location cannot be resolved from the excerpt.",
+  "key_points": [
+   "The water plant loan passed 6–1; the agenda described it as $1,062,300, while the finance director cited $1,063,300.",
+   "The finance director said the $17,563,300 project financing was divided into six notes, with approximately $7.7 million in principal forgiveness.",
+   "A separate $1.5 million loan was presented as matching $3 million for lagoon and intake improvements, with American-sourcing requirements; no vote is shown.",
+   "Nancy Smith was appointed to the Cemetery Commission for a term ending June 30, 2027.",
+   "The city manager said the next council workshop was scheduled for January 4, 2027.",
+   "David Chapa received recognition for five years of highway department service."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "New water treatment plant",
+   "summary": "The council approved a loan and issuance of bonds and bond anticipation notes to finance part of the new water treatment plant project.",
+   "excerpt": "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there.",
+   "excerpts": [
+    "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there."
+   ],
+   "page_number": 9,
+   "confidence": 70,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "Ellsworth City Council",
+    "state": "IA",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Ellsworth",
+     "state_code": "IA",
+     "state_name": "Iowa",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "ME",
+     "evidence": [
+      "transcript names Maine 9x and Iowa 0x"
+     ],
+     "topic_allowed": false
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "IA",
+     "sources": [
+      {
+       "url": "https://www.noticeregistry.com/iowa/notice/public-hearing-ellsworth-132757",
+       "title": "Oct 21, 2026 Public Hearing: City Hall, Ellsworth, IA",
+       "supports": "Shows Ellsworth City Council set a hearing on a water revenue loan and reimbursement agreement tied to borrowing for water projects."
+      },
+      {
+       "url": "https://www.noticeregistry.com/iowa/notice/public-hearing-ellsworth-139249",
+       "title": "Nov 11, 2026 Public Hearing: Ellsworth, IA",
+       "supports": "Shows the Ellsworth City Council held the hearing and approved resolutions for water revenue bonds and general obligation water improvement bonds."
+      },
+      {
+       "url": "https://www.kqradio.com/2026/10/23/ellsworth-city-council-faced-a-busy-agenda-at-recent-meeting/",
+       "title": "Ellsworth City Council faced a busy agenda at recent meeting",
+       "supports": "Reports the October 27 hearing for a water revenue loan of up to $3,039,000 for the project."
+      },
+      {
+       "url": "https://www.debtreportingiowa.gov/index.cfm?fuseaction=c.holderObligations&fy=2025&hk=729",
+       "title": "Ellsworth Outstanding Obligations",
+       "supports": "Lists existing Ellsworth debt including a revenue bond purpose described as construction of water treatment plant."
+      }
+     ],
+     "notes": "Confirmed at the same agency: Ellsworth City Council approved water-financing resolutions on October 27, 2026. The signal mentions a loan and issuance of bonds/bond anticipation notes; available sources confirm the loan and bond approvals for the water project, but I did not find a source explicitly using the phrase 'bond anticipation notes' for this exact project."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [
+      {
+       "title": "Public hearing on proposal to enter into a water revenue loan and reimbursement agreement",
+       "status": "closed",
+       "date": "2026-10-27",
+       "url": "https://www.noticeregistry.com/iowa/notice/public-hearing-ellsworth-132757"
+      },
+      {
+       "title": "Public hearing on proposal to enter into a water revenue loan and disbursement agreement",
+       "status": "closed",
+       "date": "2026-10-27",
+       "url": "https://www.noticeregistry.com/iowa/notice/public-hearing-ellsworth-139249"
+      }
+     ],
+     "notes": "Exact project procurement documents were not located on a city procurement portal or council minutes page in the search results; the clearest record found is the public notice and minutes summary for water-financing approvals tied to the water treatment plant project."
+    },
+    "signal_class": "pre_rfp",
+    "signal_tier": "pre_rfp",
+    "signal_kind": "pre_rfp",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The loan finances a named capital project; the excerpt does not identify a construction provider."
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 70
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 75
+    },
+    "caps": [
+     {
+      "score": "procurement_likelihood",
+      "from": 75,
+      "to": 70,
+      "reason": "no_amount_or_timing"
+     }
+    ],
+    "gate_reasons": [],
+    "flags": [
+     "asr_uncertain_number",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "scope",
+      "value": "new water treatment plant project",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 1,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1500,
+     "end_sec": 1613,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there.",
+      "start_sec": 1530,
+      "end_sec": 1568,
+      "page_number": 9,
+      "clip": {
+       "start_sec": 1500,
+       "end_sec": 1613,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "56d13579cad48e765ab2652c5d07074bb306fffd6310ec106e09010bbee8eea1"
+  },
+  {
+   "event_type": "budget",
+   "title": "Water treatment plant lagoon and intake improvements",
+   "summary": "A $ 1.5 million loan and issuance of bonds and bond anticipation notes were proposed to finance part of the lagoon and intake improvements at the new water treatment plant.",
+   "excerpt": "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it.",
+   "excerpts": [
+    "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it."
+   ],
+   "page_number": 10,
+   "confidence": 50,
+   "attributes": {
+    "amount": "$ 1.5 million",
+    "deadline": null,
+    "actor": null,
+    "agency": "Ellsworth City Council",
+    "state": "IA",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Ellsworth",
+     "state_code": "IA",
+     "state_name": "Iowa",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "ME",
+     "evidence": [
+      "transcript names Maine 9x and Iowa 0x"
+     ],
+     "topic_allowed": false
+    },
+    "web_verification": {
+     "status": "contradicted",
+     "state_code": "IA",
+     "sources": [
+      {
+       "url": "https://www.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/2026-Draft-PPL.pdf#page=1",
+       "title": "2026 Draft Public Project List",
+       "supports": "Lists 'City of Ellsworth Water Department' project 'Water Treatment Facility - Lagoons and Intake' for $1,500,000, but this is for Ellsworth, Maine (ME0090520), not Ellsworth, Iowa."
+      },
+      {
+       "url": "https://classifieds.ellsworthamerican.com/archives/classified/0616473-20261217",
+       "title": "PUBLIC HEARING- CITY OF ELLSWORTH GENERAL OBLIGATION BONDS",
+       "supports": "Shows the $1,500,000 loan and bonds/BANs for lagoon and intake improvements at the new water treatment plant were proposed by the City of Ellsworth in a Maine legal notice."
+      },
+      {
+       "url": "https://mainescanner.com/stories/meeting-hDNZ6TVoRN0",
+       "title": "Ellsworth Council approves water plant loans, new clerk, and harbor easements",
+       "supports": "Reports the Ellsworth City Council approved loans for water treatment plant and lagoon improvements, again referring to Ellsworth, Maine."
+      }
+     ],
+     "notes": "The signal matches Ellsworth, Maine, not the agency on file (Ellsworth City Council, Iowa). I found no evidence tying this specific $1.5 million lagoon and intake project to Ellsworth, Iowa."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [],
+     "notes": "No exact-project procurement record found for Ellsworth, Iowa. Search results instead pointed to the Maine project and unrelated Iowa water-plant references."
+    },
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "proposed",
+    "model_outcome": "proposed",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The proposed financing is for named capital improvements; the excerpt does not identify a construction provider."
+    },
+    "scores": {
+     "evidence_support": 50,
+     "procurement_likelihood": 65
+    },
+    "model_scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 65
+    },
+    "caps": [
+     {
+      "score": "evidence_support",
+      "from": 90,
+      "to": 50,
+      "reason": "web_contradicted"
+     }
+    ],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 50/70, likelihood 65/50)"
+    ],
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$ 1.5 million",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "lagoon and intake improvements",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1538,
+     "end_sec": 1650,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Financing proposal",
+      "quote": "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it.",
+      "start_sec": 1568,
+      "end_sec": 1605,
+      "page_number": 10,
+      "clip": {
+       "start_sec": 1538,
+       "end_sec": 1650,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant. Chris, will you be coming back up? I mean, we got most of it."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "ab51537a79fe2b5a7501389d480e7fce5b6372fb4b98403f7b0579e07e003c39"
+  }
+ ],
+ "eval": {
+  "case": "ellsworth",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 124.0,
+  "error": ""
+ }
+}

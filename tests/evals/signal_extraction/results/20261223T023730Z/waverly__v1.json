@@ -1,0 +1,49 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 12670,
+ "output_tokens": 8486,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 12670,
+   "output_tokens": 8486
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {},
+ "summary": {
+  "headline": "Council approved infrastructure spending, appointed a fire chief and advanced ordinances at its December 21 meeting.",
+  "summary_text": "The council appointed Bryce McKenzie as fire chief for 2027 and approved several infrastructure, property and service measures. It also approved the final reading of an ordinance adopting the city code and advanced two other ordinances.\n\nThe council extended the Waverly Homes and Waverly Manor development agreement timeline while paperwork and audits remain outstanding. Staff also described planned tree vouchers for residents affected by tree losses near the Hines addition sewer improvements.\n\nThe supplied location identifies Waverly, Alabama, but the transcript identifies the meeting as being in Waverly, Iowa.",
+  "key_points": [
+   "The council unanimously appointed Bryce McKenzie as fire chief for 2027.",
+   "The council approved an aquatic center change order decreasing the project amount by $46,153.89 and a $1,493.80 payment application.",
+   "The council approved a $35,000 parcel purchase for the Hines addition water and sanitary sewer extension.",
+   "The council set January 19, 2027, as the bid-letting date and February 1, 2027, as the public hearing date for the 13th Avenue Southwest reconstruction project.",
+   "The council approved the final reading of the city code ordinance, the second reading of an airport commission ordinance and the first reading of an ordinance correcting an error.",
+   "The council approved an extension to the Waverly Homes and Waverly Manor agreement; staff said paperwork and audits were still being completed and expressed uncertainty about the timeline.",
+   "Staff said Trees Forever was planning $250-per-tree vouchers, starting with residents who lost trees near the Hines addition improvements."
+  ]
+ },
+ "events": [],
+ "eval": {
+  "case": "waverly",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 332.9,
+  "error": ""
+ }
+}

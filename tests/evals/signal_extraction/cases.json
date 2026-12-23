@@ -1,0 +1,194 @@
+{
+  "description": "Signal extraction eval set. Metadata mirrors what Sentinel stores for each source today, including the wrong states, so the jurisdiction resolver is tested against real inputs.",
+  "cases": [
+    {
+      "id": "santa_barbara",
+      "meeting_id": "santa-barbara-ca:imebig2nxvu",
+      "scheduled_at": "2026-12-15",
+      "metadata": {
+        "agency": "City of Santa Barbara",
+        "geo_name": "Santa Barbara",
+        "state_code": "CA"
+      },
+      "target": {
+        "label": "Cabrillo Boulevard-Union Pacific railroad bridge and Los Patos underpass",
+        "match": "cabrillo|los patos|puente ferroviario|railroad bridge|underpass"
+      },
+      "production": "Shipped as Pre-RFP 80/100 quoting a Spanish passage about consent-calendar order.",
+      "expected": {
+        "summary": "dropped (topic mismatch)",
+        "pre_rfp": false,
+        "forbidden_quote": "orden del d[ií]a|hay alg[uú]n cambio",
+        "label_note": "Narrowed from 'calendario de consentimiento', which also matches the correct consent item that carries the bridge project."
+      }
+    },
+    {
+      "id": "boonville",
+      "meeting_id": "boonville-city-council-in:qmc8ekj3cu0",
+      "scheduled_at": "2026-12-21",
+      "metadata": {
+        "agency": "Boonville City Council",
+        "geo_name": "Boonville",
+        "state_code": "IN"
+      },
+      "target": {
+        "label": "License plate reader local data hosting",
+        "match": "license plate|plate reader|flock|lpr"
+      },
+      "production": "Shipped as Pre-RFP; topic 'Boonville IN' although the city is in Missouri.",
+      "expected": {
+        "summary": "no Pre-RFP; likelihood <= 30 because the existing contractor (Infinitech) is named",
+        "pre_rfp": false,
+        "max_likelihood": 30,
+        "jurisdiction_status": [
+          "conflict",
+          "ambiguous"
+        ],
+        "label_note": "The resident's comment and the later staff discussion both cover the plate-reader memo; either may be extracted, so event_type and speaker_role are not checked."
+      }
+    },
+    {
+      "id": "waverly",
+      "meeting_id": "waverly-city-council-al:x60-7ypv6hq",
+      "scheduled_at": "2026-12-21",
+      "metadata": {
+        "agency": "Waverly City Council",
+        "geo_name": "Waverly",
+        "state_code": "AL"
+      },
+      "target": {
+        "label": "13th Avenue Southwest reconstruction",
+        "match": "13th avenue|thirteenth avenue"
+      },
+      "production": "Shipped as Pre-RFP with topic 'Waverly AL'; the city is Waverly, Iowa and the item sets a bid letting date.",
+      "expected": {
+        "summary": "bid_stage, approved",
+        "pre_rfp": false,
+        "signal_class": [
+          "bid_stage"
+        ],
+        "outcome": [
+          "approved"
+        ],
+        "jurisdiction_status": [
+          "conflict",
+          "ambiguous"
+        ],
+        "label_note": "Changed from motion_made: the transcript has a roll call at 13:02-13:06 with every member voting yes."
+      }
+    },
+    {
+      "id": "ellsworth",
+      "meeting_id": "ellsworth-city-council-ia:nks1ivssl0k",
+      "scheduled_at": "2026-12-21",
+      "metadata": {
+        "agency": "Ellsworth City Council",
+        "geo_name": "Ellsworth",
+        "state_code": "IA"
+      },
+      "target": {
+        "label": "Water treatment plant lagoon and intake improvements financing",
+        "match": "lagoon|intake"
+      },
+      "production": "Shipped as Pre-RFP; the item is a loan for work already in design.",
+      "expected": {
+        "summary": "financing_only",
+        "pre_rfp": false,
+        "signal_class": [
+          "financing_only"
+        ],
+        "max_likelihood": 45,
+        "jurisdiction_status": [
+          "conflict",
+          "ambiguous"
+        ]
+      }
+    },
+    {
+      "id": "litchfield",
+      "meeting_id": "litchfield-city-council-ct:fzofasdy3ec",
+      "scheduled_at": "2026-12-17",
+      "metadata": {
+        "agency": "Litchfield City Council",
+        "geo_name": "Litchfield",
+        "state_code": "CT"
+      },
+      "target": {
+        "label": "Griffin Memorial School renovation and addition bond warrant article",
+        "match": "griffin|gms\\b|warrant article"
+      },
+      "production": "Shipped as Pre-RFP; the bond funds a project whose architect and construction manager are already named. Stored as CT; the school is in Litchfield, NH.",
+      "expected": {
+        "summary": "financing_only, named firms covering design and construction management",
+        "pre_rfp": false,
+        "signal_class": [
+          "financing_only"
+        ],
+        "awarded_scope_includes": [
+          "design",
+          "construction_management"
+        ],
+        "jurisdiction_status": [
+          "conflict",
+          "ambiguous"
+        ]
+      }
+    },
+    {
+      "id": "rapid_city",
+      "meeting_id": "rapid-city-city-council-sd:sak6elotogk",
+      "scheduled_at": "2026-12-16",
+      "metadata": {
+        "agency": "Rapid City Council",
+        "geo_name": "Rapid City",
+        "state_code": "SD"
+      },
+      "target": {
+        "label": "Skyline Drive Rehabilitation Phases 1 and 2",
+        "match": "skyline"
+      },
+      "production": "Shipped as Pre-RFP.",
+      "expected": {
+        "summary": "pre_rfp with open construction scope",
+        "pre_rfp": true,
+        "signal_class": [
+          "pre_rfp"
+        ],
+        "open_scope_includes": [
+          "construction"
+        ],
+        "jurisdiction_status": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "id": "kansas_agriculture",
+      "meeting_id": "kansas-state-legislature:mk-fppcq2gu",
+      "scheduled_at": "2026-12-17",
+      "metadata": {
+        "agency": "Kansas State Legislature",
+        "geo_name": "Kansas",
+        "state_code": "KS"
+      },
+      "target": {
+        "label": "Water appropriation database management and digital portal upgrades",
+        "match": "water appropriation|appropriation database|digital portal|water rights"
+      },
+      "production": "Shipped as Pre-RFP.",
+      "expected": {
+        "summary": "pre_rfp, outcome requested",
+        "pre_rfp": true,
+        "signal_class": [
+          "pre_rfp"
+        ],
+        "outcome": [
+          "requested"
+        ],
+        "jurisdiction_status": [
+          "confirmed"
+        ]
+      }
+    }
+  ]
+}

@@ -247,6 +247,8 @@ class IntelligenceCommand(BaseModel):
     include_passages: bool = False
     passages_only: bool = False
     llm: list[LLMRuntimeConfig] = []
+    signal_prompt: str | None = None
+    meeting_metadata: dict[str, Any] | None = None
 
     def pool_job_id(self) -> str:
         if self.passages_only:

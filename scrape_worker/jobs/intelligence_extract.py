@@ -401,6 +401,7 @@ def _complete(
     user: str,
     max_tokens: int | None = None,
     reasoning_effort: str = "",
+    response_format: dict[str, Any] | None = None,
 ) -> tuple[str, int, int]:
     messages = [
         {"role": "system", "content": system},
@@ -408,7 +409,7 @@ def _complete(
     ]
     base: dict[str, Any] = {
         "model": model,
-        "response_format": {"type": "json_object"},
+        "response_format": response_format or {"type": "json_object"},
         "messages": messages,
     }
     effort = (reasoning_effort or "").strip()
@@ -438,6 +439,111 @@ def _complete(
         return text, inp, out
     assert last_exc is not None
     raise last_exc
+
+
+V1_VERSION = ""
+V2_MIN_OUTPUT_TOKENS = 16000
+DEFAULT_VERIFIER_MODELS = {"openai": "gpt-5.4-mini"}
+
+
+def signal_prompt_version(requested: str | None = None) -> str:
+    """'v1' or 'v2'. The dispatch payload wins over SIGNAL_PROMPT_VERSION."""
+    value = str(requested or os.environ.get("SIGNAL_PROMPT_VERSION") or "v2").strip().lower()
+    return "v1" if value in {"1", "v1"} else "v2"
+
+
+def _v1_version() -> str:
+    global V1_VERSION
+    if not V1_VERSION:
+        from jobs.signals import prompt_version
+
+        V1_VERSION = prompt_version("signals-v1", EVENT_SYSTEM)
+    return V1_VERSION
+
+
+def _schema_rejected(exc: BaseException) -> bool:
+    lowered = str(exc).lower()
+    return any(marker in lowered for marker in ("response_format", "json_schema", "schema", "strict"))
+
+
+def _complete_events(
+    client: Any,
+    *,
+    version: str,
+    model: str,
+    temperature: float,
+    user: str,
+    max_tokens: int | None,
+    reasoning_effort: str,
+) -> tuple[str, int, int, bool]:
+    """Event extraction call. v2 asks for strict structured output first."""
+    if version != "v2":
+        text, inp, out = _complete(
+            client,
+            model=model,
+            temperature=temperature,
+            system=EVENT_SYSTEM,
+            user=user,
+            max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
+        )
+        return text, inp, out, False
+    from jobs.signals import V2_SYSTEM
+    from jobs.signals.schema import RESPONSE_FORMAT
+
+    budget = max(int(max_tokens or 0), V2_MIN_OUTPUT_TOKENS)
+    try:
+        text, inp, out = _complete(
+            client,
+            model=model,
+            temperature=temperature,
+            system=V2_SYSTEM,
+            user=user,
+            max_tokens=budget,
+            reasoning_effort=reasoning_effort,
+            response_format=RESPONSE_FORMAT,
+        )
+        return text, inp, out, True
+    except Exception as exc:
+        if not _schema_rejected(exc):
+            raise
+        log.warning("%s rejected structured output; using JSON mode with code validation: %s", model, exc)
+    text, inp, out = _complete(
+        client,
+        model=model,
+        temperature=temperature,
+        system=V2_SYSTEM,
+        user=user,
+        max_tokens=budget,
+        reasoning_effort=reasoning_effort,
+    )
+    return text, inp, out, False
+
+
+def v2_context(
+    text: str,
+    *,
+    title: str,
+    location_name: str,
+    meeting_name: str,
+    session_date: str,
+    metadata: dict[str, Any],
+) -> str:
+    from jobs.signals.jurisdiction import STATES, state_code
+
+    code = state_code(metadata.get("state_code")) or state_code(metadata.get("state_name"))
+    lines = [
+        "METADATA",
+        f"agency: {metadata.get('agency') or 'unknown'}",
+        f"state: {f'{code} ({STATES[code]})' if code else 'unknown'}",
+        f"place: {metadata.get('geo_name') or location_name or 'unknown'}",
+        f"meeting: {meeting_name or title or 'Meeting'}",
+        f"meeting_date: {(session_date or '')[:10] or 'unknown'}",
+        "",
+        "TRANSCRIPT EXCERPTS",
+        text,
+    ]
+    return "\n".join(lines)
 
 
 def _openai_client(
@@ -722,6 +828,84 @@ def embed_passages(
     return embedded
 
 
+def _v1_events(event_payload: dict[str, Any], version_tag: str) -> list[dict[str, Any]]:
+    events = []
+    for item in event_payload.get("events") or []:
+        if not isinstance(item, dict):
+            continue
+        event_title = str(item.get("title") or "").strip()
+        references = collect_references(item)
+        excerpts = [part["quote"] for part in references]
+        if not event_title or not excerpts:
+            continue
+        try:
+            confidence = int(item.get("confidence") or 50)
+        except (TypeError, ValueError):
+            confidence = 50
+        confidence = max(0, min(100, confidence))
+        if confidence < MIN_CONFIDENCE:
+            continue
+        attributes = item.get("attributes") if isinstance(item.get("attributes"), dict) else {}
+        attributes = dict(attributes)
+        attributes["excerpts"] = excerpts
+        attributes["references"] = references
+        attributes["prompt_version"] = version_tag
+        event_type = str(item.get("event_type") or "other").strip().lower().replace(" ", "_").replace("-", "_")
+        summary = str(item.get("summary") or event_title).strip()
+        status = review_status(
+            event_type,
+            confidence,
+            title=event_title,
+            summary=summary,
+            excerpt=excerpts[0],
+            attributes=attributes,
+        )
+        events.append(
+            {
+                "event_type": event_type,
+                "title": event_title[:512],
+                "summary": summary,
+                "excerpt": excerpts[0],
+                "excerpts": excerpts,
+                "page_number": 1,
+                "confidence": confidence,
+                "attributes": attributes,
+                "review_status": status,
+                "dedupe_key": hashlib.sha256(
+                    "|".join(
+                        (
+                            event_type,
+                            event_title.lower(),
+                            excerpts[0][:120].lower(),
+                        )
+                    ).encode("utf-8")
+                ).hexdigest(),
+            }
+        )
+    return events
+
+
+def verifier_for(
+    runtime: Any,
+    *,
+    provider: str,
+    model: str,
+    verifier_model: str = "",
+    web_enabled: bool | None = None,
+) -> Any:
+    from jobs.signals.hybrid import HybridLLM
+
+    chosen = (
+        verifier_model
+        or os.environ.get("SIGNAL_VERIFIER_MODEL")
+        or DEFAULT_VERIFIER_MODELS.get(provider)
+        or model
+    ).strip()
+    if web_enabled is None:
+        web_enabled = os.environ.get("SIGNAL_WEB_RESEARCH", "1").strip().lower() not in {"0", "false", "no", "off"}
+    return HybridLLM(runtime, model=chosen, provider=provider, web_enabled=web_enabled)
+
+
 def extract_intelligence(
     pages: list[tuple[int, str]],
     *,
@@ -733,35 +917,66 @@ def extract_intelligence(
     model: str | None = None,
     client: Any = None,
     llm_configs: list[dict[str, Any]] | None = None,
+    signal_prompt: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    hybrid: bool = True,
 ) -> dict[str, Any]:
     """Return a summary and events. Raises if the model cannot be called."""
     text = page_excerpt(pages)
     if not text.strip():
         raise ValueError("No transcript text available for intelligence extraction")
 
+    version = signal_prompt_version(signal_prompt)
+    metadata = dict(metadata or {})
+    metadata.setdefault("location_name", location_name)
+    metadata.setdefault("title", meeting_name or title)
+    metadata.setdefault("meeting_date", (session_date or "")[:10])
+    legacy_context = (
+        f"Location: {location_name or 'Unknown location'}\n"
+        f"Meeting: {meeting_name or title or 'Meeting'}\n"
+        f"Date: {(session_date or '')[:10]}\n\n"
+        f"Transcript excerpts:\n{text}"
+    )
+    event_context = (
+        v2_context(
+            text,
+            title=title,
+            location_name=location_name,
+            meeting_name=meeting_name,
+            session_date=session_date,
+            metadata=metadata,
+        )
+        if version == "v2"
+        else legacy_context
+    )
+
     configs = list(llm_configs or [])
     llm_tried: list[dict[str, Any]] = []
     input_tokens = 0
     output_tokens = 0
+    structured = False
+    used_runtime: Any = None
+    used_cfg: dict[str, Any] = {}
     if client is not None:
         # Test/injected client path keeps the old single-shot behavior.
         chosen = (model or os.environ.get("OPENAI_CHAT_MODEL") or "gpt-4.1-mini").strip()
-        context = (
-            f"Location: {location_name or 'Unknown location'}\n"
-            f"Meeting: {meeting_name or title or 'Meeting'}\n"
-            f"Date: {(session_date or '')[:10]}\n\n"
-            f"Transcript excerpts:\n{text}"
-        )
         summary_text_raw, s_in, s_out = _complete(
-            client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=context
+            client, model=chosen, temperature=0.2, system=SUMMARY_SYSTEM, user=legacy_context
         )
-        event_text_raw, e_in, e_out = _complete(
-            client, model=chosen, temperature=0.1, system=EVENT_SYSTEM, user=context
+        event_text_raw, e_in, e_out, structured = _complete_events(
+            client,
+            version=version,
+            model=chosen,
+            temperature=0.1,
+            user=event_context,
+            max_tokens=None,
+            reasoning_effort="",
         )
         summary_payload = _parse_json(summary_text_raw)
         event_payload = _parse_json(event_text_raw)
         used_model = chosen
         used_provider = "openai"
+        used_runtime = client
         input_tokens = s_in + e_in
         output_tokens = s_out + e_out
         llm_tried.append(
@@ -795,12 +1010,6 @@ def extract_intelligence(
         if not configs:
             raise RuntimeError("No LLM API key configured for intelligence extraction")
 
-        context = (
-            f"Location: {location_name or 'Unknown location'}\n"
-            f"Meeting: {meeting_name or title or 'Meeting'}\n"
-            f"Date: {(session_date or '')[:10]}\n\n"
-            f"Transcript excerpts:\n{text}"
-        )
         last_exc: Exception | None = None
         summary_payload = None
         event_payload = None
@@ -844,7 +1053,7 @@ def extract_intelligence(
                 runtime = _openai_client(
                     api_key=str(cfg["api_key"]),
                     base_url=provider_base_url,
-                    timeout=float(cfg.get("timeout") or 90.0),
+                    timeout=float(cfg.get("timeout") or 90.0) * (3 if version == "v2" else 1),
                 )
                 max_tokens = int(cfg.get("max_tokens") or 2000)
                 effort = str(cfg.get("reasoning_effort") or "").strip()
@@ -853,16 +1062,16 @@ def extract_intelligence(
                     model=model_name,
                     temperature=float(cfg.get("temperature") or 0.2),
                     system=SUMMARY_SYSTEM,
-                    user=context,
+                    user=legacy_context,
                     max_tokens=max_tokens,
                     reasoning_effort=effort,
                 )
-                event_text_raw, e_in, e_out = _complete(
+                event_text_raw, e_in, e_out, structured = _complete_events(
                     runtime,
+                    version=version,
                     model=model_name,
                     temperature=min(0.1, float(cfg.get("temperature") or 0.1)),
-                    system=EVENT_SYSTEM,
-                    user=context,
+                    user=event_context,
                     max_tokens=max_tokens,
                     reasoning_effort=effort,
                 )
@@ -870,6 +1079,8 @@ def extract_intelligence(
                 event_payload = _parse_json(event_text_raw)
                 used_model = model_name
                 used_provider = provider
+                used_runtime = runtime
+                used_cfg = cfg
                 input_tokens = s_in + e_in
                 output_tokens = s_out + e_out
                 llm_tried.append(
@@ -942,64 +1153,69 @@ def extract_intelligence(
     if not isinstance(points, list):
         points = []
     key_points = [str(item).strip() for item in points if str(item).strip()][:10]
-    events = []
-    for item in event_payload.get("events") or []:
-        if not isinstance(item, dict):
-            continue
-        event_title = str(item.get("title") or "").strip()
-        references = collect_references(item)
-        excerpts = [part["quote"] for part in references]
-        if not event_title or not excerpts:
-            continue
-        try:
-            confidence = int(item.get("confidence") or 50)
-        except (TypeError, ValueError):
-            confidence = 50
-        confidence = max(0, min(100, confidence))
-        if confidence < MIN_CONFIDENCE:
-            continue
-        attributes = item.get("attributes") if isinstance(item.get("attributes"), dict) else {}
-        attributes = dict(attributes)
-        attributes["excerpts"] = excerpts
-        attributes["references"] = references
-        event_type = str(item.get("event_type") or "other").strip().lower().replace(" ", "_").replace("-", "_")
-        summary = str(item.get("summary") or event_title).strip()
-        status = review_status(
-            event_type,
-            confidence,
-            title=event_title,
-            summary=summary,
-            excerpt=excerpts[0],
-            attributes=attributes,
+
+    signals: dict[str, Any] = {"prompt": version, "structured_output": structured}
+    if version == "v2":
+        from jobs.signals import V2_VERSION, pipeline
+        from jobs.signals.schema import SchemaError
+        from jobs.signals.transcript_index import TranscriptIndex
+
+        full_text = page_excerpt(pages, max_chars=10**9)
+        verifier = (
+            verifier_for(
+                used_runtime,
+                provider=used_provider,
+                model=used_model,
+                verifier_model=str(used_cfg.get("verifier_model") or ""),
+            )
+            if hybrid and used_runtime is not None
+            else None
         )
-        events.append(
+        try:
+            result = pipeline.process(
+                event_payload,
+                index=TranscriptIndex.build(full_text),
+                full_text=full_text,
+                metadata=metadata,
+                llm=verifier,
+                research=hybrid,
+            )
+        except SchemaError as exc:
+            result = {
+                "events": [],
+                "dropped": [{"title": "", "stage": "schema", "reason": str(exc)}],
+                "jurisdiction": {},
+                "prompt_version": V2_VERSION,
+                "hybrid_usage": dict(verifier.usage) if verifier is not None else {},
+            }
+        events = result["events"]
+        signals.update(
             {
-                "event_type": event_type,
-                "title": event_title[:512],
-                "summary": summary,
-                "excerpt": excerpts[0],
-                "excerpts": excerpts,
-                "page_number": 1,
-                "confidence": confidence,
-                "attributes": attributes,
-                "review_status": status,
-                "dedupe_key": hashlib.sha256(
-                    "|".join(
-                        (
-                            event_type,
-                            event_title.lower(),
-                            excerpts[0][:120].lower(),
-                        )
-                    ).encode("utf-8")
-                ).hexdigest(),
+                "prompt_version": result["prompt_version"],
+                "candidates": len(event_payload.get("events") or []),
+                "shipped": sum(1 for event in events if event["review_status"] == "accepted"),
+                "watch": sum(1 for event in events if event["review_status"] != "accepted"),
+                "dropped": result["dropped"],
+                "jurisdiction": result["jurisdiction"],
+                "hybrid_usage": result["hybrid_usage"],
             }
         )
+        usage = result["hybrid_usage"] or {}
+        input_tokens += int(usage.get("input_tokens") or 0)
+        output_tokens += int(usage.get("output_tokens") or 0)
+    else:
+        signals["prompt_version"] = _v1_version()
+        events = _v1_events(event_payload, signals["prompt_version"])
+
     return {
         "model": used_model,
         "provider": used_provider,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "llm_tried": llm_tried,
+        "prompt_version": signals["prompt_version"],
+        "signals": signals,
+        "raw_events": event_payload,
         "summary": {
             "headline": headline,
             "summary_text": summary_text,
@@ -1007,7 +1223,6 @@ def extract_intelligence(
         },
         "events": events,
     }
-
 
 def post_intelligence(
     *,

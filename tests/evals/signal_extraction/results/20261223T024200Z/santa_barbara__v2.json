@@ -1,0 +1,598 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 25499,
+ "output_tokens": 4094,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 15457,
+   "output_tokens": 3087
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 4,
+  "shipped": 0,
+  "watch": 1,
+  "dropped": [
+   {
+    "title": "Coastal Zone Adaptation Plan contract amendment",
+    "stage": "gate",
+    "reason": "below gate",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 60,
+     "procurement_likelihood": 10
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [
+       {
+        "type": "name",
+        "value": "Coastal Zone Adaptation Plan",
+        "where": "summary",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [],
+      "residual": [
+       "Coastal Zone Adaptation Plan"
+      ]
+     }
+    }
+   },
+   {
+    "title": "Airport food and beverage concession lease",
+    "stage": "gate",
+    "reason": "below gate",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 60,
+     "procurement_likelihood": 10
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "nonexclusive operation and maintenance of an airport food and beverage concession",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [],
+      "residual": []
+     }
+    }
+   },
+   {
+    "title": "César Chávez street renaming small-business assistance",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 5
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 4,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     }
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Santa Barbara",
+   "state_code": "CA",
+   "state_name": "California",
+   "status": "confirmed",
+   "ambiguous_place": false,
+   "suggested_state_code": null,
+   "evidence": [
+    "transcript names California 10x"
+   ],
+   "topic_allowed": true
+  },
+  "hybrid_usage": {
+   "calls": 2,
+   "web_calls": 1,
+   "input_tokens": 10042,
+   "output_tokens": 1007,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Cabrillo Boulevard and Union Pacific railroad bridge and Los Patos underpass replacement",
+    "summary": "The consent item covered increased grant funding and a design contract for replacement of the Cabrillo, Boulevard y Unión Pacific railroad bridge and the Los Patos underpass.",
+    "signal_class": "pre_rfp",
+    "outcome": "approved",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The item describes funding and a design contract for replacement projects, but no solicitation or selected designer is identified."
+    },
+    "references": [
+     {
+      "heading": "Project and funding",
+      "quote": "Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso\n\n22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título.",
+      "start_sec": 1350,
+      "end_sec": 1357
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "replacement",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Cabrillo, Boulevard y Unión Pacific",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Los Patos",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "design contract",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 60
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Coastal Zone Adaptation Plan contract amendment",
+    "summary": "The consent item was a contract amendment with Stantec Consulting Services for the Coastal Zone Adaptation Plan.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The excerpt describes an amendment to an existing contract."
+    },
+    "references": [
+     {
+      "heading": "Contract amendment",
+      "quote": "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+      "start_sec": 1484,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Stantec Consulting Services",
+      "reference_index": 0
+     },
+     {
+      "type": "program",
+      "value": "Coastal Zone Adaptation Plan",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": null,
+     "procurement_phase": "change_order",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 10
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Airport food and beverage concession lease",
+    "summary": "The consent item proposed a lease for nonexclusive operation and maintenance of an airport food and beverage concession for 5 years, with a 5-year extension option.",
+    "signal_class": "closed_procurement",
+    "outcome": "approved",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The item identifies a lease with a named provider, though the provider's name is unclear in the transcript."
+    },
+    "references": [
+     {
+      "heading": "Lease terms",
+      "quote": "25:09 Recomendación del Consejo adoptado únicamente por el título resolución del consejo por la que se aprueba el contrato de arrendamiento con FT Class 25:16 en Session Sync en California. sociedad para un concesionario que preste servicios de operación y mantenimiento no exclusivos de una concesión de alimentos y bebidas en el aeropuerto. 25:34 Prestar servicios al público viajero en el aeropuerto de Santa Bárbara por un periodo de 5 años con una opción de prórroga de 5 años y autorizar un directorio.",
+      "start_sec": 1509,
+      "end_sec": 1534
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "nonexclusive operation and maintenance of an airport food and beverage concession",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "5 years",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "5-year extension option",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": null,
+     "procurement_phase": "awarded",
+     "horizon": null,
+     "awarded_scope": [
+      "services"
+     ],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 10
+    },
+    "flags": [
+     "asr_uncertain_name",
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   },
+   {
+    "event_type": "budget",
+    "title": "César Chávez street renaming small-business assistance",
+    "summary": "The consent item established a small-business assistance program for direct costs related to renaming César Chávez street and increased fiscal year 2027 appropriations by $150.000 in emergency funds.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The item concerns assistance to small businesses, not a stated purchase."
+    },
+    "references": [
+     {
+      "heading": "Program and allocation",
+      "quote": "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+      "start_sec": 1542,
+      "end_sec": 1570
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "César Chávez",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2027",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$150.000",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$150.000",
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 5
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Santa Barbara council honors retiring fire chief and unanimously approves consent items, with two items deferred for discussion.",
+  "summary_text": "The council recognized the fire chief ahead of his December 26, 2026 retirement. He reflected on nearly 34 years of service, department planning and community engagement; council members thanked him for his leadership.\n\nThe council unanimously approved the consent calendar excluding items 12 and 13, which were to be considered after public comment. Approved items included funding for a small-business assistance program related to the César Chávez street renaming. The excerpts do not show the later discussion of items 12 and 13.",
+  "key_points": [
+   "The fire chief’s retirement is scheduled for December 26, 2026.",
+   "The proclamation credited the chief with establishing a grant-funded vegetation management team and leading a transition to the county’s regional fire communications center.",
+   "The consent-calendar motion passed unanimously; items 12 and 13 were excluded for later consideration.",
+   "The small-business assistance program provides support for direct costs related to the César Chávez street renaming, with $150,000 in emergency funds allocated.",
+   "The 2027 council calendar specifies a special meeting on January 12 at 2:30 p.m. solely for the swearing-in of council members."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Cabrillo Boulevard and Union Pacific railroad bridge and Los Patos underpass replacement",
+   "summary": "The consent item covered increased grant funding and a design contract for replacement of the Cabrillo, Boulevard y Unión Pacific railroad bridge and the Los Patos underpass.",
+   "excerpt": "Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título.",
+   "excerpts": [
+    "Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título."
+   ],
+   "page_number": 6,
+   "confidence": 50,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "City of Santa Barbara",
+    "state": "CA",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Santa Barbara",
+     "state_code": "CA",
+     "state_name": "California",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names California 10x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "CA",
+     "sources": [
+      {
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=1198",
+       "title": "Regular City Council Meeting - 12/15/2026 2:00:00 PM - OnBase Agenda Online",
+       "supports": "City Council agenda for December 15, 2026 shows the exact project and authorizes a professional services contract with TY Lin International for design of the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project."
+      },
+      {
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda",
+       "title": "Santa Barbara City Council Regular Meeting Agenda",
+       "supports": "Agenda states the City will sign a First Amendment to the MOU with SBCAG to continue funding the design of the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project."
+      },
+      {
+       "url": "https://santabarbaraca.gov/CabrilloUPRR",
+       "title": "Pedestrian and Bicycle Improvements Project on East Cabrillo Boulevard & the Replacement of the Union Pacific Railroad Bridge Project",
+       "supports": "City project page places the project in Santa Barbara and describes the same East Cabrillo Boulevard/Union Pacific Railroad Bridge replacement project with Los Patos connection context."
+      },
+      {
+       "url": "https://santabarbaraca.gov/LosPatosUnderpass",
+       "title": "Los Patos Underpass Removal Project | City of Santa Barbara",
+       "supports": "City project page confirms the Los Patos Underpass project and its relationship to construction of a new rail bridge over Cabrillo Boulevard in Santa Barbara."
+      }
+     ],
+     "notes": "The project is in California, not contradicted by the state on file. The December 15, 2026 agenda confirms the exact project and the consent item's funding/design action."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "TY Lin International",
+       "scope": "design",
+       "date": "2026-12-15",
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=1198",
+       "evidence": "Council authorized a City Professional Services contract with TY Lin International in the amount of $2,313,003 for design of the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project.",
+       "applies": true
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "First Amendment to Memorandum of Understanding with Santa Barbara County Association of Governments for continued design funding for the Cabrillo Boulevard and Union Pacific Railroad Bridge Project an",
+       "status": "awarded",
+       "date": "2026-12-15",
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda"
+      }
+     ],
+     "notes": "Source set located the exact project and the December 15, 2026 council action involving increased grant funding and a design contract. No separate open solicitation for this exact project was found in the searched city sources."
+    },
+    "research_awarded_scope": [
+     "design"
+    ],
+    "research_changes": [
+     "research award: design (TY Lin International)"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "approved",
+    "model_outcome": "approved",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The item describes funding and a design contract for replacement projects, but no solicitation or selected designer is identified."
+    },
+    "scores": {
+     "evidence_support": 50,
+     "procurement_likelihood": 60
+    },
+    "model_scores": {
+     "evidence_support": 70,
+     "procurement_likelihood": 60
+    },
+    "caps": [],
+    "class_changes": [],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 50/70, likelihood 60/50)"
+    ],
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es",
+    "review_route": "translation",
+    "claims": [
+     {
+      "type": "place",
+      "value": "Cabrillo, Boulevard y Unión Pacific",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Los Patos",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "replacement",
+        "where": "claims",
+        "supported": false
+       },
+       {
+        "type": "scope",
+        "value": "design contract",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [],
+      "residual": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1311,
+     "end_sec": 1411,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Project and funding",
+      "quote": "Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título.",
+      "quote_en": "I move item 22:30 three, increasing funding through grants and a design contract for the replacement projects for the Cabrillo, Boulevard, and Unión Pacific railroad bridges and El Paso [Page 7] 22:37 Los Patos subway. Resolution agreement. Recommendation The Council B. Adoption by reading the title only.",
+      "start_sec": 1341,
+      "end_sec": 1366,
+      "page_number": 6,
+      "clip": {
+       "start_sec": 1311,
+       "end_sec": 1411,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "e977957688cc201ba7b901fb127eda44ea47366f13b3c6b1fde28fcce2900c59"
+  }
+ ],
+ "eval": {
+  "case": "santa_barbara",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 112.6,
+  "error": ""
+ }
+}

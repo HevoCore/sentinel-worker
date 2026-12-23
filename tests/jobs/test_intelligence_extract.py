@@ -89,9 +89,11 @@ def test_extract_reads_r2_pages_and_does_not_return_the_transcript() -> None:
         session_date="2026-12-02",
         api_key="test",
         client=_Client(),
+        signal_prompt="v1",
     )
     assert derived["summary"]["headline"].startswith("Council prepares")
     assert derived["events"][0]["review_status"] == "accepted"
+    assert derived["events"][0]["attributes"]["prompt_version"].startswith("signals-v1@")
     assert "transcript" not in derived
     assert set(derived) >= {"model", "provider", "summary", "events"}
     assert "input_tokens" in derived

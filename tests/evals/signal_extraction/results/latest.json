@@ -1,0 +1,57 @@
+{
+ "run": "20261223T024450Z",
+ "v2_prompt_version": "signals-v2@90e2a88cf5",
+ "metrics": {
+  "v1": {
+   "cases_passed": "0/7",
+   "unsupported_claim_rate_model": 0.258,
+   "unsupported_claims_model": "39/151",
+   "unsupported_claim_rate_shipped": 0.258,
+   "unsupported_claims_shipped": "39/151",
+   "outcome_accuracy": "0/2",
+   "pre_rfp_precision": 0.5,
+   "pre_rfp_precision_counts": "2/4",
+   "pre_rfp_recall": "2/2",
+   "usage": {
+    "input": 94068,
+    "output": 33234,
+    "web_calls": 0,
+    "seconds": 1428.3999999999999
+   }
+  },
+  "v2": {
+   "cases_passed": "6/7",
+   "unsupported_claim_rate_model": 0.008,
+   "unsupported_claims_model": "1/118",
+   "unsupported_claim_rate_shipped": 0.0,
+   "unsupported_claims_shipped": "0/76",
+   "outcome_accuracy": "2/2",
+   "pre_rfp_precision": 1.0,
+   "pre_rfp_precision_counts": "2/2",
+   "pre_rfp_recall": "2/2",
+   "usage": {
+    "input": 268065,
+    "output": 40418,
+    "web_calls": 11,
+    "seconds": 663.3000000000001
+   }
+  },
+  "v2-deterministic": {
+   "cases_passed": "4/7",
+   "unsupported_claim_rate_model": 0.008,
+   "unsupported_claims_model": "1/118",
+   "unsupported_claim_rate_shipped": 0.0,
+   "unsupported_claims_shipped": "0/76",
+   "outcome_accuracy": "2/2",
+   "pre_rfp_precision": 1.0,
+   "pre_rfp_precision_counts": "2/2",
+   "pre_rfp_recall": "2/2",
+   "usage": {
+    "input": 0,
+    "output": 0,
+    "web_calls": 0,
+    "seconds": 663.3000000000001
+   }
+  }
+ }
+}

@@ -646,6 +646,21 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
     }
 
 
+def _passages(pages: list[Any], embed_key: str, meeting_id: str) -> tuple[list[dict[str, Any]], str]:
+    """Embedded passages, or the plain passages and the reason when embedding is unavailable."""
+    from jobs.intelligence_extract import embed_passages, split_passages
+
+    passages = split_passages(pages)
+    if not embed_key:
+        log.warning("No embedding key; sending %s keyword-only passages for %s", len(passages), meeting_id)
+        return passages, "no embedding key"
+    try:
+        return embed_passages(passages, api_key=embed_key), ""
+    except Exception as exc:
+        log.exception("Passage embeddings failed for %s; sending keyword-only passages", meeting_id)
+        return passages, f"embedding failed: {exc}"[:500]
+
+
 def _intelligence_url(payload: dict[str, Any]) -> str:
     explicit = str(payload.get("intelligence_url") or "").strip()
     if explicit:
@@ -679,11 +694,9 @@ def _post_derived_intelligence(
     """Download the R2 transcript, extract, and post derived rows to Command."""
     from jobs.intelligence_extract import (
         download_transcript_pages,
-        embed_passages,
         extract_intelligence,
         normalize_llm_configs,
         post_intelligence,
-        split_passages,
     )
     from jobs.keyword_search import search_meeting_keywords
 
@@ -704,8 +717,6 @@ def _post_derived_intelligence(
     ) or (env.get("OPENAI_API_KEY") or "").strip()
     if not meeting_id or not url or not transcript_url:
         return {"intelligence": "skipped"}
-    if passages_only and not embed_key:
-        return {"intelligence": "skipped"}
     if not passages_only and not llm_configs:
         return {"intelligence": "skipped"}
     token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
@@ -723,10 +734,8 @@ def _post_derived_intelligence(
     try:
         pages = download_transcript_pages(transcript_url)
         if passages_only:
-            derived = {
-                "passages_only": True,
-                "chunks": embed_passages(split_passages(pages), api_key=embed_key),
-            }
+            chunks, passages_error = _passages(pages, embed_key, meeting_id)
+            derived = {"passages_only": True, "chunks": chunks, "passages_error": passages_error}
         else:
             derived = extract_intelligence(
                 pages=pages,
@@ -735,13 +744,12 @@ def _post_derived_intelligence(
                 meeting_name=str(payload.get("title") or ""),
                 session_date=str(payload.get("scheduled_at") or ""),
                 llm_configs=llm_configs,
+                signal_prompt=str(payload.get("signal_prompt") or "") or None,
+                metadata=payload.get("meeting_metadata") if isinstance(payload.get("meeting_metadata"), dict) else None,
             )
+            derived.pop("raw_events", None)
             if include_passages:
-                try:
-                    derived["chunks"] = embed_passages(split_passages(pages), api_key=embed_key)
-                except Exception:
-                    log.exception("Passage index was not built for %s", meeting_id)
-                    derived["chunks"] = []
+                derived["chunks"], derived["passages_error"] = _passages(pages, embed_key, meeting_id)
             else:
                 # Command only stores chunks when chat requested them.
                 derived["chunks"] = []

@@ -1,0 +1,668 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 33693,
+ "output_tokens": 4859,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 14540,
+   "output_tokens": 3881
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 5,
+  "shipped": 0,
+  "watch": 1,
+  "dropped": [
+   {
+    "title": "Administrative fee schedule",
+    "stage": "gate",
+    "reason": "signal_class policy_or_revenue is not a procurement lead",
+    "signal_class": "policy_or_revenue",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 3,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 3
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "administrative fee schedule",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [],
+      "residual": []
+     },
+     "state_rejected": "IN (Indiana)"
+    }
+   },
+   {
+    "title": "2025 comprehensive plan",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 5,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     },
+     "state_rejected": "IN (Indiana)"
+    }
+   },
+   {
+    "title": "Final site plan at 1105 Main Street",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     },
+     "state_rejected": "IN (Indiana)"
+    }
+   },
+   {
+    "title": "Salaries and accounts appropriation",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "approved",
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     },
+     "state_rejected": "IN (Indiana)"
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Boonville",
+   "state_code": "IN",
+   "state_name": "Indiana",
+   "status": "conflict",
+   "ambiguous_place": true,
+   "suggested_state_code": "MO",
+   "evidence": [
+    "transcript names Missouri 6x and Indiana 0x",
+    "web sources place this agency in MO"
+   ],
+   "topic_allowed": false
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 1,
+   "input_tokens": 19153,
+   "output_tokens": 978,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "procurement",
+    "title": "Local hosting for license plate reader data",
+    "summary": "A public commenter said a memo proposed waiting for an annual meeting with Infinitech about local ALPR hosting and recommended getting multiple quotes. Kate Fjell said the city is meeting with Infinitech in January and that the company will be the key technical provider regardless of whether it supplies the server.",
+    "signal_class": "pre_rfp",
+    "outcome": "discussed",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "Local hosting and a possible server were discussed, but staff did not say a solicitation would be issued."
+    },
+    "references": [
+     {
+      "heading": "Public comment",
+      "quote": "I read the December 16th memo that's in your packets, and I want to bring up three points about the the path that they propose in that memo. So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+      "start_sec": null,
+      "end_sec": null
+     },
+     {
+      "heading": "Quote recommendation",
+      "quote": "I don't know if Infinitech. I think they have people, but they're typically lower priced because they're not you know for profit like Infinitech is. So I would highly recommend that you get multiple quotes.",
+      "start_sec": null,
+      "end_sec": null
+     },
+     {
+      "heading": "Provider and timeline",
+      "quote": "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work. Regis and Infinite have to work together because that they're the ones that are the holders of the network. I do think Infinitech can provide whether it's the actual server or the technical knowledge, and they're going to be intimately familiar with how our system operates and our capacity, which I think is the most important conversation.",
+      "start_sec": null,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "local ALPR hosting",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Infinitech",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Kate Fjell",
+      "reference_index": 2
+     },
+     {
+      "type": "date",
+      "value": "January",
+      "reference_index": 2
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": "Kate Fjell",
+     "agency": "Boonville City Council",
+     "state": "IN (Indiana)",
+     "pre_rfp_stage": "scoping",
+     "procurement_phase": "named_implementer",
+     "horizon": null,
+     "awarded_scope": [
+      "services"
+     ],
+     "open_scope": [
+      "equipment"
+     ]
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 45
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "Administrative fee schedule",
+    "summary": "The council passed an ordinance amending portions of the administrative fee schedule. Members discussed unifying pool fees for in-town and out-of-town users and increasing some other fees.",
+    "signal_class": "policy_or_revenue",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The ordinance concerns administrative fees."
+    },
+    "references": [
+     {
+      "heading": "Ordinance and discussion",
+      "quote": "Mayor Mike Conway: Unfinished business. Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill.",
+      "start_sec": null,
+      "end_sec": null
+     },
+     {
+      "heading": "Pool fee discussion",
+      "quote": "Hallie Thompson: Yeah, I do have a quick question about unification of pool fees for in town and out of town. I'm curious on the logic. Kate Fjell: Oh, because it was not being done. Hallie Thompson: It wasn't being enforced. Kate Fjell: When you ask someone, you say, \"Do you live in Boonville?\" They say, \"Yes, they do.\" Yeah, and they may say because they have a Boonville address, they might think that. So it's just it's not really being enforced.",
+      "start_sec": null,
+      "end_sec": null
+     },
+     {
+      "heading": "Fee discussion and vote",
+      "quote": "Brad Wooldridge: because they had asked me about. The legality of raising some of these different fees, and some of them we looked hadn't been touched in 10 plus years. I think 2009. 2009. We haven't conducted fees Kate Fjell: since 2009. Yeah. So we're just catching up. Hallie Thompson: It was hard to get back and find the old fees. Yeah. Thank you for clarifying. Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries.",
+      "start_sec": null,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "administrative fee schedule",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "pool fees",
+      "reference_index": 1
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Boonville City Council",
+     "state": "IN (Indiana)",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "2025 comprehensive plan",
+    "summary": "The council voted to approve an ordinance endorsing a new 2025 comprehensive plan and repealing Article One, Section 17 Dash One of the code.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The excerpt describes endorsement of a comprehensive plan, not a purchase."
+    },
+    "references": [
+     {
+      "heading": "Ordinance and vote",
+      "quote": "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes.",
+      "start_sec": null,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "program",
+      "value": "2025 comprehensive plan",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Boonville City Council",
+     "state": "IN (Indiana)",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "policy",
+    "title": "Final site plan at 1105 Main Street",
+    "summary": "An ordinance approving the final site plan at 1105 Main Street received a first reading.",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The excerpt describes a site plan ordinance, not a purchase."
+    },
+    "references": [
+     {
+      "heading": "First reading",
+      "quote": "Mayor Mike Conway: Item number eight, new business. First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance.",
+      "start_sec": null,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "1105 Main Street",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Boonville City Council",
+     "state": "IN (Indiana)",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "Salaries and accounts appropriation",
+    "summary": "The council voted to approve an ordinance appropriating $456,779.79 for salaries and accounts.",
+    "signal_class": "other",
+    "outcome": "approved",
+    "speaker_role": "elected",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The appropriation pays salaries and accounts already allowed; no project purchase is identified."
+    },
+    "references": [
+     {
+      "heading": "Appropriation",
+      "quote": "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00. Section two: The accountant is hereby authorized and instructed to draw checks on the respective city bank accounts, in favor of the persons whose salaries and accounts have been allowed as above, amounting to $456,779.79, being the total amount of money being appropriated.",
+      "start_sec": null,
+      "end_sec": null
+     },
+     {
+      "heading": "Motion and vote",
+      "quote": "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes.",
+      "start_sec": null,
+      "end_sec": null
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$456,779.79",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$456,779.79",
+     "deadline": null,
+     "actor": null,
+     "agency": "Boonville City Council",
+     "state": "IN (Indiana)",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 0
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Boonville, Missouri council approved appropriations and two ordinances while discussing license-plate reader oversight.",
+  "summary_text": "At its December 21 meeting, the council unanimously approved $456,779.79 in appropriations and endorsed the 2025 comprehensive plan. It also approved administrative fee changes by a 6–1 vote and gave a first reading to a site-plan bill.\n\nA citizen urged the city to consider local hosting, additional vendor quotes, grant funding and stronger oversight of automated license-plate reader data. Officials discussed balancing privacy with law enforcement access; they expressed differing understandings of how local hosting would affect access to shared data, and the excerpt does not resolve that question.\n\nThe city administrator said staff would meet with Infinitech in January. The city attorney recommended using the citizen-staffed police board, potentially with outside expertise, to address oversight. No decision on changing the license-plate reader system appears in the excerpts.",
+  "key_points": [
+   "The council approved $456,779.79 in appropriations by a 7–0 vote.",
+   "Bill 2026-020, amending administrative fees, passed 6–1; Barry Elbert voted no. Officials said some fees had not been updated since 2009.",
+   "Bill 2026-021, endorsing the 2025 comprehensive plan, passed 7–0.",
+   "Bill 2026-022, approving a final site plan at 1105 Main Street, received its first reading; no vote is shown.",
+   "The city administrator said staff would meet with Infinitech in January and lacked capacity to take on another intensive grant at present.",
+   "The mayor deferred a Housing Authority appointment recommendation until the next meeting because Wayne Jones had not confirmed whether he would extend his service."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "procurement",
+   "title": "Local hosting for license plate reader data",
+   "summary": "A public commenter said a memo proposed waiting for an annual meeting with Infinitech about local ALPR hosting and recommended getting multiple quotes. Kate Fjell said the city is meeting with Infinitech in January and that the company will be the key technical provider regardless of whether it supplies the server.",
+   "excerpt": "I read the December 16th memo that's in your packets, and I want to bring up three points about the the path that they propose in that memo. So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+   "excerpts": [
+    "I read the December 16th memo that's in your packets, and I want to bring up three points about the the path that they propose in that memo. So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+    "I don't know if Infinitech. I think they have people, but they're typically lower priced because they're not you know for profit like Infinitech is. So I would highly recommend that you get multiple quotes.",
+    "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work. Regis and Infinite have to work together because that they're the ones that are the holders of the network. I do think Infinitech can provide whether it's the actual server or the technical knowledge, and they're going to be intimately familiar with how our system operates and our capacity, which I think is the most important conversation."
+   ],
+   "page_number": 1,
+   "confidence": 45,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": "Kate Fjell",
+    "agency": "Boonville City Council",
+    "state": "IN",
+    "pre_rfp_stage": "scoping",
+    "procurement_phase": "named_implementer",
+    "horizon": null,
+    "awarded_scope": [
+     "services"
+    ],
+    "open_scope": [
+     "equipment"
+    ],
+    "jurisdiction": {
+     "place": "Boonville",
+     "state_code": "IN",
+     "state_name": "Indiana",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "MO",
+     "evidence": [
+      "transcript names Missouri 6x and Indiana 0x",
+      "web sources place this agency in MO"
+     ],
+     "topic_allowed": false
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "MO",
+     "sources": [
+      {
+       "url": "https://deflocktheusa.com/docket/missouri/boonville/on-the-agenda-boonville-city-council-meeting-automated-license-plate-dec-21/",
+       "title": "On the agenda: Boonville City Council Meeting — automated license plate (Dec 21)",
+       "supports": "Publishes the Boonville City Council meeting agenda/materials for the December 21, 2026 meeting and quotes the city memo discussing ALPR, including locally hosted CJIS-compliant server options and future discussion with Infinitech."
+      },
+      {
+       "url": "https://boonvillemo.org/government-services/city-council/",
+       "title": "City Council - City of Boonville",
+       "supports": "Confirms the agency is the City of Boonville City Council and that meetings/agendas are posted by the city."
+      },
+      {
+       "url": "https://boonvillemo.org/contact/",
+       "title": "Contact - City of Boonville",
+       "supports": "Confirms the city administration contacts involved in the memo, including Kate Fjell and Randy Ayers, and places the city in Boonville, Missouri."
+      }
+     ],
+     "notes": "The project is in Boonville, Missouri, not Indiana. The available sources confirm an ALPR/local-hosting discussion at the City of Boonville City Council, but do not show a procurement award or formal solicitation specifically for Infinitech or a hosted server procurement."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [],
+     "notes": "No exact-project procurement award or solicitation found in the searched city sources and local coverage."
+    },
+    "research_awarded_scope": [],
+    "research_changes": [
+     "jurisdiction conflict: web says MO"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "discussed",
+    "model_outcome": "discussed",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "Local hosting and a possible server were discussed, but staff did not say a solicitation would be issued."
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 45
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 45
+    },
+    "caps": [],
+    "class_changes": [],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 85/70, likelihood 45/50)"
+    ],
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "scope",
+      "value": "local ALPR hosting",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Infinitech",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Kate Fjell",
+      "reference_index": 2
+     },
+     {
+      "type": "date",
+      "value": "January",
+      "reference_index": 2
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 3,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 3
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     },
+     "state_rejected": "IN (Indiana)"
+    },
+    "outcome_lookahead": {},
+    "clip": {},
+    "references": [
+     {
+      "heading": "Public comment",
+      "quote": "I read the December 16th memo that's in your packets, and I want to bring up three points about the the path that they propose in that memo. So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+      "page_number": 1,
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Quote recommendation",
+      "quote": "I don't know if Infinitech. I think they have people, but they're typically lower priced because they're not you know for profit like Infinitech is. So I would highly recommend that you get multiple quotes.",
+      "page_number": 1,
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Provider and timeline",
+      "quote": "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work. Regis and Infinite have to work together because that they're the ones that are the holders of the network. I do think Infinitech can provide whether it's the actual server or the technical knowledge, and they're going to be intimately familiar with how our system operates and our capacity, which I think is the most important conversation.",
+      "page_number": 5,
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "I read the December 16th memo that's in your packets, and I want to bring up three points about the the path that they propose in that memo. So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+     "I don't know if Infinitech. I think they have people, but they're typically lower priced because they're not you know for profit like Infinitech is. So I would highly recommend that you get multiple quotes.",
+     "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom. You need Infinitech to tell us how to get Regis to work. Regis and Infinite have to work together because that they're the ones that are the holders of the network. I do think Infinitech can provide whether it's the actual server or the technical knowledge, and they're going to be intimately familiar with how our system operates and our capacity, which I think is the most important conversation."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "1c9af52027bd5c03176b1c3b93c1d5e4c808f1d87e079347dded90416957cf6d"
+  }
+ ],
+ "eval": {
+  "case": "boonville",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 65.0,
+  "error": ""
+ }
+}

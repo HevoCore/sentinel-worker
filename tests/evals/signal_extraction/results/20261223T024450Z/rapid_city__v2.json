@@ -1,0 +1,967 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 62997,
+ "output_tokens": 6611,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 15193,
+   "output_tokens": 3573
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 4,
+  "shipped": 1,
+  "watch": 2,
+  "dropped": [
+   {
+    "title": "Data center development moratorium",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "requested",
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 0
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 2,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     }
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Rapid",
+   "state_code": "SD",
+   "state_name": "South Dakota",
+   "status": "confirmed",
+   "ambiguous_place": false,
+   "suggested_state_code": null,
+   "evidence": [
+    "transcript names South Dakota 1x"
+   ],
+   "topic_allowed": true
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 3,
+   "input_tokens": 47804,
+   "output_tokens": 3038,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "public_comment",
+    "title": "Data center development moratorium",
+    "summary": "A resident called for a moratorium of at least six months on data center development.",
+    "signal_class": "other",
+    "outcome": "requested",
+    "speaker_role": "public_commenter",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The comment concerns a development moratorium, not a purchase."
+    },
+    "references": [
+     {
+      "heading": "Public comment",
+      "quote": "17:30 to. Finally, and this is an important point, present data center and chip technologies are likely to become obsolete in three to five years as the 17:38 development of more efficient means of data storage and chips are developed. 17:42 For this reason, I call on the council to please support a six-month at least bare minimum moratorum on the development of data centers. Thank you.",
+      "start_sec": 1050,
+      "end_sec": 1062
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "data center development",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "at least six months",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Rapid City Council",
+     "state": "SD",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 0
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Skyline Drive rehabilitation, phases one and two",
+    "summary": "Skyline Drive improvements received $7.1 million. Phase one is scheduled for 2028 to 2029 and phase two for 2030.",
+    "signal_class": "bid_stage",
+    "outcome": "discussed",
+    "speaker_role": "vendor",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The vendor presenter says the first two phases of plans will be sent to letting in August 2027; the statement is not from staff or an elected speaker."
+    },
+    "references": [
+     {
+      "heading": "Grant and project scope",
+      "quote": "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+      "start_sec": 1276,
+      "end_sec": 1300
+     },
+     {
+      "heading": "Timeline",
+      "quote": "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+      "start_sec": 1380,
+      "end_sec": 1390
+     },
+     {
+      "heading": "Letting timeline",
+      "quote": "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+      "start_sec": 1616,
+      "end_sec": 1625
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "Skyline Drive",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$7.1 million",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2028 to 2029",
+      "reference_index": 1
+     },
+     {
+      "type": "date",
+      "value": "2030",
+      "reference_index": 1
+     }
+    ],
+    "attributes": {
+     "amount": "$7.1 million",
+     "deadline": null,
+     "actor": null,
+     "agency": "Rapid City Council",
+     "state": "SD",
+     "pre_rfp_stage": null,
+     "procurement_phase": "bid_stage",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 50
+    },
+    "flags": [
+     "self_correction"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "other",
+    "title": "Skyline Drive retaining wall rehabilitation, phase three",
+    "summary": "The phase three area on Skyline Drive is being studied for soil and slope movement to determine the rehabilitation needed for a retaining wall. Phase three is scheduled for 2031.",
+    "signal_class": "pre_rfp",
+    "outcome": "discussed",
+    "speaker_role": "vendor",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The study is intended to determine the retaining wall rehabilitation needed; no solicitation is stated for phase three."
+    },
+    "references": [
+     {
+      "heading": "Retaining wall study",
+      "quote": "And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there.",
+      "start_sec": 1349,
+      "end_sec": 1371
+     },
+     {
+      "heading": "Timeline",
+      "quote": "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those. That'll give us enough time to take a look at that big retaining wall.",
+      "start_sec": 1380,
+      "end_sec": 1390
+     },
+     {
+      "heading": "Project location",
+      "quote": "And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+      "start_sec": 1291,
+      "end_sec": 1300
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "Skyline Drive",
+      "reference_index": 2
+     },
+     {
+      "type": "scope",
+      "value": "soil and slope movement",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "rehabilitation needed for a retaining wall",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2031",
+      "reference_index": 1
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Rapid City Council",
+     "state": "SD",
+     "pre_rfp_stage": "feasibility",
+     "procurement_phase": null,
+     "horizon": "later",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 40
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "other",
+    "title": "Mount Rushmore Road reconstruction and Tower Road bike path",
+    "summary": "A public works project engineer said the state plans to reconstruct Mount Rushmore Road from Enchantment to Tower and install a bike path along Tower Road. Construction is tentatively scheduled for 2033.",
+    "signal_class": "pre_rfp",
+    "outcome": "discussed",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The planned road reconstruction and bike path could require construction procurement; no solicitation is mentioned."
+    },
+    "references": [
+     {
+      "heading": "State project and timeline",
+      "quote": "27:42 So right now that what what the state is going to be doing is they're going to be reconstructing Mount Rushmore Road from 27:49 Enchantment down to Tower. And with that, they are going to install a bike path along Tower Road. And that 27:57 construction right now is tenatively scheduled for 2033.",
+      "start_sec": 1662,
+      "end_sec": 1677
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "Mount Rushmore Road",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Enchantment",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Tower",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Tower Road",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "bike path",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2033",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Rapid City Council",
+     "state": "SD",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": "later",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 40
+    },
+    "flags": [],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Rapid City committee heard data center opposition and reviewed a $7.1 million Skyline Drive rehabilitation plan.",
+  "summary_text": "At its December 16 meeting, the Legal & Finance Committee approved consent items 1 through 18. During public comment on item 22, residents opposed data center development and raised concerns about water, energy, environmental and neighborhood impacts. Several called for a moratorium; the excerpts do not show a decision on item 22.\n\nPublic Works and a project consultant presented a three-phase Skyline Drive rehabilitation plan supported by a $7.1 million scenic byways grant. The committee voted to acknowledge the presentation.\n\nA consultant also began presenting a draft microtransit feasibility study. The excerpts end before its recommendations are described.",
+  "key_points": [
+   "The committee adopted its agenda and approved consent items 1 through 18; the excerpts do not describe those items or provide vote counts.",
+   "Several speakers called for a data center moratorium, including requests for at least six months.",
+   "The Skyline Drive project is planned in three phases: 2028–2029, 2030 and 2031.",
+   "The project team plans to complete preliminary design by January 2027 and seek public comment at a meeting it hopes to hold in February.",
+   "The first two phases are scheduled to be sent to the Department of Transportation for letting in August 2027.",
+   "The committee voted to acknowledge the Skyline Drive presentation; no vote count was stated."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "procurement",
+   "title": "Skyline Drive rehabilitation, phases one and two",
+   "summary": "Skyline Drive improvements received $7.1 million. Phase one is scheduled for 2028 to 2029 and phase two for 2030.",
+   "excerpt": "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+   "excerpts": [
+    "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+    "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+    "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+   ],
+   "page_number": 6,
+   "confidence": 50,
+   "attributes": {
+    "amount": "$7.1 million",
+    "deadline": null,
+    "actor": null,
+    "agency": "Rapid City Council",
+    "state": "SD",
+    "pre_rfp_stage": "procurement_planning",
+    "procurement_phase": null,
+    "horizon": null,
+    "awarded_scope": [],
+    "open_scope": [
+     "construction"
+    ],
+    "jurisdiction": {
+     "place": "Rapid",
+     "state_code": "SD",
+     "state_name": "South Dakota",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names South Dakota 1x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "SD",
+     "sources": [
+      {
+       "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+       "title": "Rapid City Council Proceedings (October 7, 2024)",
+       "supports": "Confirms the exact project 'Skyline Drive Rehabilitation - Quincy Street to Tower Road' at the City of Rapid City and the professional services agreement with FMG Engineering."
+      },
+      {
+       "url": "https://www.rcgov.org/images/March_2026_-_PW_Report.pdf#page=5",
+       "title": "March 2026 Public Works Report",
+       "supports": "Shows project 2658 'Skyline Drive Rehabilitation Design - Quincy St to Tower Rd' as an active Rapid City project and references CIP requests/phase determination."
+      },
+      {
+       "url": "https://www.rcgov.org/images/February_2026_-_PW_Report.pdf#page=5",
+       "title": "February 2026 Public Works Report",
+       "supports": "Shows the same project 2658 'Skyline Drive Rehabilitation Design - Quincy St to Tower Rd' in Rapid City planning, indicating the project is in the city's pipeline."
+      }
+     ],
+     "notes": "The project is placed in Rapid City, South Dakota by city records. I did not verify the $7.1 million amount from a matching primary source in the materials reviewed, but the project itself is confirmed."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "FMG Engineering",
+       "scope": "services",
+       "date": "2024-10-07",
+       "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+       "evidence": "City Council item PW100124-08 authorized an agreement with FMG Engineering for professional services for Skyline Drive Rehabilitation - Quincy Street to Tower Road, Project No. 2658/CIP No. 50153, amount not to exceed $412,655.",
+       "applies": true
+      }
+     ],
+     "solicitations": [],
+     "notes": "No separate solicitation record was located in the sources reviewed for this exact project; the award/action located is the city council authorization for professional services."
+    },
+    "research_awarded_scope": [
+     "services"
+    ],
+    "research_changes": [
+     "research award: services (FMG Engineering)",
+     "design already contracted; quotes describe construction ahead: open_scope = construction"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "pre_rfp",
+    "signal_kind": "pre_rfp",
+    "outcome": "discussed",
+    "model_outcome": "discussed",
+    "speaker_role": "vendor",
+    "solicitation_link": {
+     "level": "explicit",
+     "basis": "The vendor presenter says the first two phases of plans will be sent to letting in August 2027; the statement is not from staff or an elected speaker."
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 50
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 50
+    },
+    "caps": [],
+    "class_changes": [
+     "bid_stage -> pre_rfp: a planned letting mentioned in discussion is not a set letting"
+    ],
+    "gate_reasons": [],
+    "flags": [
+     "self_correction"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "place",
+      "value": "Skyline Drive",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$7.1 million",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2028 to 2029",
+      "reference_index": 1
+     },
+     {
+      "type": "date",
+      "value": "2030",
+      "reference_index": 1
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 3,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 3
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1246,
+     "end_sec": 1352,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Grant and project scope",
+      "quote": "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+      "start_sec": 1276,
+      "end_sec": 1307,
+      "page_number": 6,
+      "clip": {
+       "start_sec": 1246,
+       "end_sec": 1352,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Timeline",
+      "quote": "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+      "start_sec": 1371,
+      "end_sec": 1399,
+      "page_number": 7,
+      "clip": {
+       "start_sec": 1341,
+       "end_sec": 1444,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Letting timeline",
+      "quote": "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+      "start_sec": 1608,
+      "end_sec": 1632,
+      "page_number": 8,
+      "clip": {
+       "start_sec": 1578,
+       "end_sec": 1677,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+     "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+     "And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "aade57288ffca498830b7fd2474ea762507c61c378543daa76e6b11fa85e898a"
+  },
+  {
+   "event_type": "other",
+   "title": "Skyline Drive retaining wall rehabilitation, phase three",
+   "summary": "The phase three area on Skyline Drive is being studied for soil and slope movement to determine the rehabilitation needed for a retaining wall. Phase three is scheduled for 2031.",
+   "excerpt": "And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there.",
+   "excerpts": [
+    "And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there.",
+    "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those. That'll give us enough time to take a look at that big retaining wall.",
+    "And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road."
+   ],
+   "page_number": 7,
+   "confidence": 40,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "Rapid City Council",
+    "state": "SD",
+    "pre_rfp_stage": "feasibility",
+    "procurement_phase": null,
+    "horizon": "later",
+    "awarded_scope": [],
+    "open_scope": [
+     "construction"
+    ],
+    "jurisdiction": {
+     "place": "Rapid",
+     "state_code": "SD",
+     "state_name": "South Dakota",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names South Dakota 1x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "SD",
+     "sources": [
+      {
+       "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+       "title": "PROCEEDINGS FOR THE CITY COUNCIL",
+       "supports": "Rapid City Council minutes list the exact project as 'Skyline Drive Rehabilitation - Quincy Street To Tower Road' and authorize a professional services agreement with FMG Engineering for Project No. 2658/CIP No. 50153."
+      },
+      {
+       "url": "https://www.rcgov.org/images/PW_Monthly_Spreadsheet_-_February_2025_Rev_2.pdf#page=4",
+       "title": "Engineering Monthy Report (February 2025)",
+       "supports": "City engineering report places 'Skyline Drive Rehabilitation Design - Quincy St to Tower Rd' in Rapid City and shows it as an active project."
+      },
+      {
+       "url": "https://www.rcgov.org/images/February_2026_-_PW_Report.pdf#page=5",
+       "title": "February 2026 - PW Report",
+       "supports": "City engineering report shows the project remains active in Rapid City and references ongoing design/planning for Skyline Drive rehabilitation."
+      },
+      {
+       "url": "https://mytownview.com/south-dakota/pennington/rapid-city/meetings/23138-public-works-committee-2026-12-15",
+       "title": "Public Works Committee approves up to $14,721,354 Skyline Drive rehabilitation agreement",
+       "supports": "Local meeting coverage states the Rapid City Public Works Committee approved a joint powers agreement for the Skyline Drive rehabilitation project in Rapid City, South Dakota."
+      }
+     ],
+     "notes": "The project is confirmed as a Rapid City, South Dakota project. The user summary about phase three being studied for slope movement and a 2031 schedule is consistent with the broader Skyline Drive rehabilitation project described in city materials and local coverage, but the exact phase-three wording was not independently sourced in a city primary document here."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "FMG Engineering",
+       "scope": "services",
+       "date": "2024-10-01",
+       "url": "https://www.rcgov.org/index.php?Itemid=149&alias=32189-100724min-rcj&category_slug=2024-city-council-minutes&option=com_docman&view=document#page=2",
+       "evidence": "City council minutes authorize an agreement with FMG Engineering for professional services for Skyline Drive Rehabilitation - Quincy Street To Tower Road, Project No. 2658/CIP No. 50153, amount not to exceed $412,655.00.",
+       "applies": true
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "RFP Design - Skyline Drive Rehabilitation - Quincy Street to Tower Road Project",
+       "status": "awarded",
+       "date": "2023-06-01",
+       "url": "https://projects.constructconnect.com/details/6685557-rfp-design-skyline-drive-rehabilitation-quincy-street-to-tower-road-project%26find_loc%3Dsouth-dakota-57701"
+      }
+     ],
+     "notes": "I found a design solicitation for the exact project and a later awarded professional services agreement to FMG Engineering. I did not find a separate construction award or bid for the exact phase-three retaining wall scope in the sources reviewed."
+    },
+    "research_awarded_scope": [
+     "services"
+    ],
+    "research_changes": [
+     "research award: services (FMG Engineering)",
+     "design already contracted; quotes describe construction ahead: open_scope = construction"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "discussed",
+    "model_outcome": "discussed",
+    "speaker_role": "vendor",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The study is intended to determine the retaining wall rehabilitation needed; no solicitation is stated for phase three."
+    },
+    "scores": {
+     "evidence_support": 65,
+     "procurement_likelihood": 40
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 40
+    },
+    "caps": [],
+    "class_changes": [],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 65/70, likelihood 40/50)"
+    ],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "place",
+      "value": "Skyline Drive",
+      "reference_index": 2
+     },
+     {
+      "type": "date",
+      "value": "2031",
+      "reference_index": 1
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 3,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 3
+     },
+     "claims": {
+      "checked": 4,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "soil and slope movement",
+        "where": "claims",
+        "supported": false
+       },
+       {
+        "type": "scope",
+        "value": "rehabilitation needed for a retaining wall",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [],
+      "residual": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1309,
+     "end_sec": 1425,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Retaining wall study",
+      "quote": "And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there.",
+      "start_sec": 1339,
+      "end_sec": 1380,
+      "page_number": 7,
+      "clip": {
+       "start_sec": 1309,
+       "end_sec": 1425,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Timeline",
+      "quote": "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those. That'll give us enough time to take a look at that big retaining wall.",
+      "start_sec": 1371,
+      "end_sec": 1399,
+      "page_number": 7,
+      "clip": {
+       "start_sec": 1341,
+       "end_sec": 1444,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Project location",
+      "quote": "And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+      "start_sec": 1284,
+      "end_sec": 1307,
+      "page_number": 6,
+      "clip": {
+       "start_sec": 1254,
+       "end_sec": 1352,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there.",
+     "Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those. That'll give us enough time to take a look at that big retaining wall.",
+     "And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "88b6480af26aa4a5e11ef6856e5273a30778177513a82fba7d6f51567a96be5f"
+  },
+  {
+   "event_type": "other",
+   "title": "Mount Rushmore Road reconstruction and Tower Road bike path",
+   "summary": "A public works project engineer said the state plans to reconstruct Mount Rushmore Road from Enchantment to Tower and install a bike path along Tower Road. Construction is tentatively scheduled for 2033.",
+   "excerpt": "So right now that what what the state is going to be doing is they're going to be reconstructing Mount Rushmore Road from 27:49 Enchantment down to Tower. And with that, they are going to install a bike path along Tower Road. And that 27:57 construction right now is tenatively scheduled for 2033.",
+   "excerpts": [
+    "So right now that what what the state is going to be doing is they're going to be reconstructing Mount Rushmore Road from 27:49 Enchantment down to Tower. And with that, they are going to install a bike path along Tower Road. And that 27:57 construction right now is tenatively scheduled for 2033."
+   ],
+   "page_number": 8,
+   "confidence": 40,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "Rapid City Council",
+    "state": "SD",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": "later",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Rapid",
+     "state_code": "SD",
+     "state_name": "South Dakota",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names South Dakota 1x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "SD",
+     "sources": [
+      {
+       "url": "https://archive.rcgov.org/ca20100706/10ca018/Mt.RushmoreFinalLO.pdf#page=32",
+       "title": "Mount Rushmore Road Corridor Development Plan",
+       "supports": "Shows the project area is in Rapid City, Pennington County, South Dakota, and includes a south connection to Tower Road with bicycle/pedestrian routing concepts."
+      },
+      {
+       "url": "https://archive.rcgov.org/ca20100706/10ca018/10ca018sr.pdf#page=1",
+       "title": "City staff report for No. 10CA018 – Mount Rushmore Road Corridor Development Plan",
+       "supports": "Identifies the City of Rapid City project adopting the Mount Rushmore Road Corridor Development Plan and states the first phase from Tower Road to St. Patrick Street was scheduled for reconstruction."
+      },
+      {
+       "url": "https://archive.rcgov.org/ca20110620/11TP014/RC%20BPMP%20Final%20Draft%206_6_2011%20Appendix%20A_C.pdf#page=17",
+       "title": "Rapid City Bicycle and Pedestrian Master Plan appendix",
+       "supports": "References the Mount Rushmore Road Corridor Development Plan as a Rapid City/SDDOT collaboration and notes bicycle access concepts in the corridor."
+      }
+     ],
+     "notes": "I could confirm the underlying Mount Rushmore Road/Tower Road project in Rapid City, South Dakota, but I did not find a source matching the exact 2026 council-meeting description or the specific 2033 construction timing. The project is in South Dakota, not contradicted."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [],
+     "notes": "No exact-project award or solicitation record was found in the searched city/agency materials, council/board records, or local news."
+    },
+    "research_awarded_scope": [],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "discussed",
+    "model_outcome": "discussed",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The planned road reconstruction and bike path could require construction procurement; no solicitation is mentioned."
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 40
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 40
+    },
+    "caps": [],
+    "class_changes": [],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 85/70, likelihood 40/50)"
+    ],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "place",
+      "value": "Mount Rushmore Road",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Enchantment",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Tower",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Tower Road",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "bike path",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "2033",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 7,
+      "unsupported": [],
+      "removed_sentences": [],
+      "residual": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1632,
+     "end_sec": 1730,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "State project and timeline",
+      "quote": "So right now that what what the state is going to be doing is they're going to be reconstructing Mount Rushmore Road from 27:49 Enchantment down to Tower. And with that, they are going to install a bike path along Tower Road. And that 27:57 construction right now is tenatively scheduled for 2033.",
+      "start_sec": 1662,
+      "end_sec": 1685,
+      "page_number": 8,
+      "clip": {
+       "start_sec": 1632,
+       "end_sec": 1730,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "So right now that what what the state is going to be doing is they're going to be reconstructing Mount Rushmore Road from 27:49 Enchantment down to Tower. And with that, they are going to install a bike path along Tower Road. And that 27:57 construction right now is tenatively scheduled for 2033."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "951271845caa53d6c802d49c3a39869de268c3bb4cd9540acf2a0e40e91eba51"
+  }
+ ],
+ "eval": {
+  "case": "rapid_city",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 143.0,
+  "error": ""
+ }
+}

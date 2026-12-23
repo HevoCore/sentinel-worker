@@ -1,0 +1,391 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 14034,
+ "output_tokens": 3924,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 14034,
+   "output_tokens": 3924
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "New water treatment plant",
+    "summary": "Ellsworth approved a drinking-water loan to finance part of its new water treatment plant, whose total budget was stated as $17,563,300. The agenda introduced the loan as $1,062,300, while a later discussion described it as $1,063,300; the transcript records a 6–1 vote.",
+    "references": [
+     {
+      "heading": "Loan request",
+      "quote": "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project"
+     },
+     {
+      "heading": "Project budget",
+      "quote": "So we bite-sized it because the reg regulatory environment but also to 18:17 really take advantage of uh different types of uh incentives let's say so of 18:26 that just to give you before I jump into the the the uh million63 18:33 just to give you the overall picture of that 17 563300 the overall project cost and the overall 18:42 borrowings let's Okay."
+     },
+     {
+      "heading": "Motion and vote",
+      "quote": "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed?\n\n[Page 10]\n26:05 All right, that's 61 there."
+     }
+    ],
+    "excerpts": [
+     "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project",
+     "So we bite-sized it because the reg regulatory environment but also to 18:17 really take advantage of uh different types of uh incentives let's say so of 18:26 that just to give you before I jump into the the the uh million63 18:33 just to give you the overall picture of that 17 563300 the overall project cost and the overall 18:42 borrowings let's Okay.",
+     "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed?\n\n[Page 10]\n26:05 All right, that's 61 there."
+    ],
+    "page_number": 6,
+    "confidence": 94,
+    "attributes": {
+     "amount": "$1,062,300 as introduced; later described as $1,063,300",
+     "outcome": "Approved 6–1",
+     "deadline": null,
+     "actor": "Ellsworth City Council",
+     "agency": "City of Ellsworth",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "budget",
+    "title": "Water treatment plant lagoon and intake improvements",
+    "summary": "Ellsworth considered a $1.5 million drinking-water loan for lagoon and intake improvements at the new water treatment plant. Staff said the loan matches an additional $3 million and carries American-sourcing requirements; the excerpt does not show a vote.",
+    "references": [
+     {
+      "heading": "Funding conditions",
+      "quote": "the first piece, the the million 063300, which is the one that that\n\n[Page 8]\n19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials."
+     },
+     {
+      "heading": "Scope",
+      "quote": "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work."
+     },
+     {
+      "heading": "Loan request",
+      "quote": "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+     }
+    ],
+    "excerpts": [
+     "the first piece, the the million 063300, which is the one that that\n\n[Page 8]\n19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials.",
+     "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work.",
+     "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+    ],
+    "page_number": 10,
+    "confidence": 95,
+    "attributes": {
+     "amount": "$1.5 million loan; $3 million additional funding",
+     "outcome": "Considered; vote not shown",
+     "deadline": null,
+     "actor": "Ellsworth City Council",
+     "agency": "City of Ellsworth",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "policy",
+    "title": "Public comment on council agenda items",
+    "summary": "The Ellsworth council chair committed to opening agenda items to public comment before votes, even when comment is not separately posted, and to considering more time for items drawing substantial feedback.",
+    "references": [
+     {
+      "heading": "Chair's commitment",
+      "quote": "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here."
+     }
+    ],
+    "excerpts": [
+     "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here."
+    ],
+    "page_number": 5,
+    "confidence": 98,
+    "attributes": {
+     "amount": null,
+     "outcome": "Chair announced commitment",
+     "deadline": null,
+     "actor": "Council chair",
+     "agency": "Ellsworth City Council",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "decision",
+    "title": "Cemetery Commission appointment",
+    "summary": "Ellsworth City Council appointed Nancy Smith to the Cemetery Commission for a term expiring June 30, 2027.",
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board."
+     }
+    ],
+    "excerpts": [
+     "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board."
+    ],
+    "page_number": 4,
+    "confidence": 98,
+    "attributes": {
+     "amount": null,
+     "outcome": "Appointment approved",
+     "deadline": "2027-06-30",
+     "actor": "Ellsworth City Council",
+     "agency": "City of Ellsworth",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "motion",
+    "title": "City Council meeting minutes",
+    "summary": "A motion to approve the November 16 regular and special meeting minutes and December 1 special meeting minutes was made and seconded. The excerpt does not clearly record the vote response.",
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?"
+     }
+    ],
+    "excerpts": [
+     "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?"
+    ],
+    "page_number": 1,
+    "confidence": 96,
+    "attributes": {
+     "amount": null,
+     "outcome": "Motion seconded; vote response not clear",
+     "deadline": null,
+     "actor": "Ellsworth City Council",
+     "agency": "City of Ellsworth",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Ellsworth council approved water treatment plant financing and appointed a Cemetery Commission member.",
+  "summary_text": "The council voted 6–1 to authorize approximately $1.06 million in financing for a new water treatment plant. The CFO described a $17.56 million project financing package, including $7.7 million in principal forgiveness. The excerpt ends during discussion of a separate $1.5 million loan, before any vote is shown.\n\nThe council appointed Nancy Smith to the Cemetery Commission, and the chair committed to allowing public comment on agenda items before votes. The supplied location is Ellsworth, Iowa, but the transcript refers to Maine financing programs and Hancock County; the excerpts do not resolve that discrepancy.",
+  "key_points": [
+   "The approximately $1.06 million loan passed 6–1 after a prior 4–1 vote failed to meet the required supermajority. The transcript gives inconsistent figures for the loan amount.",
+   "The CFO put the water treatment plant project cost at $17,563,300 and said $7.7 million of the financing would be forgiven, subject to program requirements.",
+   "A separate $1.5 million loan for lagoon and intake improvements was under discussion when the excerpt ended; no vote is shown.",
+   "Nancy Smith was appointed to the Cemetery Commission for a term ending June 30, 2027.",
+   "The chair said agenda items would be open to public comment before council votes, even when not posted as public hearings.",
+   "The city manager announced the next council workshop for January 4, 2027."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "New water treatment plant",
+   "summary": "Ellsworth approved a drinking-water loan to finance part of its new water treatment plant, whose total budget was stated as $17,563,300. The agenda introduced the loan as $1,062,300, while a later discussion described it as $1,063,300; the transcript records a 6–1 vote.",
+   "excerpt": "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project",
+   "excerpts": [
+    "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project",
+    "So we bite-sized it because the reg regulatory environment but also to 18:17 really take advantage of uh different types of uh incentives let's say so of 18:26 that just to give you before I jump into the the the uh million63 18:33 just to give you the overall picture of that 17 563300 the overall project cost and the overall 18:42 borrowings let's Okay.",
+    "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there."
+   ],
+   "page_number": 1,
+   "confidence": 94,
+   "attributes": {
+    "amount": "$1,062,300 as introduced; later described as $1,063,300",
+    "outcome": "Approved 6–1",
+    "deadline": null,
+    "actor": "Ellsworth City Council",
+    "agency": "City of Ellsworth",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project",
+     "So we bite-sized it because the reg regulatory environment but also to 18:17 really take advantage of uh different types of uh incentives let's say so of 18:26 that just to give you before I jump into the the the uh million63 18:33 just to give you the overall picture of that 17 563300 the overall project cost and the overall 18:42 borrowings let's Okay.",
+     "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there."
+    ],
+    "references": [
+     {
+      "heading": "Loan request",
+      "quote": "We have council order number 112605. 13:30 uh public hearing and action authorizing a1 million62,300 loan from the main municipal bond bank 13:38 drinking water SRF program DHHSDWSRF number 2026-08 13:47 and issuance of the city's bonds and bands therefore to finance a portion of the costs of the new water treatment [snorts] plant project"
+     },
+     {
+      "heading": "Project budget",
+      "quote": "So we bite-sized it because the reg regulatory environment but also to 18:17 really take advantage of uh different types of uh incentives let's say so of 18:26 that just to give you before I jump into the the the uh million63 18:33 just to give you the overall picture of that 17 563300 the overall project cost and the overall 18:42 borrowings let's Okay."
+     },
+     {
+      "heading": "Motion and vote",
+      "quote": "Let's move to adopt the council order authorizing 1,63,300 loan from the main municipal bond bank 25:37 drinking water SRF program DHSDWSRF number 202608 25:45 and issuance of the city's bonds and bands therefore to finance a portion of the cost of the new water treatment plant project. 25:52 Do a second. Second. All right. Any further discussion from councel? 25:59 All right. Seeing none, all in favor? Opposed? [Page 10] 26:05 All right, that's 61 there."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "e7a1446294c8289c984f25d01290cabab7493781a9322b76091817e59f113615"
+  },
+  {
+   "event_type": "budget",
+   "title": "Water treatment plant lagoon and intake improvements",
+   "summary": "Ellsworth considered a $1.5 million drinking-water loan for lagoon and intake improvements at the new water treatment plant. Staff said the loan matches an additional $3 million and carries American-sourcing requirements; the excerpt does not show a vote.",
+   "excerpt": "the first piece, the the million 063300, which is the one that that [Page 8] 19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials.",
+   "excerpts": [
+    "the first piece, the the million 063300, which is the one that that [Page 8] 19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials.",
+    "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work.",
+    "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+   ],
+   "page_number": 1,
+   "confidence": 95,
+   "attributes": {
+    "amount": "$1.5 million loan; $3 million additional funding",
+    "outcome": "Considered; vote not shown",
+    "deadline": null,
+    "actor": "Ellsworth City Council",
+    "agency": "City of Ellsworth",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "the first piece, the the million 063300, which is the one that that [Page 8] 19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials.",
+     "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work.",
+     "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+    ],
+    "references": [
+     {
+      "heading": "Funding conditions",
+      "quote": "the first piece, the the million 063300, which is the one that that [Page 8] 19:51 uh uh you you you uh you brought up right now. we're speaking about. Um that's that's kind of a a fairly 19:59 straightforward uh bond. Um the second one that's the 20:06 $1.5 million bond that is a match for an incremental $3 20:13 million. That's a 50% match for $3 million. And that has some specific restrictions around it in terms of 20:21 buying uh and utilizing American sourced materials."
+     },
+     {
+      "heading": "Scope",
+      "quote": "So, the reason that they're they're set up where they are is because a part of the project is for lagoons and an 23:36 outfall that doesn't have a lot of um material like um pipe and other materials in it. It's mostly earthwork, 23:43 dirt work."
+     },
+     {
+      "heading": "Loan request",
+      "quote": "Okay, great. Um, moving on to um, agenda item number 11, council order number 112606, 26:16 public hearing and action authorizing a $ 1.5 million loan from the main municipal bond bank drinking water SRF 26:24 program, DHHS DWSRF number 2026-09, 26:31 an issuance of the city's bonds and bans therefore to finance a portion of the costs of lagoon and intake improvements 26:38 at the new water treatment plant."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "d0cbeefdb8ef209a0f74bc2a68ec4eb30f8ea0e1f0a0aad695d5d83c52a17e98"
+  },
+  {
+   "event_type": "policy",
+   "title": "Public comment on council agenda items",
+   "summary": "The Ellsworth council chair committed to opening agenda items to public comment before votes, even when comment is not separately posted, and to considering more time for items drawing substantial feedback.",
+   "excerpt": "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here.",
+   "excerpts": [
+    "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": null,
+    "outcome": "Chair announced commitment",
+    "deadline": null,
+    "actor": "Council chair",
+    "agency": "Ellsworth City Council",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here."
+    ],
+    "references": [
+     {
+      "heading": "Chair's commitment",
+      "quote": "So, I am going to make 12:03 that commitment to make sure that our agenda items are open um to public comment even when it's not um not uh 12:12 posted as such. Um and that way you can get a chance to speak before we vote. Um and when it when uh we notice that an 12:20 item draws a lot more community feedback, um we're going to work with the city staff to um slow down and take 12:28 our time and um potentially bringing it to other meetings and um just really being more thoughtful about our 12:35 community discussions and how we make decisions here."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "ca9545ab5b200d715f89531677bb0dd9e5e1d6a14d33913876f7327c9b41b30d"
+  },
+  {
+   "event_type": "decision",
+   "title": "Cemetery Commission appointment",
+   "summary": "Ellsworth City Council appointed Nancy Smith to the Cemetery Commission for a term expiring June 30, 2027.",
+   "excerpt": "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board.",
+   "excerpts": [
+    "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": null,
+    "outcome": "Appointment approved",
+    "deadline": "2027-06-30",
+    "actor": "Ellsworth City Council",
+    "agency": "City of Ellsworth",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board."
+    ],
+    "references": [
+     {
+      "heading": "Motion and vote",
+      "quote": "we do have a 8:45 request to appoint Nancy Smith to the Cemetery Commission for a term expiring June 30th, 2027. 8:54 Um, [sighs and gasps] are you looking for a motion? I am looking for a motion. 8:57 Move to appoint Nancy Smith as a member of the Cemetery Commission with a term expiring 6:3027. Second. 9:05 Any further discussion? All in favor? 9:10 A little there. Okay, great. And everyone's on board."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "3ed34c3e3b7de10aaccbd0496274551747516fd973579d0fc2b35f2447af42d7"
+  },
+  {
+   "event_type": "motion",
+   "title": "City Council meeting minutes",
+   "summary": "A motion to approve the November 16 regular and special meeting minutes and December 1 special meeting minutes was made and seconded. The excerpt does not clearly record the vote response.",
+   "excerpt": "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?",
+   "excerpts": [
+    "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?"
+   ],
+   "page_number": 1,
+   "confidence": 96,
+   "attributes": {
+    "amount": null,
+    "outcome": "Motion seconded; vote response not clear",
+    "deadline": null,
+    "actor": "Ellsworth City Council",
+    "agency": "City of Ellsworth",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?"
+    ],
+    "references": [
+     {
+      "heading": "Motion",
+      "quote": "Um, agenda item number four, adoption of the Ela City Council minutes from the following 1:07 meetings. November 16th, 2026 regular meeting. November 16th, 2026 special 1:14 meeting. December 1st, 2026 special meeting. I don't know if we should maybe wait a minute until Robert gets back so 1:22 we can have the full vote there. All right. 1:25 We we can move forward the minutes, I think. Um Okay. 1:28 Yeah, we don't need a supermajority for that one. So, all right. [clears throat] Move to approve. Second. Okay. Uh any discussion? 1:36 All in favor?"
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "9728e8abcaccc78839d1a6cd96f27bd9ac353729617d2d5c9a332bf68687f7ec"
+  }
+ ],
+ "eval": {
+  "case": "ellsworth",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 63.6,
+  "error": ""
+ }
+}

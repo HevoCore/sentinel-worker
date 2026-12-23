@@ -1,0 +1,492 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 34227,
+ "output_tokens": 4466,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 15573,
+   "output_tokens": 3242
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 2,
+  "shipped": 1,
+  "watch": 0,
+  "dropped": [
+   {
+    "title": "Owner's project management for Griffin Memorial School",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "discussed",
+    "scores": {
+     "evidence_support": 60,
+     "procurement_likelihood": 25
+    },
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [
+       {
+        "type": "name",
+        "value": "Griffin Memorial School",
+        "where": "summary",
+        "supported": false
+       },
+       {
+        "type": "scope",
+        "value": "owner's project manager",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": []
+     },
+     "state_rejected": "CT (Connecticut)"
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Litchfield",
+   "state_code": "CT",
+   "state_name": "Connecticut",
+   "status": "conflict",
+   "ambiguous_place": true,
+   "suggested_state_code": "NH",
+   "evidence": [
+    "transcript names New Hampshire 3x and Connecticut 0x",
+    "web sources place this agency in NH"
+   ],
+   "topic_allowed": false
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 1,
+   "input_tokens": 18654,
+   "output_tokens": 1224,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Griffin Memorial School renovation and addition",
+    "summary": "A proposed warrant article calls for $ 38,943,744 for the design, construction, furnishing, equipping and related costs of a renovation and addition to Griffin Memorial School. It proposes 38,693,744 in bonds or notes, 250,000 from a school district trust fund, and $972,500 for the first year's bond or note payment.",
+    "signal_class": "pre_rfp",
+    "outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The proposed funding covers project work and equipment, but no solicitation is mentioned."
+    },
+    "references": [
+     {
+      "heading": "Proposed funding",
+      "quote": "23:12 an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+      "start_sec": 1392,
+      "end_sec": 1463
+     },
+     {
+      "heading": "Trust fund placeholder",
+      "quote": "24:48 It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now.",
+      "start_sec": 1488,
+      "end_sec": 1519
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$ 38,943,744",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "38,693,744",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "250,000",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$972,500",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Griffin Memorial School",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "design, construction, furnishing, equipping and related costs",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$ 38,943,744",
+     "deadline": null,
+     "actor": null,
+     "agency": "Litchfield City Council",
+     "state": "CT (Connecticut)",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 65
+    },
+    "flags": [
+     "self_correction",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   },
+   {
+    "event_type": "public_comment",
+    "title": "Owner's project management for Griffin Memorial School",
+    "summary": "A public commenter said an owner's project manager had not been hired for the proposed Griffin Memorial School renovations and additions and argued one was needed if the project sought school building aid.",
+    "signal_class": "other",
+    "outcome": "discussed",
+    "speaker_role": "public_commenter",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The commenter advocated hiring a project manager but did not describe a solicitation."
+    },
+    "references": [
+     {
+      "heading": "Project identification",
+      "quote": "1:46 And I understand we're talking about warrant articles this evening for town and the school. Correct. 1:52 So, I'd like to speak to that. I had planned last night to uh present a lot of this material or comments uh at 2:02 schoolboard meeting but as I think most of you know that was not held but uh it's germanine to this uh group equally 2:09 as well and so what I just want to summarize briefly is why I think the 2:16 project that is proposed is not the project for this town shouldn't be just to clarify is this for the G oh I'm 2:24 um the uh proposed uh renovations and additions to GMS. Thank you for that clarification.",
+      "start_sec": 106,
+      "end_sec": 144
+     },
+     {
+      "heading": "Public comment on project management",
+      "quote": "5:39 But under this manual, it says the OPM or owners project manual described in RSA blah blah blah, excuse me, and uh 5:47 and required by NH NHED for school construction projects that use school building aids. 5:56 So, if we're looking to have school building aid retroactive or somewhere down the road, then we need to hire an 6:05 OPM, which we haven't. The OPM is traditionally hired well before you hire the the design team.",
+      "start_sec": 339,
+      "end_sec": 365
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Griffin Memorial School",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "renovations and additions",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "owner's project manager",
+      "reference_index": 1
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "Litchfield City Council",
+     "state": "CT (Connecticut)",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 80,
+     "procurement_likelihood": 25
+    },
+    "flags": [
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Budget Committee reviewed a proposed $38.94 million Griffin Memorial School project and scheduled warrant article positions for January 7.",
+  "summary_text": "At the December 17 meeting, the committee began reviewing proposed school and town warrant articles for the March ballots. The chair said the committee would not vote on whether to support the articles that evening; those votes were scheduled for January 7.",
+  "key_points": [
+   "The school proposal seeks $38,943,744 for the design, construction, furnishing and equipping of a renovation and addition to Griffin Memorial School.",
+   "The draft proposes $38,693,744 in bonds or notes and a $250,000 trust-fund withdrawal; the school board has yet to decide the final withdrawal amount.",
+   "The draft also seeks $972,500 for the first year's bond payment and requires a three-fifths vote.",
+   "During public comment, a resident urged the committee not to support the school project and advocated a repair alternative. His cost and design claims were not independently established in the excerpts.",
+   "The committee approved remote participation by a 7-0 vote and approved the December 10 minutes as amended by a 7-0-1 vote.",
+   "The committee was scheduled to vote on warrant article support at its January 7 meeting."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Griffin Memorial School renovation and addition",
+   "summary": "It proposes 38,693,744 in bonds or notes, 250,000 from a school district trust fund, and $972,500 for the first year's bond or note payment.",
+   "excerpt": "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+   "excerpts": [
+    "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+    "It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now."
+   ],
+   "page_number": 9,
+   "confidence": 30,
+   "attributes": {
+    "amount": "$ 38,943,744",
+    "deadline": null,
+    "actor": null,
+    "agency": "Litchfield City Council",
+    "state": "CT",
+    "pre_rfp_stage": null,
+    "procurement_phase": "bid_stage",
+    "horizon": null,
+    "awarded_scope": [
+     "design",
+     "construction_management"
+    ],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Litchfield",
+     "state_code": "CT",
+     "state_name": "Connecticut",
+     "status": "conflict",
+     "ambiguous_place": true,
+     "suggested_state_code": "NH",
+     "evidence": [
+      "transcript names New Hampshire 3x and Connecticut 0x",
+      "web sources place this agency in NH"
+     ],
+     "topic_allowed": false
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "NH",
+     "sources": [
+      {
+       "url": "https://www.sentinelbyhc.com/opportunities/litchfield-school-district-griffin-memorial-school-renovation-and-additi",
+       "title": "Griffin Memorial School renovation and addition bond warrant article — Sentinel",
+       "supports": "States Litchfield School District presented Warrant Article 1 for $38,943,744 to fund design, construction, furnishing, equipping, and related costs for renovations and an addition to Griffin Memorial School, with $38,693,744 in bonds and $250,000 from capital reserve funds."
+      },
+      {
+       "url": "https://litchfieldnh.gov/AgendaCenter/ViewFile/Minutes/_12182025-846#page=9",
+       "title": "Approved_LBC20251218",
+       "supports": "Shows the warrant article language for the Griffin Memorial School renovation and addition, including withdrawal from the Litchfield School District Capital Improvement Expendable Trust Fund and an additional sum for the first year's bond or note payment."
+      },
+      {
+       "url": "https://www.merrimackjournal.com/news/2026-10-30-litchfield-griffin-memorial-school-renovation-38-million-tax-impact-selectmen/",
+       "title": "Litchfield school officials outline $38 million Griffin Memorial renovation to selectmen",
+       "supports": "Local news describing the Griffin Memorial School renovation project at Litchfield, with construction and addition details and funding/tax-impact discussion tied to the same project."
+      }
+     ],
+     "notes": "The project matches the same agency and project name in Litchfield School District, NH, not Litchfield, CT. The core claim is supported by the project materials and local reporting. The amount in the signal is consistent with the article amount, but the agency/place on file should be NH rather than CT."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "Harriman",
+       "scope": "design",
+       "date": "2025-02",
+       "url": "https://www.griffinmemorialschoolproject.com/about",
+       "evidence": "Project site states Harriman was brought on as the Architecture/Engineering firm to oversee the project."
+      },
+      {
+       "firm": "Harvey Construction",
+       "scope": "construction_management",
+       "date": "2026-10-01",
+       "url": "https://civiciq.com/public-contract/town-of-litchfield-nh-harriman-and-harvey-construction-professional-services-2026-10-01",
+       "evidence": "Describes a contract for Harriman and Harvey Construction to prepare estimates, schematics, and a guaranteed maximum price for the proposed Griffin Memorial School renovation."
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "Request for Proposal for preconstruction services related to Griffin Memorial School renovation/addition",
+       "status": "closed",
+       "date": "2025-02",
+       "url": "https://www.griffinmemorialschoolproject.com/about"
+      },
+      {
+       "title": "Griffin Memorial School renovation and addition bond warrant article",
+       "status": "open",
+       "date": "2026-12-17",
+       "url": "https://www.sentinelbyhc.com/opportunities/litchfield-school-district-griffin-memorial-school-renovation-and-additi"
+      }
+     ],
+     "notes": "Public materials indicate a preconstruction RFP was issued and professional services were contracted for project planning. The bond warrant article was the active financing solicitation/authorization signal at the cited meeting date."
+    },
+    "research_changes": [
+     "awarded_scope += design (Harriman)",
+     "awarded_scope += construction_management (Harvey Construction)",
+     "solicitation already open: pre_rfp -> bid_stage",
+     "jurisdiction conflict: web says NH"
+    ],
+    "signal_class": "bid_stage",
+    "signal_tier": "bid_stage",
+    "signal_kind": "bid_stage",
+    "outcome": "proposed",
+    "model_outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The proposed funding covers project work and equipment, but no solicitation is mentioned."
+    },
+    "scores": {
+     "evidence_support": 75,
+     "procurement_likelihood": 30
+    },
+    "model_scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 65
+    },
+    "caps": [
+     {
+      "score": "procurement_likelihood",
+      "from": 65,
+      "to": 30,
+      "reason": "named_firm_covers_scope"
+     }
+    ],
+    "gate_reasons": [],
+    "flags": [
+     "self_correction",
+     "jurisdiction_ambiguous"
+    ],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$ 38,943,744",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "38,693,744",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "250,000",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$972,500",
+      "reference_index": 0
+     },
+     {
+      "type": "name",
+      "value": "Griffin Memorial School",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 8,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "design, construction, furnishing, equipping and related costs",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [
+       "A proposed warrant article calls for $ 38,943,744 for the design, construction, furnishing, equipping and related costs of a renovation and addition to Griffin Memorial School."
+      ]
+     },
+     "state_rejected": "CT (Connecticut)"
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1362,
+     "end_sec": 1515,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Proposed funding",
+      "quote": "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+      "start_sec": 1392,
+      "end_sec": 1470,
+      "page_number": 9,
+      "clip": {
+       "start_sec": 1362,
+       "end_sec": 1515,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Trust fund placeholder",
+      "quote": "It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now.",
+      "start_sec": 1488,
+      "end_sec": 1527,
+      "page_number": 9,
+      "clip": {
+       "start_sec": 1458,
+       "end_sec": 1572,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "an opportunity to explain and add any color commentary to those. And then we'll ask questions. We'll go article by article. So, we'll start with article 23:21 one. Shall the Lichfield School District vote to raise and appropriate the sum of $ 38,943,744 23:29 to fund the design, construction, furnishing, equipping, and related cost of a renovation in addition to Griffin Memorial School and to authorize the 23:36 issuance of a 38,693,744 of bonds or notes under and in compliance with the provisions of the 23:43 Municipal Finance Act RSA 33 to authorize the school board to issue, negotiate, sell, and deliver such bonds and notes and determine the rate of interest thereon and the maturity of 23:52 other items thereof with the balance of 250,000 to be withdrawn from the Lichfield School District capital improvement expendable trust fund established in March 2020 to authorize 24:00 the school board to apply for obtain accept and expend any federal, state, or other aid, if any, which may be available for the project to use any 24:08 such funds to reduce the amount of bonds or notes issued for the project and to comply with all laws applicable to said project and to authorize the school 24:16 board to take any other action necessary to carry out this vote. further to raise and appropriate the additional sum of $972,500 24:23 for the first year's payment on said bond or note. Three-fifths vote required.",
+     "It has to be the first article of the warrant. So that's why you see it first in the list. Um our number that we have our not to exceed number for the project that 38,943744. 25:00 So that's what we um are trying to appropriate between bond and uh possibly transferring some out from the trust fund here to help a little bit at least um with that that bond that we're going. 25:11 So, um, there's a 2500 250,000, excuse me, $250,000 number in there. Um, the board has to decide, the 25:19 school board has to decide on the final number to take out of the expenditure fund. We put 250 there as a placeholder right now."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "d3a13c884219008647a9969cc7e2e93edf7e4a37d8b8db6092ff8084d58a2925"
+  }
+ ],
+ "eval": {
+  "case": "litchfield",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 118.9,
+  "error": ""
+ }
+}

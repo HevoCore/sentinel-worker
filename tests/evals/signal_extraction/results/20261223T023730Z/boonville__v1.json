@@ -1,0 +1,509 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 12874,
+ "output_tokens": 4592,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 12874,
+   "output_tokens": 4592
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "procurement",
+    "title": "Local license plate reader data hosting",
+    "summary": "Boonville, Missouri is examining a local server for license plate reader data. Staff plan to discuss system capacity and capital services with existing technical provider Infinitech in January; no server purchase or solicitation was authorized in the excerpts.",
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough."
+     },
+     {
+      "heading": "Staff scoping and timeline",
+      "quote": "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom."
+     }
+    ],
+    "excerpts": [
+     "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+     "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom."
+    ],
+    "page_number": 1,
+    "confidence": 90,
+    "attributes": {
+     "amount": null,
+     "outcome": "Technical discussion planned; no server purchase authorized in the excerpts",
+     "deadline": "January",
+     "actor": "Kate Fjell",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": "scoping",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "public_comment",
+    "title": "License plate reader oversight",
+    "summary": "A resident asked Boonville to involve technical expertise in discussions about license plate reader data and questioned police-board-only oversight. The city attorney recommended using the existing police board, potentially with outside insight.",
+    "references": [
+     {
+      "heading": "Public comment",
+      "quote": "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing."
+     },
+     {
+      "heading": "Staff recommendation",
+      "quote": "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+     }
+    ],
+    "excerpts": [
+     "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing.",
+     "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+    ],
+    "page_number": 1,
+    "confidence": 95,
+    "attributes": {
+     "amount": null,
+     "outcome": "Existing police board recommended for further review",
+     "deadline": null,
+     "actor": "Brad Wooldridge",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "vote",
+    "title": "Accounts and claims appropriation",
+    "summary": "The Boonville council voted 7–0 to approve an ordinance appropriating $456,779.79 for salaries and allowed accounts.",
+    "references": [
+     {
+      "heading": "Appropriation",
+      "quote": "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00."
+     },
+     {
+      "heading": "Motion and vote",
+      "quote": "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+     }
+    ],
+    "excerpts": [
+     "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00.",
+     "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+    ],
+    "page_number": 2,
+    "confidence": 100,
+    "attributes": {
+     "amount": "$456,779.79",
+     "outcome": "Approved 7–0",
+     "deadline": null,
+     "actor": "City Council",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "vote",
+    "title": "Administrative fee schedule",
+    "summary": "The Boonville council approved Bill 2026-020, amending the administrative fee schedule, by a 6–1 vote. Discussion included uniform pool fees and city mowing charges.",
+    "references": [
+     {
+      "heading": "Ordinance and motion",
+      "quote": "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill."
+     },
+     {
+      "heading": "Vote",
+      "quote": "Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries."
+     }
+    ],
+    "excerpts": [
+     "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill.",
+     "Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries."
+    ],
+    "page_number": 2,
+    "confidence": 100,
+    "attributes": {
+     "amount": null,
+     "outcome": "Approved 6–1",
+     "deadline": null,
+     "actor": "City Council",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "vote",
+    "title": "2025 comprehensive plan",
+    "summary": "The Boonville council voted 7–0 to approve Bill 2026-021, repealing a code section and endorsing the new 2025 comprehensive plan.",
+    "references": [
+     {
+      "heading": "Ordinance and vote",
+      "quote": "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+     }
+    ],
+    "excerpts": [
+     "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+    ],
+    "page_number": 3,
+    "confidence": 100,
+    "attributes": {
+     "amount": null,
+     "outcome": "Approved 7–0",
+     "deadline": null,
+     "actor": "City Council",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "policy",
+    "title": "1105 Main Street site plan",
+    "summary": "Boonville gave a first reading to Bill 2026-022, which would approve the final site plan at 1105 Main Street. No vote on the bill appears in the excerpts.",
+    "references": [
+     {
+      "heading": "First reading",
+      "quote": "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance."
+     }
+    ],
+    "excerpts": [
+     "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance."
+    ],
+    "page_number": 3,
+    "confidence": 100,
+    "attributes": {
+     "amount": null,
+     "outcome": "First reading",
+     "deadline": null,
+     "actor": "City Council",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   },
+   {
+    "event_type": "action_item",
+    "title": "Housing authority appointment",
+    "summary": "Mayor Mike Conway deferred a Boonville Housing Authority appointment recommendation until the next meeting while awaiting Wayne Jones's response about extending his service.",
+    "references": [
+     {
+      "heading": "Appointment timing",
+      "quote": "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other."
+     }
+    ],
+    "excerpts": [
+     "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other."
+    ],
+    "page_number": 3,
+    "confidence": 100,
+    "attributes": {
+     "amount": null,
+     "outcome": "Recommendation deferred",
+     "deadline": "Next meeting",
+     "actor": "Mayor Mike Conway",
+     "agency": "City of Boonville, Missouri",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Boonville council approved appropriations and plan and fee ordinances while discussing license-plate reader oversight.",
+  "summary_text": "On December 21, 2026, the council approved $456,779.79 in appropriations, amended administrative fees, and endorsed the 2025 comprehensive plan. It also held a first reading of a final site plan for 1105 Main Street.\n\nA citizen urged local hosting, independent technical input and stronger auditing for automated license-plate reader data. Officials discussed privacy and law-enforcement access, but disagreed about what access would remain under local hosting; no decision on the system appears in the excerpts. The meeting title and ordinances identify Boonville, Missouri, while the supplied location says Indiana.",
+  "key_points": [
+   "The $456,779.79 appropriations ordinance passed 7-0.",
+   "The administrative-fee ordinance passed 6-1, with Barry Elbert opposed. Officials said separate resident and nonresident pool fees were not being enforced.",
+   "The ordinance endorsing the 2025 comprehensive plan passed 7-0.",
+   "Bill 2026-022, approving a final site plan at 1105 Main Street, received a first reading.",
+   "City administrator Kate Fjell said staff would meet with technology contractor Infinitech in January to discuss capacity and services.",
+   "The mayor deferred a Housing Authority appointment recommendation until the next meeting because he had not received confirmation from Wayne Jones."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "procurement",
+   "title": "Local license plate reader data hosting",
+   "summary": "Boonville, Missouri is examining a local server for license plate reader data. Staff plan to discuss system capacity and capital services with existing technical provider Infinitech in January; no server purchase or solicitation was authorized in the excerpts.",
+   "excerpt": "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+   "excerpts": [
+    "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+    "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom."
+   ],
+   "page_number": 1,
+   "confidence": 90,
+   "attributes": {
+    "amount": null,
+    "outcome": "Technical discussion planned; no server purchase authorized in the excerpts",
+    "deadline": "January",
+    "actor": "Kate Fjell",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": "scoping",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough.",
+     "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom."
+    ],
+    "references": [
+     {
+      "heading": "First mention",
+      "quote": "So the first part is regarding the the local ALPR hosting. It mentions just waiting for an annual meeting with Infinitech, the the city's contractor. I don't know when the annual meeting is, but I feel like that's pretty vague, and it seems like it's kind of delaying a solution. Also, I think that a single quote is really not enough."
+     },
+     {
+      "heading": "Staff scoping and timeline",
+      "quote": "Kate Fjell: I think just to clarify further for some points too, we are meeting with Infinitech in January, so obviously we're he probably doesn't know that, but we're in the new fiscal year, so we're getting ready to talk to them about capital services, anyways. Tanner Bechtel: Okay. Kate Fjell: Regardless of whether or not you use Infinitech for servers, they will be the key technical provider because they have all the keys to the kingdom."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "f2ff3cc9857aa71bf1e406c03e519542194afeb990e304caa092ae4a1b502bd7"
+  },
+  {
+   "event_type": "public_comment",
+   "title": "License plate reader oversight",
+   "summary": "A resident asked Boonville to involve technical expertise in discussions about license plate reader data and questioned police-board-only oversight. The city attorney recommended using the existing police board, potentially with outside insight.",
+   "excerpt": "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing.",
+   "excerpts": [
+    "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing.",
+    "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+   ],
+   "page_number": 1,
+   "confidence": 95,
+   "attributes": {
+    "amount": null,
+    "outcome": "Existing police board recommended for further review",
+    "deadline": null,
+    "actor": "Brad Wooldridge",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing.",
+     "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+    ],
+    "references": [
+     {
+      "heading": "Public comment",
+      "quote": "The third part was on oversight. I know talking about having the police board, like at a quarterly thing, do the oversight. I don't think that any agency should do its own self auditing."
+     },
+     {
+      "heading": "Staff recommendation",
+      "quote": "My recommendation to after discussing with Randy and Kate was with the existence of the police board. We don't. I don't feel we need to create a separate entity, but we through the police board can say what else do we need to do to properly address this issue because it is an issue."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "996ce7d5e0fbdaba14c62b373d14ebda3edef4c227a682e2a42c3ca10e18e53a"
+  },
+  {
+   "event_type": "vote",
+   "title": "Accounts and claims appropriation",
+   "summary": "The Boonville council voted 7–0 to approve an ordinance appropriating $456,779.79 for salaries and allowed accounts.",
+   "excerpt": "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00.",
+   "excerpts": [
+    "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00.",
+    "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+   ],
+   "page_number": 1,
+   "confidence": 100,
+   "attributes": {
+    "amount": "$456,779.79",
+    "outcome": "Approved 7–0",
+    "deadline": null,
+    "actor": "City Council",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00.",
+     "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+    ],
+    "references": [
+     {
+      "heading": "Appropriation",
+      "quote": "Amber Davis: Be it ordained by the Council of the City of Boonville as follows: Section one, for the purpose of paying salaries on various accounts against the City of Booneville, which have been allowed by the council at the regular meeting thereof on 1221 2026, the sum of $456,779.79, general fund $140,817.76, sanitation $68,240.72, CIP. tax $21,303.70, waterworks $130,531.29, capital projects $0 00 cents, wastewater $77,718.95, tourism $9,849.21, gaming $519.89, parks and water $7,798.27, timber sale tax $0.00."
+     },
+     {
+      "heading": "Motion and vote",
+      "quote": "Whitney Venable: Mayor, I move that we approve this ordinance appropriating money. Mayor Mike Conway: We have a motion to approve the ordinance appropriating money. Do we have a second? Tanner Bechtel: I will second. Mayor Mike Conway: Okay. I have a motion and a second. Any questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "f791bfa0e30b250b945af995b4104d81b31fe128d4432273f4f81b19b4502a72"
+  },
+  {
+   "event_type": "vote",
+   "title": "Administrative fee schedule",
+   "summary": "The Boonville council approved Bill 2026-020, amending the administrative fee schedule, by a 6–1 vote. Discussion included uniform pool fees and city mowing charges.",
+   "excerpt": "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill.",
+   "excerpts": [
+    "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill.",
+    "Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries."
+   ],
+   "page_number": 1,
+   "confidence": 100,
+   "attributes": {
+    "amount": null,
+    "outcome": "Approved 6–1",
+    "deadline": null,
+    "actor": "City Council",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill.",
+     "Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries."
+    ],
+    "references": [
+     {
+      "heading": "Ordinance and motion",
+      "quote": "Item A: Second reading of Bill Number 2026 Dash 020, Ordinance Amending Certain Portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances. Amber Davis: An ordinance of the City of Boomville, Missouri, amending certain portions of the schedule of administrative fees, Appendix G, in the Code of General Ordinances, providing an effective date therefor, and repealing parts of ordinances in conflict with this ordinance. Whitney Venable: Mayor, we approve this bill."
+     },
+     {
+      "heading": "Vote",
+      "quote": "Mayor Mike Conway: Yeah. Any other questions? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: No. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes. Mayor Mike Conway: Okay. Carries."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "f1fa16b9f1317b91070a93baca7ada030ee693ac9ea11160efdad3df2f650d84"
+  },
+  {
+   "event_type": "vote",
+   "title": "2025 comprehensive plan",
+   "summary": "The Boonville council voted 7–0 to approve Bill 2026-021, repealing a code section and endorsing the new 2025 comprehensive plan.",
+   "excerpt": "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes.",
+   "excerpts": [
+    "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+   ],
+   "page_number": 1,
+   "confidence": 100,
+   "attributes": {
+    "amount": null,
+    "outcome": "Approved 7–0",
+    "deadline": null,
+    "actor": "City Council",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+    ],
+    "references": [
+     {
+      "heading": "Ordinance and vote",
+      "quote": "Item B: Second reading of Bill Number 2026021, repealing Article One, Section 17 Dash One, and endorsing the 2025 Comprehensive Plan. An Amber Davis: ordinance of the City of Booneville, Missouri, repealing Article One, Section 17 Dash One of the Code of General Ordinances of the City of Booneville, and endorsing a new 2025 comprehensive plan, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance. Drew Davis: Mayor, I'd like to make a motion. We approve bill number 2026 dash 021. Mayor Mike Conway: We have a motion to approve bill number 2026 dash 021. Do we have a second? Andrew Cowherd: I'll second. Mayor Mike Conway: We have a motion and a second. Are there any questions or discussion? Roll call. Amber Davis: Cowherd. Andrew Cowherd: Yes. Amber Davis: Elbert. Barry Elbert: Yes. Amber Davis: Venable. Whitney Venable: Yes. Amber Davis: Davis. Drew Davis: Yes. Amber Davis: Bechtel. Tanner Bechtel: Yes. Amber Davis: Thompson. Hallie Thompson: Yes. Amber Davis: Melkersman. Evan Melkersman: Yes."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "25f1c85fe930b87322071b1007509e3508e16bb803ae6d88226649e37069c9c5"
+  },
+  {
+   "event_type": "policy",
+   "title": "1105 Main Street site plan",
+   "summary": "Boonville gave a first reading to Bill 2026-022, which would approve the final site plan at 1105 Main Street. No vote on the bill appears in the excerpts.",
+   "excerpt": "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance.",
+   "excerpts": [
+    "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance."
+   ],
+   "page_number": 1,
+   "confidence": 100,
+   "attributes": {
+    "amount": null,
+    "outcome": "First reading",
+    "deadline": null,
+    "actor": "City Council",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance."
+    ],
+    "references": [
+     {
+      "heading": "First reading",
+      "quote": "First reading of Bill number 2026 dash 022, approving a final site plan at 1105 Main Street, Booneville, Missouri. Amber Davis: An ordinance of the City of Boonville, Missouri, approving the final site plan at 11 o5 Main Street, Boonville, Cooper County, Missouri, providing an effective date, therefore, and repealing all ordinances in conflict with this ordinance."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "9d5e23c186385e11a4c037016e9399cb88948e3eeb323475b395b7ee4d73788f"
+  },
+  {
+   "event_type": "action_item",
+   "title": "Housing authority appointment",
+   "summary": "Mayor Mike Conway deferred a Boonville Housing Authority appointment recommendation until the next meeting while awaiting Wayne Jones's response about extending his service.",
+   "excerpt": "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other.",
+   "excerpts": [
+    "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other."
+   ],
+   "page_number": 1,
+   "confidence": 100,
+   "attributes": {
+    "amount": null,
+    "outcome": "Recommendation deferred",
+    "deadline": "Next meeting",
+    "actor": "Mayor Mike Conway",
+    "agency": "City of Boonville, Missouri",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other."
+    ],
+    "references": [
+     {
+      "heading": "Appointment timing",
+      "quote": "So under reports of city officials on the committee appointment for Booneville Housing Authority, I've called Wayne Jones. I have not heard back from him yet, and so I think I'm going to wait until the next meeting before I make a recommendation or make sure he's open to extending. But I'm assuming he will, but I just haven't got confirmation one way or the other."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "32be5452fc72fb800af4b47b241b9c213c034fcbd078d5cc32d7c5205bd7561d"
+  }
+ ],
+ "eval": {
+  "case": "boonville",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 233.3,
+  "error": ""
+ }
+}

@@ -1,0 +1,1016 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 71448,
+ "output_tokens": 7099,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 14928,
+   "output_tokens": 2575
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 4,
+  "shipped": 2,
+  "watch": 2,
+  "dropped": [],
+  "jurisdiction": {
+   "place": "Kansas",
+   "state_code": "KS",
+   "state_name": "Kansas",
+   "status": "confirmed",
+   "ambiguous_place": false,
+   "suggested_state_code": null,
+   "evidence": [
+    "transcript names Kansas 114x"
+   ],
+   "topic_allowed": true
+  },
+  "hybrid_usage": {
+   "calls": 1,
+   "web_calls": 4,
+   "input_tokens": 56520,
+   "output_tokens": 4524,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Kansas State Fairgrounds LED lighting",
+    "summary": "The agency requested $250,000 for fiscal year 2027 to complete the transition to high-efficiency LED lighting on the Kansas State Fair grounds.",
+    "signal_class": "pre_rfp",
+    "outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "Funding is requested for a named lighting project; no solicitation is mentioned."
+    },
+    "references": [
+     {
+      "heading": "Budget request",
+      "quote": "Uh moving on to supplemental requests. Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+      "start_sec": 108,
+      "end_sec": 124
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$250,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "transition to high-efficiency LED lighting",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Kansas State Fair",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$250,000",
+     "deadline": null,
+     "actor": null,
+     "agency": "Kansas State Legislature",
+     "state": "KS",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 70
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "Kansas State Fairgrounds dairy barn upgrades",
+    "summary": "The agency requested $750,000 for fiscal year 2027 to upgrade the dairy barn on the Kansas State Fairgrounds. The building needs electrical and structural upgrades, and the agency is working with partners to find additional funding.",
+    "signal_class": "pre_rfp",
+    "outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request funds named building upgrades; no solicitation is mentioned."
+    },
+    "references": [
+     {
+      "heading": "Budget request and scope",
+      "quote": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades.",
+      "start_sec": 161,
+      "end_sec": 175
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$750,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Kansas State Fairgrounds",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "electrical and structural upgrades",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$750,000",
+     "deadline": null,
+     "actor": null,
+     "agency": "Kansas State Legislature",
+     "state": "KS",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 70
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "Bison Arena renovation",
+    "summary": "The agency requested $5 million for fiscal year 2028 to further renovate Bison Arena and convert it into the state fair's agricultural innovation center. The arena renovation is an ongoing project.",
+    "signal_class": "pre_rfp",
+    "outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request is for further renovation, but no solicitation or contractor for that work is mentioned."
+    },
+    "references": [
+     {
+      "heading": "Budget request and project history",
+      "quote": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events.",
+      "start_sec": 413,
+      "end_sec": 429
+     },
+     {
+      "heading": "Further renovation scope",
+      "quote": "As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+      "start_sec": 438,
+      "end_sec": 454
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$5 million",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2028",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Bison Arena",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "agricultural innovation center",
+      "reference_index": 1
+     }
+    ],
+    "attributes": {
+     "amount": "$5 million",
+     "deadline": null,
+     "actor": null,
+     "agency": "Kansas State Legislature",
+     "state": "KS",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 60
+    },
+    "flags": [],
+    "language": "en"
+   },
+   {
+    "event_type": "budget",
+    "title": "Water appropriation database management",
+    "summary": "The agency requested $100,000 for fiscal year 2028 to accelerate development and improve the online interface of water appropriation digital portals.",
+    "signal_class": "pre_rfp",
+    "outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request covers development and improvement of named digital portals; no solicitation is mentioned."
+    },
+    "references": [
+     {
+      "heading": "Budget request and scope",
+      "quote": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology.",
+      "start_sec": 1036,
+      "end_sec": 1050
+     }
+    ],
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$100,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2028",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "water appropriation digital portals",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$100,000",
+     "deadline": null,
+     "actor": null,
+     "agency": "Kansas State Legislature",
+     "state": "KS",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": "soon",
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 60
+    },
+    "flags": [],
+    "language": "en"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Kansas budget committee reviews State Fair and Agriculture requests, including lighting, arena and water-management funding.",
+  "summary_text": "A fiscal analyst presented the Kansas State Fair’s fiscal year 2027 and 2028 budget requests. Members discussed replacing canceled federal ARPA funding for fairground lighting and disagreed over whether a prior Bison Arena appropriation required a private match.\n\nThe analyst also presented Department of Agriculture requests, including funding for inspections, dam safety and groundwater management. A representative criticized a recent water-rights decision in western Kansas. The excerpts show discussion, but no committee votes or final budget decisions.",
+  "key_points": [
+   "The State Fair requested $250,000 in state general funds for LED lighting and $750,000 for dairy barn upgrades in fiscal year 2027.",
+   "The lighting project previously received a $250,000 ARPA appropriation, but the Department of Administration canceled the distribution because approved projects exceeded available funds.",
+   "Members discussed a possible letter asking the governor’s office to prioritize previously approved ARPA items; the excerpts do not establish that a letter was sent.",
+   "The State Fair requested $5 million in fiscal year 2028 for further Bison Arena renovation, following $10 million previously approved by the state.",
+   "For fiscal year 2028, the Agriculture Department requested $500,000 for food safety and lodging, $650,000 for dam safety and flood management, and $500,000 plus five positions for groundwater project management.",
+   "A representative said a recent chief engineer’s decision sharply reduced some agricultural water rights in Groundwater Management District 3 and criticized the proposed groundwater management funding."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Kansas State Fairgrounds LED lighting",
+   "summary": "The agency requested $250,000 for fiscal year 2027 to complete the transition to high-efficiency LED lighting on the Kansas State Fair grounds.",
+   "excerpt": "Uh moving on to supplemental requests. Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+   "excerpts": [
+    "Uh moving on to supplemental requests. Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs."
+   ],
+   "page_number": 1,
+   "confidence": 70,
+   "attributes": {
+    "amount": "$250,000",
+    "deadline": null,
+    "actor": null,
+    "agency": "Kansas State Legislature",
+    "state": "KS",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Kansas",
+     "state_code": "KS",
+     "state_name": "Kansas",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names Kansas 114x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "KS",
+     "sources": [
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_spc_2025_on_st_bdgt_1%2Ftestimony%2Fpublished%2Fctte_spc_2025_on_st_bdgt_1_20251124_08_testimony.html#page=9",
+       "title": "Kansas State Fair Budget Summary, 2026 Session",
+       "supports": "States the Kansas State Fair agency requested $250,000 SGF to complete the transition from traditional lighting to high-efficiency LED lighting on the grounds of the State Fair."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_spc_2025_on_st_bdgt_1%2Ftestimony%2Fpublished%2Fctte_spc_2025_on_st_bdgt_1_20251124_08_testimony.html#page=10",
+       "title": "Kansas State Fair Budget Summary, 2026 Session",
+       "supports": "States the agency requested reappropriation authority for FY 2027 due to timing issues for the lighting project and notes the project totaled $250,000 SGF."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_spc_2025_on_st_bdgt_1%2Ftestimony%2Fpublished%2Fctte_spc_2025_on_st_bdgt_1_20251124_08_testimony.html#page=2",
+       "title": "Kansas State Fair Budget Summary, 2026 Session",
+       "supports": "Identifies the lighting item as a supplemental request to complete a previously started lighting project on the State Fairgrounds."
+      }
+     ],
+     "notes": "The signal matches the Kansas State Fair budget request materials. The user summary says FY 2027, while the legislative source page frames the $250,000 as the agency’s FY 2026 supplemental request and separately notes reappropriation authority for FY 2027 because of timing concerns."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [
+      {
+       "title": "Kansas State Fair lighting project (reappropriation request / budget item)",
+       "status": "unknown",
+       "date": "2026-11-24",
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_spc_2025_on_st_bdgt_1%2Ftestimony%2Fpublished%2Fctte_spc_2025_on_st_bdgt_1_20251124_08_testimony.html#page=10"
+      }
+     ],
+     "notes": "No exact bid/procurement solicitation for the lighting work was found in the searched sources. The available record shows budget authorization and reappropriation discussion, not an open or awarded procurement for this exact project."
+    },
+    "signal_class": "pre_rfp",
+    "signal_tier": "pre_rfp",
+    "signal_kind": "pre_rfp",
+    "outcome": "requested",
+    "model_outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "Funding is requested for a named lighting project; no solicitation is mentioned."
+    },
+    "scores": {
+     "evidence_support": 85,
+     "procurement_likelihood": 70
+    },
+    "model_scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 70
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$250,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Kansas State Fair",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "transition to high-efficiency LED lighting",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 70,
+     "end_sec": 177,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Budget request",
+      "quote": "Uh moving on to supplemental requests. Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs.",
+      "start_sec": 100,
+      "end_sec": 132,
+      "page_number": 1,
+      "clip": {
+       "start_sec": 70,
+       "end_sec": 177,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Uh moving on to supplemental requests. Item number two is the lighting project. Uh so the 1:48 agency's revised request includes a $250,000 SGF ad uh to complete the transition from traditional lighting to high efficiency LED lighting on the 1:57 grounds of the Kansas State Fair. In fiscal year 2027, the agency indicates this project will increase safety and security while also reducing electricity 2:04 costs."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "ae357598b49f4e411d0c275623730d4f79bb08e4e94b3b320b0cc903c0e64b9e"
+  },
+  {
+   "event_type": "budget",
+   "title": "Kansas State Fairgrounds dairy barn upgrades",
+   "summary": "The agency requested $750,000 for fiscal year 2027 to upgrade the dairy barn on the Kansas State Fairgrounds. The building needs electrical and structural upgrades, and the agency is working with partners to find additional funding.",
+   "excerpt": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades.",
+   "excerpts": [
+    "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+   ],
+   "page_number": 2,
+   "confidence": 70,
+   "attributes": {
+    "amount": "$750,000",
+    "deadline": null,
+    "actor": null,
+    "agency": "Kansas State Legislature",
+    "state": "KS",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Kansas",
+     "state_code": "KS",
+     "state_name": "Kansas",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names Kansas 114x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "KS",
+     "sources": [
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_spc_2025_on_st_bdgt_1%2Ftestimony%2Fpublished%2Fctte_spc_2025_on_st_bdgt_1_20251124_08_testimony.html#page=12",
+       "title": "Kansas State Fair testimony (FY 2027 budget analysis)",
+       "supports": "States the agency requested a new $750,000 SGF request to upgrade the dairy barn on the Kansas State Fairgrounds, citing electrical and structural upgrades and additional funding from the Kansas Fairground Foundation and other partners."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear2%2Fhouse%2Fcommittees%2Fctte_h_apprprtns_1%2Ftestimony%2Fpublished%2Fctte_h_apprprtns_1_20260120_11_testimony.html#page=2",
+       "title": "Kansas State Fair testimony (House Appropriations, FY 2027)",
+       "supports": "Lists 'NEW – Livestock Barns Upgrades' as a $750,000 SGF enhancement request for electrical and structural improvements to the Dairy Barn on the State Fairgrounds."
+      },
+      {
+       "url": "https://kslegislature.gov/b2025_26/documents/view/?apn=b2025_26%2Fyear2%2Fready_for_publication%2Fjournal%2Fdaily_journal_senate_20260326132452.odt",
+       "title": "Kansas Senate Journal, Day 51",
+       "supports": "Provides legislative language for a 'livestock barn upgrades' account requiring a $1-for-$1 nonstate or private match, confirming the same project moved into FY 2027 budget language."
+      }
+     ],
+     "notes": "The signal matches the Kansas State Fair's FY 2027 budget request and is corroborated by legislative budget documents. No contradiction found."
+    },
+    "procurement_history": {
+     "prior_awards": [],
+     "solicitations": [],
+     "notes": "No project-specific procurement solicitation or prior award for the dairy barn upgrades was identified in the searched agency and legislative sources; the signal appears to be a budget request stage item rather than a posted procurement."
+    },
+    "signal_class": "pre_rfp",
+    "signal_tier": "pre_rfp",
+    "signal_kind": "pre_rfp",
+    "outcome": "requested",
+    "model_outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request funds named building upgrades; no solicitation is mentioned."
+    },
+    "scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 70
+    },
+    "model_scores": {
+     "evidence_support": 95,
+     "procurement_likelihood": 70
+    },
+    "caps": [],
+    "gate_reasons": [],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$750,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Kansas State Fairgrounds",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "electrical and structural upgrades",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 6,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 123,
+     "end_sec": 229,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Budget request and scope",
+      "quote": "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades.",
+      "start_sec": 153,
+      "end_sec": 184,
+      "page_number": 2,
+      "clip": {
+       "start_sec": 123,
+       "end_sec": 229,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Uh item number three, this is another supplemental request. Uh the agency's request includes a uh $750,000 ad of 2:41 SGF. Uh this is one time. Uh the request is to upgrade the dairy barn on the Kansas State Fairgrounds uh for fiscal 2:47 year 2027. The agency indicates the building needs electrical and structural upgrades to keep it safe and operational. Uh the agency further 2:55 indicates that it is working with the Kansas Fairground Foundation and other partners to find additional fundings opportunities uh for these upgrades."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "7dccc621811191d23ecaa19e13780fe0d40635e7428721a5a22d31cd8b0961f8"
+  },
+  {
+   "event_type": "budget",
+   "title": "Bison Arena renovation",
+   "summary": "The agency requested $5 million for fiscal year 2028 to further renovate Bison Arena and convert it into the state fair's agricultural innovation center. The arena renovation is an ongoing project.",
+   "excerpt": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events.",
+   "excerpts": [
+    "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events.",
+    "As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays."
+   ],
+   "page_number": 3,
+   "confidence": 30,
+   "attributes": {
+    "amount": "$5 million",
+    "deadline": null,
+    "actor": null,
+    "agency": "Kansas State Legislature",
+    "state": "KS",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [
+     "construction"
+    ],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Kansas",
+     "state_code": "KS",
+     "state_name": "Kansas",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names Kansas 114x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "KS",
+     "sources": [
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20250828_08_testimony.html#page=7",
+       "title": "DA 418A and 418B-Examples",
+       "supports": "Kansas State Fair lists Project Title 'Bison Arena' and says the facility will become an Ag Innovation Center used year-round; the FY 2028 column shows $5,000,000 for 'Bison Arena Rehabilitation and Repurpose'."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20250828_08_testimony.html#page=1",
+       "title": "DA 418A and 418B-Examples",
+       "supports": "Kansas State Fair's five-year capital budget plan includes 'Bison Arena Rehabilitation and Repurpose' with $5,000,000 in FY 2028."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20251007_01_testimony.html#page=3",
+       "title": "Change Order & Summary Reports Covering the Month of August",
+       "supports": "State Fair project status report lists 'Bison Arena Renovation' and 'Bison Arena Renovation Phase 2' at the Kansas State Fair, confirming the project is ongoing and naming prior contracts/contractors."
+      },
+      {
+       "url": "https://budget.kansas.gov/wp-content/uploads/FY2026_Comparison_Report-07.16.2025.pdf#page=106",
+       "title": "FY 2026 Comparison Report",
+       "supports": "State budget comparison shows 'Bison Arena Rehabilitation & Repurpose' with $5,324,592 in FY 2024 and $3,582,570 in FY 2025, indicating an ongoing multi-year project with prior appropriations."
+      }
+     ],
+     "notes": "The signal matches the Kansas State Fair (state agency) capital plan and budget documents. I did not find evidence that the request originated from the Kansas State Legislature as the agency itself; the legislature is the venue, while the project belongs to the Kansas State Fair. The FY 2028 $5 million request and the agricultural innovation center purpose are directly supported."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "Harman Huffman Construction Group Inc.",
+       "scope": "construction",
+       "date": "2024-06-27",
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20251007_01_testimony.html#page=3",
+       "evidence": "Bison Arena Renovation A-014613 single contract $5,105,600, current contract through CO3 $5,165,509; notice to proceed June 27, 2024."
+      },
+      {
+       "firm": "Wiens & Company Construction",
+       "scope": "construction",
+       "date": "2025-06-27",
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20251007_01_testimony.html#page=3",
+       "evidence": "Bison Arena Renovation Phase 2 A-014613(a) single contract $4,107,000; notice to proceed June 27, 2025."
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "Bison Arena Rehabilitation and Repurpose",
+       "status": "unknown",
+       "date": "2025-08-28",
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear1%2Fother_committees%2Fctte_jt_bldg_constr_1%2Ftestimony%2Fpublished%2Fctte_jt_bldg_constr_1_20250828_08_testimony.html#page=1"
+      }
+     ],
+     "notes": "No separate bid/procurement portal posting was located in the searched sources; the available evidence is from Kansas Legislature budget and construction status documents tied to the exact Bison Arena project."
+    },
+    "research_changes": [
+     "awarded_scope += construction (Harman Huffman Construction Group Inc.)"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "requested",
+    "model_outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request is for further renovation, but no solicitation or contractor for that work is mentioned."
+    },
+    "scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 30
+    },
+    "model_scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 60
+    },
+    "caps": [
+     {
+      "score": "procurement_likelihood",
+      "from": 60,
+      "to": 30,
+      "reason": "named_firm_covers_scope"
+     }
+    ],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 90/70, likelihood 30/50)"
+    ],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$5 million",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2028",
+      "reference_index": 0
+     },
+     {
+      "type": "place",
+      "value": "Bison Arena",
+      "reference_index": 0
+     },
+     {
+      "type": "scope",
+      "value": "agricultural innovation center",
+      "reference_index": 1
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 2,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 2
+     },
+     "claims": {
+      "checked": 5,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 376,
+     "end_sec": 483,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Budget request and project history",
+      "quote": "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events.",
+      "start_sec": 406,
+      "end_sec": 438,
+      "page_number": 3,
+      "clip": {
+       "start_sec": 376,
+       "end_sec": 483,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     },
+     {
+      "heading": "Further renovation scope",
+      "quote": "As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays.",
+      "start_sec": 429,
+      "end_sec": 459,
+      "page_number": 3,
+      "clip": {
+       "start_sec": 399,
+       "end_sec": 504,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Uh so item number one is an enhancement request uh for the Bison Arena. Uh so the agency's uh fiscal year 2028 request 6:53 includes a $5 million SGF enhancement for the renovation of the Bison Arena uh on the Kansas State Fairgrounds in fiscal year 2019. Uh concerns from the 7:01 local fire marshal uh led to the structure being deemed unsafe for events, leaving the structure to be used for mainly storage purposes. The 2023 7:09 legislature appropriated $10 million of SGF uh to renovate the arena and it is now safe for events.",
+     "As of fiscal year 2027, $10 million of SGF total has been 7:18 approved for this ongoing project. Uh the agency further indicates that uh the $5 million of SGF will further the renovation of the structure to convert 7:26 the state fair's agricult convert the building to the state fair's agricultural innovation center. The center would be used to educate visitors 7:34 on farming and food production in the state of Kansas through various interactive displays."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "bdfb9bcca809cd0dc3e400e80b6f4546868beed494fcb5377c3a6536026e291e"
+  },
+  {
+   "event_type": "budget",
+   "title": "Water appropriation database management",
+   "summary": "The agency requested $100,000 for fiscal year 2028 to accelerate development and improve the online interface of water appropriation digital portals.",
+   "excerpt": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology.",
+   "excerpts": [
+    "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+   ],
+   "page_number": 6,
+   "confidence": 30,
+   "attributes": {
+    "amount": "$100,000",
+    "deadline": null,
+    "actor": null,
+    "agency": "Kansas State Legislature",
+    "state": "KS",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "awarded_scope": [
+     "software"
+    ],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Kansas",
+     "state_code": "KS",
+     "state_name": "Kansas",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names Kansas 114x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "KS",
+     "sources": [
+      {
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear2%2Fsenate%2Fcommittees%2Fctte_s_agriculture_and_natural_resources_1%2Ftestimony%2Fpublished%2Fctte_s_agriculture_and_natural_resources_1_20260120_01_testimony.html#page=11",
+       "title": "Kansas Department of Agriculture Budget Summary – Agency Request",
+       "supports": "Confirms KDA’s FY 2028-related request includes Water Use Study funding used for maintenance and enhancement of the online water use application, database maintenance/enhancement, and related water-rights administration."
+      },
+      {
+       "url": "https://www.kslegislature.gov/b2023_24/committees/testimony/pdf/?apn=b2023_24%2Fyear2%2Fother_committees%2Fctte_leg_budget_1%2Ftestimony%2Fpublished%2Fctte_leg_budget_1_20241125_08_testimony.html#page=3",
+       "title": "PowerPoint Presentation",
+       "supports": "Shows the Water Use Database Modernization line item at $100,000 in the Kansas budget materials and ties it to the Department of Agriculture / water program budget context."
+      },
+      {
+       "url": "https://www.sentinelbyhc.com/opportunities/kansas-department-of-agriculture-water-appropriation-database-management",
+       "title": "Water appropriation database management and digital portal upgrades — Sentinel",
+       "supports": "Records the specific signal on 2026-12-17: Kansas Department of Agriculture requested a $100,000 FY 2028 enhancement to accelerate software development and improve online digital portals."
+      }
+     ],
+     "notes": "The signal matches the same Kansas agency and same project family (water appropriation / water use database modernization and online portal improvements). The exact wording varies across sources, but the project and amount align."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "Kansas Geological Survey - Data Access and Support Center (KGS-DASC)",
+       "scope": "software",
+       "date": "2019-10-01",
+       "url": "https://budget.kansas.gov/wp-content/uploads/046-Department-of-Agriculture-Budget-Narrative-FY2027.pdf#page=101",
+       "evidence": "Narrative says KDA Division of Water Resources received a grant to migrate the water right information system database from Oracle to SQLServer and make subsequent improvements to water-use data in the state."
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "Water Use Study / Water Use Database Modernization",
+       "status": "unknown",
+       "date": "2026-01-20",
+       "url": "https://www.kslegislature.gov/b2025_26/committees/testimony/pdf/?apn=b2025_26%2Fyear2%2Fsenate%2Fcommittees%2Fctte_s_agriculture_and_natural_resources_1%2Ftestimony%2Fpublished%2Fctte_s_agriculture_and_natural_resources_1_20260120_01_testimony.html#page=11"
+      }
+     ],
+     "notes": "No formal bid/RFP solicitation for this exact project was located in the searched agency/budget materials; the available record is a budget enhancement request and related modernization history, not a procurement notice."
+    },
+    "research_changes": [
+     "awarded_scope += software (Kansas Geological Survey - Data Access and Support Center (KGS-DASC))"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "requested",
+    "model_outcome": "requested",
+    "speaker_role": "staff",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The request covers development and improvement of named digital portals; no solicitation is mentioned."
+    },
+    "scores": {
+     "evidence_support": 80,
+     "procurement_likelihood": 30
+    },
+    "model_scores": {
+     "evidence_support": 90,
+     "procurement_likelihood": 60
+    },
+    "caps": [
+     {
+      "score": "procurement_likelihood",
+      "from": 60,
+      "to": 30,
+      "reason": "named_firm_covers_scope"
+     }
+    ],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 80/70, likelihood 30/50)"
+    ],
+    "flags": [],
+    "language": "en",
+    "review_route": "",
+    "claims": [
+     {
+      "type": "amount",
+      "value": "$100,000",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2028",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 4,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "water appropriation digital portals",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": []
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 997,
+     "end_sec": 1106,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Budget request and scope",
+      "quote": "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology.",
+      "start_sec": 1027,
+      "end_sec": 1061,
+      "page_number": 6,
+      "clip": {
+       "start_sec": 997,
+       "end_sec": 1106,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Item number two is the water appropriation database management. Uh the agency's fiscal year 2028 request includes a $100,000 uh state water plan 17:16 fund ad uh for the water appropriation database management. Uh the agency indicates that the purpose of this request is to accelerate development and 17:24 improve uh the online interface of digital portals used by irrigators, farmers, engineers, and consultants. 17:30 These platforms allow for water right holders to submit water use reports online and enable thirdparty providers to offer real-time water tracking technology."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "1411af4b3dc3239ecc7093fb3b5e01b588739a75994521c198af2f595bd4518c"
+  }
+ ],
+ "eval": {
+  "case": "kansas_agriculture",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 74.4,
+  "error": ""
+ }
+}

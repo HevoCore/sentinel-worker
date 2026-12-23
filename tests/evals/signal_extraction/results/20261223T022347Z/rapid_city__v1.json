@@ -1,0 +1,226 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 13528,
+ "output_tokens": 3013,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 13528,
+   "output_tokens": 3013
+  }
+ ],
+ "prompt_version": "signals-v1@72d4eeba55",
+ "signals": {
+  "prompt": "v1",
+  "structured_output": false,
+  "prompt_version": "signals-v1@72d4eeba55"
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "procurement",
+    "title": "Skyline Drive rehabilitation",
+    "summary": "Rapid City received a $7.1 million scenic byways grant for Skyline Drive improvements between Quincy Street and Tower Road. Preliminary design is underway, with the first two phases scheduled for DOT letting in August 2027; a retaining wall will be studied for a third phase.",
+    "references": [
+     {
+      "heading": "Grant and scope",
+      "quote": "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road."
+     },
+     {
+      "heading": "Retaining wall study and construction timeline",
+      "quote": "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those."
+     },
+     {
+      "heading": "Design and letting",
+      "quote": "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there."
+     },
+     {
+      "heading": "Procurement timeline",
+      "quote": "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+     },
+     {
+      "heading": "Committee action",
+      "quote": "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+     }
+    ],
+    "excerpts": [
+     "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+     "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+     "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there.",
+     "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+     "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+    ],
+    "page_number": 6,
+    "confidence": 98,
+    "attributes": {
+     "amount": 7100000,
+     "outcome": "Presentation acknowledged",
+     "deadline": "August 2027 letting for phases one and two",
+     "actor": "Rapid City Public Works Department and South Dakota DOT",
+     "agency": "City of Rapid City",
+     "pre_rfp_stage": "procurement_planning",
+     "procurement_phase": null,
+     "horizon": "soon"
+    }
+   },
+   {
+    "event_type": "public_comment",
+    "title": "Data center development moratorium",
+    "summary": "Rapid City residents asked the committee to support at least a six-month moratorium on data center development, citing concerns including water use and development boundaries. The supplied excerpts do not show a vote on the moratorium.",
+    "references": [
+     {
+      "heading": "Resident request",
+      "quote": "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities."
+     },
+     {
+      "heading": "Water-use concerns",
+      "quote": "16:23 Uh hello, thank you. Uh my name is Mary Whitell. I'm a constituent and professor of political science here in Rapid City. 16:30 I call on the council and also the public to support the moratorium on data centers um here in Rapid City, whether that is micro, large, or hypers scale. 16:38 Um and by the way, at least one of the data centers that are up for debate is um 0.1 degrees smaller than what would be considered a hypers scale data 16:46 center. Um, at any rate, this is a community that is already incredibly water stressed. There's almost no reason to allow for the development of data centers, which require massive amounts 16:55 of water in the development and build out of the data centers themselves."
+     }
+    ],
+    "excerpts": [
+     "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities.",
+     "16:23 Uh hello, thank you. Uh my name is Mary Whitell. I'm a constituent and professor of political science here in Rapid City. 16:30 I call on the council and also the public to support the moratorium on data centers um here in Rapid City, whether that is micro, large, or hypers scale. 16:38 Um and by the way, at least one of the data centers that are up for debate is um 0.1 degrees smaller than what would be considered a hypers scale data 16:46 center. Um, at any rate, this is a community that is already incredibly water stressed. There's almost no reason to allow for the development of data centers, which require massive amounts 16:55 of water in the development and build out of the data centers themselves."
+    ],
+    "page_number": 4,
+    "confidence": 98,
+    "attributes": {
+     "amount": null,
+     "outcome": "Residents requested a moratorium; no vote shown",
+     "deadline": null,
+     "actor": "Rapid City residents",
+     "agency": "Rapid City Legal & Finance Committee",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Rapid City committee hears data center opposition and receives Skyline Drive rehabilitation plans.",
+  "summary_text": "On December 16, the Legal & Finance Committee adopted its agenda and approved consent items 1–18. During public comment on non-consent item 22, residents opposed data center development or called for a moratorium, citing concerns including water use, electricity costs, environmental impacts and proximity to homes. The excerpts do not show a committee decision on item 22.\n\nPublic works and a project representative presented plans for Skyline Drive rehabilitation, supported by a $7.1 million grant. The committee acknowledged the presentation. A consultant then began presenting a draft microtransit feasibility study, but the excerpt ends before its recommendations are described.",
+  "key_points": [
+   "The committee approved consent items 1–18; no vote counts were stated.",
+   "Several speakers requested a data center moratorium, including calls for at least six months.",
+   "The Skyline Drive project is planned in three phases: phase one in 2028–2029, phase two in 2030 and phase three in 2031.",
+   "The project includes roadway rehabilitation, guardrails, retaining wall work, gateway features and additional parking.",
+   "The project team aims to complete preliminary design by the following month and hold a public meeting in February.",
+   "Plans for the first two Skyline Drive phases are to be sent to the state Department of Transportation for letting in August 2027.",
+   "The committee voted to acknowledge the Skyline Drive presentation; no vote count was stated."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "procurement",
+   "title": "Skyline Drive rehabilitation",
+   "summary": "Rapid City received a $7.1 million scenic byways grant for Skyline Drive improvements between Quincy Street and Tower Road. Preliminary design is underway, with the first two phases scheduled for DOT letting in August 2027; a retaining wall will be studied for a third phase.",
+   "excerpt": "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+   "excerpts": [
+    "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+    "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+    "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there.",
+    "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+    "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": 7100000,
+    "outcome": "Presentation acknowledged",
+    "deadline": "August 2027 letting for phases one and two",
+    "actor": "Rapid City Public Works Department and South Dakota DOT",
+    "agency": "City of Rapid City",
+    "pre_rfp_stage": "procurement_planning",
+    "procurement_phase": null,
+    "horizon": "soon",
+    "excerpts": [
+     "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road.",
+     "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those.",
+     "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there.",
+     "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done.",
+     "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+    ],
+    "references": [
+     {
+      "heading": "Grant and scope",
+      "quote": "21:16 Thank you, Sarah. Thank you, uh committee members. Um, just briefly here, the city was awarded uh 7.5 million Sarah 21:24 7.1 $7.1 million for uh improvements to uh Skyline Drive. And I'm just here to 21:31 present a little about bit about what's going to happen up there. So, this project is going to be built in three phases along the whole entire route of 21:40 Skyline Drive from Quincy Street all the way up to Tower Road."
+     },
+     {
+      "heading": "Retaining wall study and construction timeline",
+      "quote": "22:19 uh towards the big curve and the big big retaining wall that's uh up there. And then phase three is the green section 22:29 there. That's an area that we're studying to see if there's any movement in the soils and the slope there to see 22:36 if we need what type of rehabilitation that we need for that big retaining wall that's sitting there. It's if you drive 22:43 by it, you could see cracks in the roadway there and failures in the retaining wall that's up there. And we want to study that for about four or 22:51 five years here to get a good idea when that what needs to happen there. Again, these projects are going to be in three 23:00 phases. Phase one constructed from 2028 to 2029. Phase two, which was in the yellow there before, is 2030. 23:10 And then phase three is going to be 2031 for those."
+     },
+     {
+      "heading": "Design and letting",
+      "quote": "25:59 So our next steps for this project is to complete our preliminary design by next month. Um, we've sent that off to the 26:08 state for review and waiting for comment from them and we'll finalize a few things on it. Then then we want to go to the public, hold a public meeting, 26:17 invite residents and businesses along Skyline Drive and then the rest of the public to comment on what we're proposing up there."
+     },
+     {
+      "heading": "Procurement timeline",
+      "quote": "26:48 meeting or that needs to be addressed with them individually like for temporary easements or something like that that we'll need from them. And then 26:56 the first two phases of the plans will be sent to letting with the DOT in August of 2027. So we have a very short 27:05 time frame time frame to get phases one and two done."
+     },
+     {
+      "heading": "Committee action",
+      "quote": "29:45 Okay. A motion to acknowledge. Second. 29:49 There's a motion by layman, a second by Mar to acknowledge. All in favor? 29:53 All oppose? Motion carries."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "accepted",
+   "dedupe_key": "e5ff8bf751665abbb69ce3deb9cc8df018b82ca197c30fa48d1449b6d5fe8cac"
+  },
+  {
+   "event_type": "public_comment",
+   "title": "Data center development moratorium",
+   "summary": "Rapid City residents asked the committee to support at least a six-month moratorium on data center development, citing concerns including water use and development boundaries. The supplied excerpts do not show a vote on the moratorium.",
+   "excerpt": "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities.",
+   "excerpts": [
+    "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities.",
+    "16:23 Uh hello, thank you. Uh my name is Mary Whitell. I'm a constituent and professor of political science here in Rapid City. 16:30 I call on the council and also the public to support the moratorium on data centers um here in Rapid City, whether that is micro, large, or hypers scale. 16:38 Um and by the way, at least one of the data centers that are up for debate is um 0.1 degrees smaller than what would be considered a hypers scale data 16:46 center. Um, at any rate, this is a community that is already incredibly water stressed. There's almost no reason to allow for the development of data centers, which require massive amounts 16:55 of water in the development and build out of the data centers themselves."
+   ],
+   "page_number": 1,
+   "confidence": 98,
+   "attributes": {
+    "amount": null,
+    "outcome": "Residents requested a moratorium; no vote shown",
+    "deadline": null,
+    "actor": "Rapid City residents",
+    "agency": "Rapid City Legal & Finance Committee",
+    "pre_rfp_stage": null,
+    "procurement_phase": null,
+    "horizon": null,
+    "excerpts": [
+     "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities.",
+     "16:23 Uh hello, thank you. Uh my name is Mary Whitell. I'm a constituent and professor of political science here in Rapid City. 16:30 I call on the council and also the public to support the moratorium on data centers um here in Rapid City, whether that is micro, large, or hypers scale. 16:38 Um and by the way, at least one of the data centers that are up for debate is um 0.1 degrees smaller than what would be considered a hypers scale data 16:46 center. Um, at any rate, this is a community that is already incredibly water stressed. There's almost no reason to allow for the development of data centers, which require massive amounts 16:55 of water in the development and build out of the data centers themselves."
+    ],
+    "references": [
+     {
+      "heading": "Resident request",
+      "quote": "13:30 I don't think we should rush into it. I think we need at least a six-month moratorum, maybe a year, maybe different boundaries. The boundaries that are set 13:39 in the ordinance are quite broad and wide and it doesn't even deal with the fact that we're going to have one 13:46 opportunity to do this and then our opportunities are going to be gone based on the infrastructure that's here. So, I 13:53 think you should uh at least start with a six-month moratorum and open your minds to the other opportunities."
+     },
+     {
+      "heading": "Water-use concerns",
+      "quote": "16:23 Uh hello, thank you. Uh my name is Mary Whitell. I'm a constituent and professor of political science here in Rapid City. 16:30 I call on the council and also the public to support the moratorium on data centers um here in Rapid City, whether that is micro, large, or hypers scale. 16:38 Um and by the way, at least one of the data centers that are up for debate is um 0.1 degrees smaller than what would be considered a hypers scale data 16:46 center. Um, at any rate, this is a community that is already incredibly water stressed. There's almost no reason to allow for the development of data centers, which require massive amounts 16:55 of water in the development and build out of the data centers themselves."
+     }
+    ],
+    "prompt_version": "signals-v1@72d4eeba55"
+   },
+   "review_status": "pending",
+   "dedupe_key": "a4e59acd93a4d82c066eaa5103f207e9726362bb42b4230bb91ade8c362cbb89"
+  }
+ ],
+ "eval": {
+  "case": "rapid_city",
+  "version": "v1",
+  "model": "gpt-6.1-terra",
+  "seconds": 189.7,
+  "error": ""
+ }
+}

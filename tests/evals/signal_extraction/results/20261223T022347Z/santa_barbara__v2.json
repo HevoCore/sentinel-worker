@@ -1,0 +1,480 @@
+{
+ "model": "gpt-6.1-terra",
+ "provider": "openai",
+ "input_tokens": 29632,
+ "output_tokens": 4422,
+ "llm_tried": [
+  {
+   "role": "primary",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "position": 1,
+   "ok": true,
+   "status_code": "200",
+   "status_message": "OK",
+   "failover": "not_needed",
+   "failover_reason": "Provider 1 succeeded, so failover was not needed.",
+   "input_tokens": 15457,
+   "output_tokens": 2960
+  }
+ ],
+ "prompt_version": "signals-v2@90e2a88cf5",
+ "signals": {
+  "prompt": "v2",
+  "structured_output": true,
+  "prompt_version": "signals-v2@90e2a88cf5",
+  "candidates": 3,
+  "shipped": 0,
+  "watch": 1,
+  "dropped": [
+   {
+    "title": "Coastal Zone Adaptation Plan contract amendment",
+    "stage": "gate",
+    "reason": "below gate",
+    "signal_class": "closed_procurement",
+    "outcome": "proposed",
+    "scores": {
+     "evidence_support": 56,
+     "procurement_likelihood": 10
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [
+       {
+        "type": "name",
+        "value": "Coastal Zone Adaptation Plan",
+        "where": "summary",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [
+       "Inc. for the Coastal Zone Adaptation Plan was presented for council consideration."
+      ]
+     }
+    }
+   },
+   {
+    "title": "César Chávez street renaming small business assistance",
+    "stage": "gate",
+    "reason": "signal_class other is not a procurement lead",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "scores": {
+     "evidence_support": 68,
+     "procurement_likelihood": 5
+    },
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 3,
+      "unsupported": [],
+      "removed_sentences": []
+     }
+    }
+   }
+  ],
+  "jurisdiction": {
+   "place": "Santa Barbara",
+   "state_code": "CA",
+   "state_name": "California",
+   "status": "confirmed",
+   "ambiguous_place": false,
+   "suggested_state_code": null,
+   "evidence": [
+    "transcript names California 10x"
+   ],
+   "topic_allowed": true
+  },
+  "hybrid_usage": {
+   "calls": 2,
+   "web_calls": 1,
+   "input_tokens": 14175,
+   "output_tokens": 1462,
+   "errors": 0
+  }
+ },
+ "raw_events": {
+  "events": [
+   {
+    "event_type": "budget",
+    "title": "Cabrillo Boulevard railway bridge and Los Patos underpass replacement",
+    "summary": "The council was presented with increased grant funding and a design contract for the Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects. A proposed fiscal year 2027 budget amendment would allocate funds to the railway bridge project.",
+    "signal_class": "pre_rfp",
+    "outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The agenda describes project funding and a design contract, but does not mention a solicitation for the remaining work."
+    },
+    "references": [
+     {
+      "heading": "Funding and design contract",
+      "quote": "22:21 Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso\n\n[Page 7]\n22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título.",
+      "start_sec": 1341,
+      "end_sec": 1380
+     }
+    ],
+    "claims": [
+     {
+      "type": "scope",
+      "value": "Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects",
+      "reference_index": 0
+     },
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": "budget",
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 64,
+     "procurement_likelihood": 55
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   },
+   {
+    "event_type": "procurement",
+    "title": "Coastal Zone Adaptation Plan contract amendment",
+    "summary": "A contract amendment with Stantec Consulting Services. Inc. for the Coastal Zone Adaptation Plan was presented for council consideration.",
+    "signal_class": "closed_procurement",
+    "outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The passage concerns an amendment to an existing contract."
+    },
+    "references": [
+     {
+      "heading": "Contract amendment",
+      "quote": "Punto 24:44 9. Enmienda del contrato. Enmienda del contrato con Stantec Consulting Services. Inc. Para la recomendación del Consejo de Resolución del Acuerdo del Plan de Adaptación de la Zona costera.",
+      "start_sec": 1484,
+      "end_sec": 1484
+     }
+    ],
+    "claims": [
+     {
+      "type": "name",
+      "value": "Stantec Consulting Services. Inc.",
+      "reference_index": 0
+     },
+     {
+      "type": "program",
+      "value": "Coastal Zone Adaptation Plan",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": null,
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": null,
+     "procurement_phase": "change_order",
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 66,
+     "procurement_likelihood": 10
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   },
+   {
+    "event_type": "budget",
+    "title": "César Chávez street renaming small business assistance",
+    "summary": "A proposed small business assistance program would support direct costs related to the César Chávez street name change. The accompanying budget amendment would increase appropriations by $150.000 in emergency funds for the program.",
+    "signal_class": "other",
+    "outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "none",
+     "basis": "The item describes business assistance funding, not a purchase."
+    },
+    "references": [
+     {
+      "heading": "Program and funding",
+      "quote": "25:42 aprobación de un programa de asistencia a pequeñas empresas para apoyar los costos directos relacionados con el cambio de nombre de la calle César Chávez. Recomendación de resolución que 25:50 el Consejo adopte mediante lectura de título únicamente resolución del Consejo de la ciudad de Santa Bárbara. 25:55 Establecer el programa de asistencia a las pequeñas empresas y adoptar las directrices del programa. Constatamos que el programa cumple una función pública. Se adopta mediante la lectura 26:03 del título de la resolución del Consejo de la Ciudad de Santa Bárbara. Resolución modificatoria número 2026057. 26:10 Aprobar el presupuesto para el año fiscal 2027. Incrementar las asignaciones de gastos en $150.000 en fondos de emergencia para el programa de asistencia a las pequeñas empresas.",
+      "start_sec": 1542,
+      "end_sec": 1570
+     }
+    ],
+    "claims": [
+     {
+      "type": "place",
+      "value": "César Chávez",
+      "reference_index": 0
+     },
+     {
+      "type": "amount",
+      "value": "$150.000",
+      "reference_index": 0
+     }
+    ],
+    "attributes": {
+     "amount": "$150.000",
+     "deadline": null,
+     "actor": null,
+     "agency": "City of Santa Barbara",
+     "state": "CA",
+     "pre_rfp_stage": null,
+     "procurement_phase": null,
+     "horizon": null,
+     "awarded_scope": [],
+     "open_scope": []
+    },
+    "scores": {
+     "evidence_support": 68,
+     "procurement_likelihood": 5
+    },
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es"
+   }
+  ]
+ },
+ "summary": {
+  "headline": "Santa Barbara council recognized its retiring fire chief and unanimously approved a consent-calendar motion excluding two items.",
+  "summary_text": "The council honored the fire chief ahead of his stated retirement on December 26, 2026. A proclamation cited his nearly 34-year career, emergency response leadership and work on wildfire preparedness and regional fire communications.\n\nThe council unanimously approved a consent-calendar motion excluding items 12 and 13, which were to be taken up after public comment. The excerpts do not show their later disposition. The meeting metadata gives the date as December 15, 2026, while the transcript’s opening refers to December 15, 2020.",
+  "key_points": [
+   "The proclamation said the chief joined the city fire department in 1993 and became fire chief on March 27, 2021.",
+   "The proclamation credited the chief with establishing the department’s first grant-funded vegetation management team and leading its transition to regional fire communications.",
+   "The consent-calendar motion passed unanimously, with items 12 and 13 excluded for later consideration.",
+   "A consent item proposed $150,000 in emergency funds for small-business assistance with direct costs related to the César Chávez street renaming.",
+   "The approved motion included a change to the 2027 meeting calendar: January 12 would be a special swearing-in meeting beginning at 2:30 p.m.",
+   "The council began public comment with a two-minute limit per speaker."
+  ]
+ },
+ "events": [
+  {
+   "event_type": "budget",
+   "title": "Cabrillo Boulevard railway bridge and Los Patos underpass replacement",
+   "summary": "A proposed fiscal year 2027 budget amendment would allocate funds to the railway bridge project.",
+   "excerpt": "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título.",
+   "excerpts": [
+    "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título."
+   ],
+   "page_number": 6,
+   "confidence": 30,
+   "attributes": {
+    "amount": null,
+    "deadline": null,
+    "actor": null,
+    "agency": "City of Santa Barbara",
+    "state": "CA",
+    "pre_rfp_stage": "budget",
+    "procurement_phase": null,
+    "horizon": null,
+    "awarded_scope": [
+     "services"
+    ],
+    "open_scope": [],
+    "jurisdiction": {
+     "place": "Santa Barbara",
+     "state_code": "CA",
+     "state_name": "California",
+     "status": "confirmed",
+     "ambiguous_place": false,
+     "suggested_state_code": null,
+     "evidence": [
+      "transcript names California 10x"
+     ],
+     "topic_allowed": true
+    },
+    "web_verification": {
+     "status": "confirmed",
+     "state_code": "CA",
+     "sources": [
+      {
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=1198",
+       "title": "Regular City Council Meeting - 12/15/2026 2:00:00 PM - OnBase Agenda Online",
+       "supports": "Agenda for the City of Santa Barbara’s December 15, 2026 meeting includes a resolution 'Adopting the Budget for Fiscal Year 2027, to Appropriate Funds for the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project.'"
+      },
+      {
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda",
+       "title": "Santa Barbara City Council Regular Meeting Agenda",
+       "supports": "Confirms the same FY 2027 budget appropriation item for the Cabrillo Boulevard and Union Pacific Railroad Bridge and Los Patos Undercrossing Replacement Projects, along with a related design funding item."
+      },
+      {
+       "url": "https://santabarbaraca.gov/CabrilloUPRR",
+       "title": "Pedestrian and Bicycle Improvements Project on East Cabrillo Boulevard & the Replacement of the Union Pacific Railroad Bridge Project",
+       "supports": "City project page describes the Cabrillo Boulevard / Union Pacific Railroad bridge replacement project at the City of Santa Barbara and says the City is managing design and construction with SBCAG."
+      },
+      {
+       "url": "https://santabarbaraca.gov/LosPatosUnderpass",
+       "title": "Los Patos Underpass Removal Project",
+       "supports": "City project page describes the related Los Patos Underpass Removal Project and states it is connected to construction of a new rail bridge over Cabrillo Boulevard."
+      }
+     ],
+     "notes": "The signal is confirmed: the City of Santa Barbara has an FY 2027 budget amendment/appropriation tied to this exact project. The project is also documented on the City’s own project pages and meeting agenda materials."
+    },
+    "procurement_history": {
+     "prior_awards": [
+      {
+       "firm": "TY Lin International",
+       "scope": "services",
+       "date": "2026-12-15",
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda",
+       "evidence": "Agenda recommends a City Professional Services contract with TY Lin International in the amount of $2,313,003 for design of the Cabrillo Boulevard and Union Pacific Railroad Bridge Project and the Los Patos Undercrossing Replacement Project."
+      }
+     ],
+     "solicitations": [
+      {
+       "title": "Increase in Grant Funding and Design Contract for the Cabrillo Boulevard and Union Pacific Railroad Bridge and Los Patos Undercrossing Replacement Projects",
+       "status": "unknown",
+       "date": "2026-12-15",
+       "url": "https://docs.santabarbaraca.gov/OnBaseAgendaOnline/Documents/ViewAgenda?doctype=1&meetingId=1198&type=agenda"
+      }
+     ],
+     "notes": "Only exact-project procurement items found in the City’s meeting materials and project pages were included. No separate bid portal solicitation record for construction was located in the sources reviewed."
+    },
+    "research_changes": [
+     "awarded_scope += services (TY Lin International)"
+    ],
+    "signal_class": "pre_rfp",
+    "signal_tier": "watch",
+    "signal_kind": "watch",
+    "outcome": "proposed",
+    "model_outcome": "proposed",
+    "speaker_role": "unknown",
+    "solicitation_link": {
+     "level": "inferred",
+     "basis": "The agenda describes project funding and a design contract, but does not mention a solicitation for the remaining work."
+    },
+    "scores": {
+     "evidence_support": 54,
+     "procurement_likelihood": 30
+    },
+    "model_scores": {
+     "evidence_support": 64,
+     "procurement_likelihood": 55
+    },
+    "caps": [
+     {
+      "score": "procurement_likelihood",
+      "from": 55,
+      "to": 30,
+      "reason": "named_firm_covers_scope"
+     }
+    ],
+    "gate_reasons": [
+     "pre_rfp below ship bar (evidence 54/70, likelihood 30/50)"
+    ],
+    "flags": [
+     "interpreted_or_translated"
+    ],
+    "language": "es",
+    "review_route": "translation",
+    "claims": [
+     {
+      "type": "date",
+      "value": "fiscal year 2027",
+      "reference_index": 0
+     }
+    ],
+    "validation": {
+     "quotes": {
+      "kept": 1,
+      "dropped": []
+     },
+     "topic": {
+      "status": "checked",
+      "removed": [],
+      "weak": 0,
+      "kept": 1
+     },
+     "claims": {
+      "checked": 4,
+      "unsupported": [
+       {
+        "type": "scope",
+        "value": "Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects",
+        "where": "claims",
+        "supported": false
+       }
+      ],
+      "removed_sentences": [
+       "The council was presented with increased grant funding and a design contract for the Cabrillo Boulevard and Unión Pacific railway bridge and Los Patos underpass replacement projects."
+      ]
+     }
+    },
+    "outcome_lookahead": {},
+    "clip": {
+     "start_sec": 1311,
+     "end_sec": 1432,
+     "extended_to_vote": false
+    },
+    "references": [
+     {
+      "heading": "Funding and design contract",
+      "quote": "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título.",
+      "quote_en": "Very well, with that we will proceed to the consent calendar. We have some items to read. I am moving to item 22:30 three, increase in funding through grants and a design contract for the replacement projects for the Cabrillo, Boulevard and Union Pacific railroad bridge, and El Paso [Page 7] 22:37 Underground of Los Patos. Resolution agreement. Recommendation Council B. Adoption by title only. 22:46 Council resolution. The City of Santa Bárbara amends resolution 2026057. 22:52 The budget for fiscal year 2027 was approved to allocate funds to the Boulevar And Union Pacific railroad bridge project and for an update to the recommendation of the 23:00 city's conflict of interest code resolution for the Council to adopt by reading only the title.",
+      "start_sec": 1341,
+      "end_sec": 1387,
+      "page_number": 6,
+      "clip": {
+       "start_sec": 1311,
+       "end_sec": 1432,
+       "extended_to_vote": false
+      },
+      "match_score": 100.0,
+      "topic_verdict": "yes"
+     }
+    ],
+    "excerpts": [
+     "Muy bien, con eso procederemos al calendario de consentimiento. Tenemos algunos artículos para leer. Realizo el punto 22:30 tres, aumento de la financiación mediante subvenciones y contrato de diseño para los proyectos de sustitución del puente ferroviario de Cabrillo, Boulevard y Unión Pacific y El Paso [Page 7] 22:37 Subterráneo de Los Patos. Acuerdo de resolución. Recomendación El Consejo B. Adopción con solo leer el título. 22:46 Resolución del Consejo. La ciudad de Santa Bárbara modifica la resolución 2026057. 22:52 Se aprobó el presupuesto para el año fiscal 2027 para asignar fondos al proyecto del puente ferroviario Boulevar And Union Pacific y para una actualización de la recomendación de la 23:00 resolución del código de conflicto de intereses de la ciudad que el Consejo adopte solo leyendo el título."
+    ],
+    "prompt_version": "signals-v2@90e2a88cf5"
+   },
+   "review_status": "pending",
+   "dedupe_key": "eec50fd1f6794bbf3719b4d30c23286a108b3a0462a3997176017119cc442595"
+  }
+ ],
+ "eval": {
+  "case": "santa_barbara",
+  "version": "v2",
+  "model": "gpt-6.1-terra",
+  "seconds": 163.5,
+  "error": ""
+ }
+}
