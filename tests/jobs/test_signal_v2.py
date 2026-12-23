@@ -462,3 +462,19 @@ def test_intelligence_command_keeps_signal_prompt_and_metadata() -> None:
     payload = body.model_dump()
     assert payload["signal_prompt"] == "v2"
     assert payload["meeting_metadata"]["state_code"] == "AL"
+
+
+def test_admin_verifier_model_reaches_the_verifier() -> None:
+    import main
+    from jobs.intelligence_extract import normalize_llm_configs, verifier_for
+
+    command = main.IntelligenceCommand(
+        meeting_id="m1",
+        transcript_url="https://r2/x.json",
+        intelligence_url="https://web/v1/workers/intelligence",
+        llm=[{"provider": "openai", "model": "gpt-5.4", "api_key": "sk-x", "verifier_model": "gpt-5.4-nano"}],
+    )
+    configs = normalize_llm_configs(command.model_dump()["llm"])
+    assert configs[0]["verifier_model"] == "gpt-5.4-nano"
+    verifier = verifier_for(object(), provider="openai", model="gpt-5.4", verifier_model=configs[0]["verifier_model"], web_enabled=False)
+    assert verifier.model == "gpt-5.4-nano"

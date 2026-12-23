@@ -230,6 +230,7 @@ class LLMRuntimeConfig(BaseModel):
     max_tokens: int = 2000
     temperature: float = 0.2
     reasoning_effort: str = ""
+    verifier_model: str = ""
 
 
 class IntelligenceCommand(BaseModel):

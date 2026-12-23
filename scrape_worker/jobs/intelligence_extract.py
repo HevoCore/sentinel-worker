@@ -728,6 +728,7 @@ def normalize_llm_configs(
                 "max_tokens": max_tokens,
                 "temperature": temperature,
                 "reasoning_effort": str(item.get("reasoning_effort") or "").strip().lower(),
+                "verifier_model": str(item.get("verifier_model") or "").strip(),
             }
         )
     if out:
