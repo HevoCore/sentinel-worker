@@ -239,6 +239,37 @@ def test_research_ignores_own_site_old_awards_and_reclassifies_contracted_projec
     assert hybrid._external("https://www.sentinelbyhc.com/opportunities/x") is False
 
 
+def test_portal_records_for_the_project_reach_research_without_web_search() -> None:
+    from jobs.signals import hybrid
+
+    raw = _raw_event(
+        signal_class="pre_rfp",
+        outcome="requested",
+        title="Skyline Drive rehabilitation construction",
+        summary="Staff plan the Skyline Drive rehabilitation construction letting.",
+    )
+    event = schema.validate_event(raw)
+    records = [
+        {
+            "title": "Skyline Drive Rehabilitation - Quincy Street to Tower Road",
+            "status": "Open",
+            "published_at": "2026-11-20",
+            "url": "https://rapidcity.bonfirehub.com/opportunities/1",
+        },
+        {"title": "Airport terminal paving", "status": "Open", "published_at": "2026-11-20", "url": "https://x.bonfirehub.com/2"},
+        {"title": "Skyline Drive rehabilitation", "status": "Open", "published_at": "2026-11-20", "url": "https://www.sentinelbyhc.com/x"},
+    ]
+    matched = hybrid.portal_matches(event, records)
+    assert [item["url"] for item in matched] == ["https://rapidcity.bonfirehub.com/opportunities/1"]
+
+    hybrid.research(event, {"portal_records": records, "meeting_date": "2026-12-17"}, None)
+
+    history = event["attributes"]["procurement_history"]
+    assert history["solicitations"][0]["source"] == "portal"
+    assert event["signal_class"] == "bid_stage"
+    assert event["attributes"]["solicitation_open"] is True
+
+
 @pytest.mark.parametrize(
     ("signal_class", "evidence", "likelihood", "tier"),
     [

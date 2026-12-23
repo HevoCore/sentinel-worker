@@ -55,6 +55,7 @@ Return JSON only, no prose, no markdown:
    "notes": ""
  }
 }
+known_portal_records are bid-portal notices Sentinel already holds for this place; check whether each is this project and include the ones that are in solicitations.
 Rules: "confirmed" only when a source describes the same project at the same agency. "contradicted" only when a source shows the project, amount or action is wrong; a different state is not a contradiction, report it in state_code. List prior awards and solicitations only for this exact project, each with a URL and a date. Do not guess."""
 
 SELF_DOMAINS = ("sentinelbyhc.com",)
@@ -62,6 +63,55 @@ AWARD_LOOKBACK_YEARS = 3
 OPEN_SOLICITATION_DAYS = 180
 _BUILD = re.compile(r"\bconstruct(?:ed|ion|ing)?\b|\bbuil(?:d|ding|t)\b|\brehabilitat", re.I)
 _FINANCE = re.compile(r"\b(?:loans?|bonds?|warrant\s+article|SRF|financ\w*)\b", re.I)
+
+
+PORTAL_MIN_SHARED = 2
+_PORTAL_STOP = {
+    "city", "county", "town", "village", "district", "project", "projects", "services", "service",
+    "public", "works", "improvement", "improvements", "request", "proposal", "proposals", "bid", "bids",
+    "rfp", "rfq", "the", "and", "for", "with", "from", "phase", "annual", "contract", "program",
+}
+
+
+def _words(text: str) -> set[str]:
+    return {word for word in re.findall(r"[a-z][a-z0-9-]{3,}", (text or "").lower()) if word not in _PORTAL_STOP}
+
+
+def _portal_status(raw: str) -> str:
+    low = (raw or "").lower()
+    if "award" in low:
+        return "awarded"
+    if any(word in low for word in ("open", "active", "published", "accepting")):
+        return "open"
+    if any(word in low for word in ("closed", "cancel", "expired")):
+        return "closed"
+    return "unknown"
+
+
+def portal_matches(event: dict[str, Any], records: Any) -> list[dict[str, Any]]:
+    """Bid-portal notices for this project: at least two distinctive shared words with the finding."""
+    if not isinstance(records, list):
+        return []
+    mine = _words(f"{event.get('title') or ''} {event.get('summary') or ''}")
+    found = []
+    for record in records:
+        if not isinstance(record, dict) or not _external(str(record.get("url") or "")):
+            continue
+        shared = mine & _words(f"{record.get('title') or ''} {record.get('summary') or ''}")
+        if len(shared) < PORTAL_MIN_SHARED:
+            continue
+        found.append(
+            {
+                "title": str(record.get("title") or "")[:200],
+                "status": _portal_status(str(record.get("status") or "")),
+                "date": str(record.get("published_at") or "")[:40],
+                "url": str(record.get("url") or "")[:500],
+                "source": "portal",
+                "shared_words": sorted(shared)[:6],
+            }
+        )
+    found.sort(key=lambda item: -len(item["shared_words"]))
+    return found[:8]
 
 
 def _external(url: str) -> bool:
@@ -273,12 +323,27 @@ def translate_quotes(event: dict[str, Any], llm: HybridLLM | None) -> None:
             ref["quote_en"] = english
 
 
+def _with_portal(history: dict[str, Any], portal: list[dict[str, Any]]) -> dict[str, Any]:
+    known = {item.get("url") for item in history.get("solicitations") or []}
+    extra = [item for item in portal if item["url"] not in known]
+    history["solicitations"] = (list(history.get("solicitations") or []) + extra)[:12]
+    if extra:
+        note = f"{len(extra)} bid-portal record(s) from Sentinel's portal index."
+        history["notes"] = f"{history.get('notes') or ''} {note}".strip()[:500]
+    return history
+
+
 def research(event: dict[str, Any], metadata: dict[str, Any], llm: HybridLLM | None) -> None:
-    """Web verification plus procurement-history lookup for a ship candidate."""
-    if llm is None or not llm.web_enabled:
-        event["attributes"]["web_verification"] = {"status": "skipped", "reason": "web search unavailable"}
-        return
+    """Web verification plus procurement history from web search and stored bid-portal records."""
     attrs = event["attributes"]
+    portal = portal_matches(event, metadata.get("portal_records"))
+    meeting_date = str(metadata.get("meeting_date") or "")
+    if llm is None or not llm.web_enabled:
+        attrs["web_verification"] = {"status": "skipped", "reason": "web search unavailable"}
+        if portal:
+            attrs["procurement_history"] = _with_portal({"prior_awards": [], "solicitations": [], "notes": ""}, portal)
+            apply_research(event, meeting_date=meeting_date)
+        return
     query = json.dumps(
         {
             "signal_title": event["title"],
@@ -288,12 +353,19 @@ def research(event: dict[str, Any], metadata: dict[str, Any], llm: HybridLLM | N
             "state_on_file": attrs.get("state"),
             "meeting_date": metadata.get("meeting_date"),
             "amount": attrs.get("amount"),
+            "known_portal_records": [
+                {"title": item["title"], "status": item["status"], "date": item["date"], "url": item["url"]}
+                for item in portal
+            ],
         },
         ensure_ascii=False,
     )
     answer = llm.web_json(query)
     if not answer:
         attrs["web_verification"] = {"status": "error", "reason": "no usable research answer"}
+        if portal:
+            attrs["procurement_history"] = _with_portal({"prior_awards": [], "solicitations": [], "notes": ""}, portal)
+            apply_research(event, meeting_date=meeting_date)
         return
     verification = answer.get("verification") if isinstance(answer.get("verification"), dict) else {}
     status = str(verification.get("status") or "not_found").lower()
@@ -337,12 +409,15 @@ def research(event: dict[str, Any], metadata: dict[str, Any], llm: HybridLLM | N
         for item in history.get("solicitations") or []
         if isinstance(item, dict) and _external(str(item.get("url") or ""))
     ][:8]
-    attrs["procurement_history"] = {
-        "prior_awards": awards,
-        "solicitations": solicitations,
-        "notes": str(history.get("notes") or "")[:500],
-    }
-    apply_research(event, meeting_date=str(metadata.get("meeting_date") or ""))
+    attrs["procurement_history"] = _with_portal(
+        {
+            "prior_awards": awards,
+            "solicitations": solicitations,
+            "notes": str(history.get("notes") or "")[:500],
+        },
+        portal,
+    )
+    apply_research(event, meeting_date=meeting_date)
 
 
 def apply_research(event: dict[str, Any], *, meeting_date: str = "") -> None:
