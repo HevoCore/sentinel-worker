@@ -12,11 +12,14 @@ if str(SCRAPE_WORKER) not in sys.path:
 
 from jobs.intelligence_extract import (
     _complete,
+    _parse_json,
     collect_references,
     embed_passages,
     extract_intelligence,
+    reasoning_effort_for_model,
     review_status,
     split_passages,
+    strip_model_text,
 )
 
 
@@ -196,6 +199,36 @@ def test_complete_retries_when_the_model_rejects_temperature() -> None:
     assert "max_tokens" not in calls[1]
     assert calls[1]["max_completion_tokens"] == 8192
     assert calls[1]["reasoning_effort"] == "low"
+
+
+def test_gemma_complete_maps_low_effort_and_strips_thoughts() -> None:
+    calls: list[dict] = []
+
+    class _Completions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            return _Response("<thought>Plan the JSON.</thought>{\"ok\": true}")
+
+    class _Chat:
+        completions = _Completions()
+
+    class _Client:
+        chat = _Chat()
+
+    text, _inp, _out = _complete(
+        _Client(),
+        model="gemma-4-31b-it",
+        temperature=0.2,
+        system="system",
+        user="user",
+        max_tokens=256,
+        reasoning_effort="low",
+    )
+    assert calls[0]["reasoning_effort"] == "minimal"
+    assert text == '{"ok": true}'
+    assert _parse_json("<thought>x</thought>```json\n{\"ok\": true}\n```") == {"ok": True}
+    assert reasoning_effort_for_model("gemini-3.6-flash", "low") == "low"
+    assert strip_model_text("<thought>only thoughts") == ""
 
 
 def test_complete_does_not_retry_an_unknown_model() -> None:

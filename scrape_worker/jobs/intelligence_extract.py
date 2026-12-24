@@ -251,7 +251,7 @@ def collect_references(raw: dict[str, Any]) -> list[dict[str, str]]:
 
 
 def _parse_json(raw: str) -> dict[str, Any]:
-    text = (raw or "").strip()
+    text = strip_model_text(raw)
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text)
         text = re.sub(r"\s*```$", "", text)
@@ -392,6 +392,41 @@ def _prefers_completion_tokens(model: str) -> bool:
     return name.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
 
 
+# Gemma 4 on the Gemini OpenAI-compat endpoint accepts thinking levels
+# ``minimal`` (off) and ``high`` (on). The profile default ``low`` is rejected.
+_GEMMA_EFFORT = {
+    "": "minimal",
+    "none": "minimal",
+    "minimal": "minimal",
+    "low": "minimal",
+    "medium": "high",
+    "high": "high",
+    "xhigh": "high",
+}
+_THOUGHT_BLOCK = re.compile(r"<thought>.*?</thought>", re.DOTALL | re.IGNORECASE)
+_THOUGHT_OPEN = re.compile(r"<thought>.*\Z", re.DOTALL | re.IGNORECASE)
+
+
+def _is_gemma_model(model: str) -> bool:
+    name = (model or "").strip().lower()
+    return name.startswith("gemma-") or "/gemma-" in name
+
+
+def reasoning_effort_for_model(model: str, effort: str) -> str:
+    """Map a profile reasoning effort onto a value the target model accepts."""
+    value = (effort or "").strip().lower()
+    if not _is_gemma_model(model):
+        return value
+    return _GEMMA_EFFORT.get(value, "minimal")
+
+
+def strip_model_text(text: str) -> str:
+    """Drop Gemma thought markup so JSON extraction sees the answer."""
+    cleaned = _THOUGHT_BLOCK.sub("", text or "")
+    cleaned = _THOUGHT_OPEN.sub("", cleaned)
+    return cleaned.strip()
+
+
 def _complete(
     client: Any,
     *,
@@ -412,7 +447,7 @@ def _complete(
         "response_format": response_format or {"type": "json_object"},
         "messages": messages,
     }
-    effort = (reasoning_effort or "").strip()
+    effort = reasoning_effort_for_model(model, reasoning_effort)
     if effort:
         base["reasoning_effort"] = effort
     budget = int(max_tokens) if max_tokens is not None and int(max_tokens) > 0 else 0
@@ -434,7 +469,7 @@ def _complete(
                 log.warning("LLM rejected temperature/max_tokens for %s; retrying with the other token field", model)
                 continue
             raise
-        text = response.choices[0].message.content or "{}"
+        text = strip_model_text(response.choices[0].message.content or "") or "{}"
         inp, out = _usage_from_response(response)
         return text, inp, out
     assert last_exc is not None
