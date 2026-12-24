@@ -646,6 +646,8 @@ def describe_provider_error(exc: BaseException) -> dict[str, str]:
 
 
 def _is_failover_error(exc: BaseException) -> bool:
+    if isinstance(exc, TimeoutError):
+        return True
     text = str(exc).lower()
     markers = (
         "timed out",
@@ -797,36 +799,91 @@ def split_passages(pages: list[tuple[int, str]]) -> list[dict[str, Any]]:
     return passages
 
 
-def embed_passages(
+def _embed_passages_once(
     passages: list[dict[str, Any]],
     *,
     api_key: str,
-    model: str | None = None,
+    model: str,
+    dimensions: int,
+    provider: str,
+    base_url: str = "",
     client: Any = None,
 ) -> list[dict[str, Any]]:
-    """Attach an embedding to each passage. The PDF is not included."""
-    if not passages:
-        return []
-    chosen = (model or os.environ.get("OPENAI_EMBEDDING_MODEL") or "text-embedding-3-small").strip()
     if client is None:
         from openai import OpenAI
 
         if not api_key:
-            raise RuntimeError("OPENAI_API_KEY is not set")
-        client = OpenAI(api_key=api_key, timeout=90.0)
+            raise RuntimeError("embedding API key is not set")
+        kwargs: dict[str, Any] = {"api_key": api_key, "timeout": 90.0}
+        if base_url:
+            kwargs["base_url"] = base_url
+        client = OpenAI(**kwargs)
     embedded: list[dict[str, Any]] = []
     step = 32
     for start in range(0, len(passages), step):
         batch = passages[start : start + step]
-        response = client.embeddings.create(
-            model=chosen,
-            input=[item["content"] for item in batch],
-            dimensions=1536,
-        )
+        create_kwargs: dict[str, Any] = {
+            "model": model,
+            "input": [item["content"] for item in batch],
+        }
+        if dimensions > 0:
+            create_kwargs["dimensions"] = dimensions
+        response = client.embeddings.create(**create_kwargs)
         vectors = [item.embedding for item in response.data]
         for item, vector in zip(batch, vectors):
-            embedded.append({**item, "embedding": vector})
+            embedded.append(
+                {
+                    **item,
+                    "embedding": vector,
+                    "embedding_provider": provider,
+                    "embedding_model": model,
+                    "embedding_dimensions": len(vector),
+                }
+            )
     return embedded
+
+
+def embed_passages(
+    passages: list[dict[str, Any]],
+    *,
+    api_key: str = "",
+    model: str | None = None,
+    client: Any = None,
+    runtimes: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Attach an embedding to each passage. The PDF is not included.
+
+    The whole meeting stays on one model. If that provider returns a failover
+    error such as an auth, quota, rate-limit, timeout, connection, or 5xx failure,
+    the meeting is embedded again with the next runtime.
+    """
+    if not passages:
+        return []
+    chosen = (model or os.environ.get("OPENAI_EMBEDDING_MODEL") or "text-embedding-3-small").strip()
+    candidates = [item for item in (runtimes or []) if isinstance(item, dict) and item.get("api_key")]
+    if not candidates:
+        candidates = [{"api_key": api_key, "model": chosen, "dimensions": 1536, "provider": "openai"}]
+    last_error: BaseException | None = None
+    for index, runtime in enumerate(candidates):
+        try:
+            return _embed_passages_once(
+                passages,
+                api_key=str(runtime.get("api_key") or api_key),
+                model=str(runtime.get("model") or chosen),
+                dimensions=int(runtime.get("dimensions") or 1536),
+                provider=str(runtime.get("provider") or "openai"),
+                base_url=str(runtime.get("base_url") or runtime.get("url") or "").removesuffix("/embeddings"),
+                client=client if index == 0 else None,
+            )
+        except Exception as exc:
+            last_error = exc
+            if index + 1 < len(candidates) and _is_failover_error(exc):
+                log.warning("Embedding failover from %s: %s", runtime.get("provider"), exc)
+                continue
+            raise
+    if last_error:
+        raise last_error
+    return []
 
 
 def _v1_events(event_payload: dict[str, Any], version_tag: str) -> list[dict[str, Any]]:

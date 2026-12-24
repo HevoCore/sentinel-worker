@@ -128,10 +128,27 @@ def test_passages_only_skips_keyword_search(monkeypatch) -> None:
         "jobs.intelligence_extract.post_intelligence",
         lambda **kwargs: posted.append(kwargs.get("payload") or {}),
     )
+    monkeypatch.setattr(
+        "jobs.archive_pack.publish_meeting_pack",
+        lambda **kwargs: {
+            "ok": True,
+            "reused": False,
+            "pack_key": "archive/days/2026-12-02/pack-1-abc.sqlite.zst",
+            "generation": 1,
+            "meeting_chunk_count": 1,
+            "content_hash": "hash",
+            "bytes": 12,
+            "meeting_count": 1,
+            "chunk_count": 1,
+            "packed_meetings": 1,
+            "held_out": 0,
+        },
+    )
 
     result = transcript_job._post_derived_intelligence(
         {
             "meeting_id": "meet-1",
+            "scheduled_at": "2026-12-02",
             "intelligence_url": "https://cmd.example/v1/workers/intelligence",
             "keywords_url": "https://cmd.example/v1/workers/watch-keywords",
             "include_passages": True,
@@ -145,3 +162,62 @@ def test_passages_only_skips_keyword_search(monkeypatch) -> None:
     assert result["intelligence"] == "posted"
     assert searched["called"] is False
     assert "keyword_matches" not in posted[-1]
+    assert posted[-1]["chunks"] == []
+    assert posted[-1]["pack_published"] is True
+    assert posted[-1]["pack_key"].endswith(".sqlite.zst")
+
+
+def test_matching_archive_hash_skips_embedding(monkeypatch) -> None:
+    posted: list[dict[str, Any]] = []
+    embedded = {"called": False}
+    passages = [{"chunk_index": 0, "page_number": 1, "content": "x"}]
+    packed = transcript_job._passages_hash(passages)
+
+    monkeypatch.setattr(
+        "jobs.intelligence_extract.download_transcript_pages",
+        lambda url: [(1, "Oak Street water main.")],
+    )
+
+    def mark_embed(passages, api_key):
+        embedded["called"] = True
+        return passages
+
+    monkeypatch.setattr("jobs.intelligence_extract.embed_passages", mark_embed)
+    monkeypatch.setattr("jobs.intelligence_extract.split_passages", lambda pages: passages)
+    monkeypatch.setattr(
+        "jobs.intelligence_extract.normalize_llm_configs",
+        lambda llm, env=None: [{"provider": "openai", "api_key": "k", "model": "m"}],
+    )
+    monkeypatch.setattr(
+        "jobs.intelligence_extract.post_intelligence",
+        lambda **kwargs: posted.append(kwargs.get("payload") or {}),
+    )
+    published = {"called": False}
+
+    def mark_publish(**kwargs):
+        published["called"] = True
+        return {"ok": True}
+
+    monkeypatch.setattr("jobs.archive_pack.publish_meeting_pack", mark_publish)
+
+    result = transcript_job._post_derived_intelligence(
+        {
+            "meeting_id": "meet-1",
+            "scheduled_at": "2026-12-02",
+            "intelligence_url": "https://cmd.example/v1/workers/intelligence",
+            "include_passages": True,
+            "passages_only": True,
+            "packed_content_hash": packed,
+        },
+        {"WORKER_SHARED_TOKEN": "tok", "OPENAI_API_KEY": "k"},
+        worker_id="w1",
+        video_id="vid",
+        transcript_url="https://r2.example/t.pdf",
+    )
+
+    assert result["intelligence"] == "posted"
+    assert embedded["called"] is False
+    assert posted[-1]["passages_unchanged"] is True
+    assert posted[-1]["chunks"] == []
+    assert posted[-1]["content_hash"] == packed
+    assert published["called"] is False

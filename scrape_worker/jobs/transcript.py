@@ -646,19 +646,149 @@ def run_transcript_job(payload: dict[str, Any], env: dict[str, str], worker_id: 
     }
 
 
-def _passages(pages: list[Any], embed_key: str, meeting_id: str) -> tuple[list[dict[str, Any]], str]:
-    """Embedded passages, or the plain passages and the reason when embedding is unavailable."""
+def _passages_hash(passages: list[dict[str, Any]]) -> str:
+    """Hash passage text the same way Command stores it in the day pack."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    for index, item in enumerate(passages):
+        if not isinstance(item, dict):
+            continue
+        content = str(item.get("content") or "").strip()[:4000]
+        if not content:
+            continue
+        chunk_index = item.get("chunk_index")
+        digest.update(str(int(chunk_index if chunk_index is not None else index)).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(content.encode("utf-8"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def _passages(
+    pages: list[Any],
+    embed_key: str,
+    meeting_id: str,
+    packed_content_hash: str = "",
+    embedding_runtimes: list[dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], str, str]:
+    """Embedded passages, or the plain passages and the reason when embedding is unavailable.
+
+    When the archive already holds this transcript's content hash, the passages
+    are returned unchanged and the embedding call is skipped.
+    """
     from jobs.intelligence_extract import embed_passages, split_passages
 
     passages = split_passages(pages)
-    if not embed_key:
+    content_hash = _passages_hash(passages)
+    if packed_content_hash and packed_content_hash == content_hash:
+        log.info("Skipping passage embeddings for %s; archive hash matches", meeting_id)
+        return [], "", content_hash
+    runtimes = [item for item in (embedding_runtimes or []) if isinstance(item, dict) and item.get("api_key")]
+    if not embed_key and not runtimes:
         log.warning("No embedding key; sending %s keyword-only passages for %s", len(passages), meeting_id)
-        return passages, "no embedding key"
+        return passages, "no embedding key", content_hash
     try:
-        return embed_passages(passages, api_key=embed_key), ""
+        return embed_passages(passages, api_key=embed_key, runtimes=runtimes or None), "", content_hash
     except Exception as exc:
         log.exception("Passage embeddings failed for %s; sending keyword-only passages", meeting_id)
-        return passages, f"embedding failed: {exc}"[:500]
+        return passages, f"embedding failed: {exc}"[:500], content_hash
+
+
+def _archive_urls(payload: dict[str, Any], *, intelligence_url: str = "") -> tuple[str, str]:
+    snapshot = str(payload.get("archive_snapshot_url") or "").strip()
+    publish = str(payload.get("archive_publish_url") or "").strip()
+    if snapshot and publish:
+        return snapshot, publish
+    day = str(payload.get("scheduled_at") or "").strip()[:10]
+    intel = (intelligence_url or _intelligence_url(payload)).rstrip("/")
+    suffix = "/v1/workers/intelligence"
+    if len(day) == 10 and intel.endswith(suffix):
+        base = intel[: -len(suffix)]
+        return (
+            f"{base}/v1/workers/archive/days/{day}",
+            f"{base}/v1/workers/archive/days/{day}/publish",
+        )
+    return snapshot, publish
+
+
+def _publish_passages(
+    *,
+    payload: dict[str, Any],
+    env: dict[str, str],
+    worker_id: str,
+    meeting_id: str,
+    intelligence_url: str,
+    chunks: list[dict[str, Any]],
+    content_hash: str,
+    passages_unchanged: bool,
+) -> dict[str, Any]:
+    """Write this meeting into the day pack, then return metrics Command can record."""
+    if passages_unchanged:
+        return {
+            "chunks": [],
+            "content_hash": content_hash,
+            "passages_unchanged": True,
+            "pack_published": False,
+        }
+    if not chunks:
+        return {
+            "chunks": [],
+            "content_hash": content_hash,
+            "passages_unchanged": False,
+            "pack_published": False,
+        }
+    from jobs.archive_pack import publish_meeting_pack
+
+    snapshot_url, publish_url = _archive_urls(payload, intelligence_url=intelligence_url)
+    token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
+    packed = publish_meeting_pack(
+        meeting_id=meeting_id,
+        day=str(payload.get("scheduled_at") or ""),
+        title=str(payload.get("title") or meeting_id),
+        chunks=chunks,
+        snapshot_url=snapshot_url,
+        publish_url=publish_url,
+        token=token,
+        worker_id=worker_id,
+        embedding_provider=next(
+            (
+                str(item.get("_embedding_provider") or item.get("embedding_provider") or "")
+                for item in chunks
+                if isinstance(item, dict)
+                and (item.get("_embedding_provider") or item.get("embedding_provider"))
+            ),
+            "",
+        ),
+        embedding_model=next(
+            (
+                str(item.get("_embedding_model") or item.get("embedding_model") or "")
+                for item in chunks
+                if isinstance(item, dict)
+                and (item.get("_embedding_model") or item.get("embedding_model"))
+            ),
+            "",
+        ),
+    )
+    if not packed.get("ok"):
+        raise RuntimeError(str(packed.get("error") or "archive pack publish failed"))
+    return {
+        "chunks": [],
+        "content_hash": packed.get("content_hash") or content_hash,
+        "passages_unchanged": bool(packed.get("reused")),
+        "pack_published": True,
+        "pack_key": packed.get("pack_key") or "",
+        "pack_generation": int(packed.get("generation") or 0),
+        "pack_bytes": int(packed.get("bytes") or 0),
+        "meeting_count": int(packed.get("meeting_count") or 0),
+        "pack_chunk_count": int(packed.get("chunk_count") or 0),
+        "meeting_chunk_count": int(packed.get("meeting_chunk_count") or len(chunks)),
+        "packed_meetings": int(packed.get("packed_meetings") or 0),
+        "held_out": int(packed.get("held_out") or 0),
+        "embedding_provider": str(packed.get("embedding_provider") or ""),
+        "embedding_model": str(packed.get("embedding_model") or ""),
+        "fingerprint": str(packed.get("content_hash") or content_hash),
+    }
 
 
 def _intelligence_url(payload: dict[str, Any]) -> str:
@@ -733,9 +863,26 @@ def _post_derived_intelligence(
             log.exception("Could not mark intelligence generation started for %s", meeting_id)
     try:
         pages = download_transcript_pages(transcript_url)
+        packed_hash = str(payload.get("packed_content_hash") or "").strip()
+        embedding_runtimes = payload.get("embedding_runtimes") if isinstance(payload.get("embedding_runtimes"), list) else []
         if passages_only:
-            chunks, passages_error = _passages(pages, embed_key, meeting_id)
-            derived = {"passages_only": True, "chunks": chunks, "passages_error": passages_error}
+            chunks, passages_error, content_hash = _passages(
+                pages, embed_key, meeting_id, packed_hash, embedding_runtimes
+            )
+            derived = {
+                "passages_only": True,
+                "passages_error": passages_error,
+                **_publish_passages(
+                    payload=payload,
+                    env=env,
+                    worker_id=worker_id,
+                    meeting_id=meeting_id,
+                    intelligence_url=url,
+                    chunks=chunks,
+                    content_hash=content_hash,
+                    passages_unchanged=bool(packed_hash and packed_hash == content_hash),
+                ),
+            }
         else:
             derived = extract_intelligence(
                 pages=pages,
@@ -749,9 +896,24 @@ def _post_derived_intelligence(
             )
             derived.pop("raw_events", None)
             if include_passages:
-                derived["chunks"], derived["passages_error"] = _passages(pages, embed_key, meeting_id)
+                chunks, passages_error, content_hash = _passages(
+                    pages, embed_key, meeting_id, packed_hash, embedding_runtimes
+                )
+                derived.update(
+                    _publish_passages(
+                        payload=payload,
+                        env=env,
+                        worker_id=worker_id,
+                        meeting_id=meeting_id,
+                        intelligence_url=url,
+                        chunks=chunks,
+                        content_hash=content_hash,
+                        passages_unchanged=bool(packed_hash and packed_hash == content_hash),
+                    )
+                )
+                derived["passages_error"] = passages_error
             else:
-                # Command only stores chunks when chat requested them.
+                # Command only records pack metrics when chat requested passages.
                 derived["chunks"] = []
             keyword_result = search_meeting_keywords(
                 pages,

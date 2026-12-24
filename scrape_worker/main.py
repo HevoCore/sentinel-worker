@@ -247,6 +247,8 @@ class IntelligenceCommand(BaseModel):
     keywords_url: str | None = None
     include_passages: bool = False
     passages_only: bool = False
+    packed_content_hash: str = ""
+    embedding_runtimes: list[dict[str, Any]] = []
     llm: list[LLMRuntimeConfig] = []
     signal_prompt: str | None = None
     meeting_metadata: dict[str, Any] | None = None
