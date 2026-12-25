@@ -99,6 +99,15 @@ def build_job_env(job: QueuedJob) -> dict[str, str]:
     ).strip()
     if transcript_api_key:
         env["TRANSCRIPTAPI_API_KEY"] = transcript_api_key
+    for key in (
+        "EMBEDDING_GEMINI_RPM",
+        "EMBEDDING_RETRY_MAX_SECONDS",
+        "EMBEDDING_RETRY_BASE_SECONDS",
+        "EMBEDDING_RETRY_CAP_SECONDS",
+    ):
+        value = (os.environ.get(key) or "").strip()
+        if value:
+            env[key] = value
     return env
 
 

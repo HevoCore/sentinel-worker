@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Any
 
 log = logging.getLogger(__name__)
@@ -721,6 +722,43 @@ def _is_failover_error(exc: BaseException) -> bool:
     return code in {401, 402, 403, 404, 429, 500, 502, 503, 504}
 
 
+_DEFAULT_EMBED_RETRY_MAX_SECONDS = 15 * 60
+_DEFAULT_EMBED_RETRY_BASE_SECONDS = 5.0
+_DEFAULT_EMBED_RETRY_CAP_SECONDS = 60.0
+_embed_retry_sleep = time.sleep
+_embed_retry_monotonic = time.monotonic
+
+
+def embedding_retry_max_seconds() -> float:
+    raw = (os.environ.get("EMBEDDING_RETRY_MAX_SECONDS") or "").strip()
+    if not raw:
+        return float(_DEFAULT_EMBED_RETRY_MAX_SECONDS)
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return float(_DEFAULT_EMBED_RETRY_MAX_SECONDS)
+
+
+def embedding_retry_base_seconds() -> float:
+    raw = (os.environ.get("EMBEDDING_RETRY_BASE_SECONDS") or "").strip()
+    if not raw:
+        return _DEFAULT_EMBED_RETRY_BASE_SECONDS
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return _DEFAULT_EMBED_RETRY_BASE_SECONDS
+
+
+def embedding_retry_cap_seconds() -> float:
+    raw = (os.environ.get("EMBEDDING_RETRY_CAP_SECONDS") or "").strip()
+    if not raw:
+        return _DEFAULT_EMBED_RETRY_CAP_SECONDS
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return _DEFAULT_EMBED_RETRY_CAP_SECONDS
+
+
 def normalize_llm_configs(
     raw: list[dict[str, Any]] | None,
     *,
@@ -863,6 +901,10 @@ def _embed_passages_once(
         }
         if dimensions > 0:
             create_kwargs["dimensions"] = dimensions
+        from embedding_limit import uses_gemini_embedding, wait_for_gemini_embedding_slot
+
+        if uses_gemini_embedding(provider, base_url):
+            wait_for_gemini_embedding_slot()
         response = client.embeddings.create(**create_kwargs)
         vectors = [item.embedding for item in response.data]
         for item, vector in zip(batch, vectors):
@@ -878,33 +920,21 @@ def _embed_passages_once(
     return embedded
 
 
-def embed_passages(
+def _embed_passages_with_failover(
     passages: list[dict[str, Any]],
     *,
-    api_key: str = "",
-    model: str | None = None,
-    client: Any = None,
-    runtimes: list[dict[str, Any]] | None = None,
+    api_key: str,
+    model: str,
+    client: Any,
+    candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Attach an embedding to each passage. The PDF is not included.
-
-    The whole meeting stays on one model. If that provider returns a failover
-    error such as an auth, quota, rate-limit, timeout, connection, or 5xx failure,
-    the meeting is embedded again with the next runtime.
-    """
-    if not passages:
-        return []
-    chosen = (model or os.environ.get("OPENAI_EMBEDDING_MODEL") or "text-embedding-3-small").strip()
-    candidates = [item for item in (runtimes or []) if isinstance(item, dict) and item.get("api_key")]
-    if not candidates:
-        candidates = [{"api_key": api_key, "model": chosen, "dimensions": 1536, "provider": "openai"}]
     last_error: BaseException | None = None
     for index, runtime in enumerate(candidates):
         try:
             return _embed_passages_once(
                 passages,
                 api_key=str(runtime.get("api_key") or api_key),
-                model=str(runtime.get("model") or chosen),
+                model=str(runtime.get("model") or model),
                 dimensions=int(runtime.get("dimensions") or 1536),
                 provider=str(runtime.get("provider") or "openai"),
                 base_url=str(runtime.get("base_url") or runtime.get("url") or "").removesuffix("/embeddings"),
@@ -919,6 +949,62 @@ def embed_passages(
     if last_error:
         raise last_error
     return []
+
+
+def embed_passages(
+    passages: list[dict[str, Any]],
+    *,
+    api_key: str = "",
+    model: str | None = None,
+    client: Any = None,
+    runtimes: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Attach an embedding to each passage. The PDF is not included.
+
+    The whole meeting stays on one model. If that provider returns a failover
+    error such as an auth, quota, rate-limit, timeout, connection, or 5xx failure,
+    the meeting is embedded again with the next runtime. When every runtime fails
+    with a failover error, the cycle is retried with exponential backoff for up
+    to 15 minutes before the caller stores keyword-only passages.
+    """
+    if not passages:
+        return []
+    chosen = (model or os.environ.get("OPENAI_EMBEDDING_MODEL") or "text-embedding-3-small").strip()
+    candidates = [item for item in (runtimes or []) if isinstance(item, dict) and item.get("api_key")]
+    if not candidates:
+        candidates = [{"api_key": api_key, "model": chosen, "dimensions": 1536, "provider": "openai"}]
+    started = _embed_retry_monotonic()
+    delay = embedding_retry_base_seconds()
+    budget = embedding_retry_max_seconds()
+    cap = embedding_retry_cap_seconds()
+    while True:
+        try:
+            return _embed_passages_with_failover(
+                passages,
+                api_key=api_key,
+                model=chosen,
+                client=client,
+                candidates=candidates,
+            )
+        except Exception as exc:
+            if not _is_failover_error(exc):
+                raise
+            elapsed = _embed_retry_monotonic() - started
+            remaining = budget - elapsed
+            if remaining <= 0:
+                raise
+            wait = min(delay if delay > 0 else remaining, remaining, cap if cap > 0 else remaining)
+            if wait <= 0:
+                raise
+            log.warning(
+                "Embedding providers failed; retrying in %.1fs (%.0fs of %.0fs used): %s",
+                wait,
+                elapsed,
+                budget,
+                exc,
+            )
+            _embed_retry_sleep(wait)
+            delay = min(delay * 2 if delay > 0 else cap, cap if cap > 0 else delay * 2)
 
 
 def _v1_events(event_payload: dict[str, Any], version_tag: str) -> list[dict[str, Any]]:

@@ -34,6 +34,7 @@ from dispatch.spawner import (
     shutdown_dispatch,
     use_heroku,
 )
+from embedding_limit import acquire_gemini_slot
 from log_buffer import (
     DOWNLOAD_DAYS,
     current_file_size,
@@ -1076,3 +1077,21 @@ async def internal_job_fail(
         "relayed": relayed,
         "queued": not body.get("coordinator_relayed"),
     }
+
+
+@app.post("/v1/internal/embeddings/acquire")
+async def internal_embedding_acquire(
+    body: dict[str, Any],
+    _: None = Depends(require_internal_auth),
+) -> dict:
+    """Reserve Gemini embedding slots against the shared 100-per-minute window."""
+    provider = str(body.get("provider") or "gemini").strip().lower() or "gemini"
+    try:
+        count = max(1, int(body.get("count") or 1))
+    except (TypeError, ValueError):
+        count = 1
+    if provider != "gemini":
+        return {"granted": True, "wait_seconds": 0.0, "used": 0, "limit": 0, "provider": provider}
+    decision = acquire_gemini_slot(count=count)
+    decision["provider"] = provider
+    return decision
