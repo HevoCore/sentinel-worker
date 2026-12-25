@@ -59,6 +59,18 @@ _heartbeat_task: asyncio.Task | None = None
 # Results Command could not receive yet, retried on the heartbeat tick.
 _pending_relays: deque[tuple[str, dict[str, Any]]] = deque()
 _coordinator_online = True
+# One heartbeat POST at a time; extra requests coalesce into one follow-up.
+_heartbeat_gate_lock: asyncio.Lock | None = None
+_heartbeat_in_flight = False
+_heartbeat_dirty = False
+_heartbeat_reason = "heartbeat"
+_heartbeat_waiters: list[asyncio.Future[None]] = []
+# One Command result/fail relay per job at a time.
+_relay_locks: dict[str, asyncio.Lock] = {}
+_relay_tasks: set[asyncio.Task[Any]] = set()
+_terminal_relayed: set[str] = set()
+_relay_flush_task: asyncio.Task | None = None
+_relay_flush_delay = 5.0
 
 
 def _worker_id() -> str:
@@ -277,11 +289,11 @@ def _load_snapshot() -> dict[str, Any]:
     return snap
 
 
-def _relay_attempts() -> int:
+def _coordinator_timeout() -> float:
     try:
-        return max(1, int(os.environ.get("COORDINATOR_RETRY_ATTEMPTS") or "3"))
+        return max(1.0, float(os.environ.get("COORDINATOR_TIMEOUT_SECONDS") or "25"))
     except ValueError:
-        return 3
+        return 25.0
 
 
 def _pending_relay_max() -> int:
@@ -289,6 +301,33 @@ def _pending_relay_max() -> int:
         return max(0, int(os.environ.get("COORDINATOR_PENDING_MAX") or "500"))
     except ValueError:
         return 500
+
+
+def _heartbeat_lock() -> asyncio.Lock:
+    global _heartbeat_gate_lock
+    if _heartbeat_gate_lock is None:
+        _heartbeat_gate_lock = asyncio.Lock()
+    return _heartbeat_gate_lock
+
+
+def _relay_lock(job_id: str) -> asyncio.Lock:
+    lock = _relay_locks.get(job_id)
+    if lock is None:
+        lock = asyncio.Lock()
+        _relay_locks[job_id] = lock
+    return lock
+
+
+def _reason_rank(reason: str) -> int:
+    return {"heartbeat": 0, "job_finished": 1, "idle": 2}.get(reason, 0)
+
+
+def _job_id_from_relay_path(path: str) -> str:
+    parts = path.strip("/").split("/")
+    # /v1/workers/jobs/{job_id}/result|fail
+    if len(parts) >= 5 and parts[0] == "v1" and parts[2] == "jobs":
+        return parts[3]
+    return path
 
 
 # Outcome of a coordinator POST: ok | permanent client error | transient failure.
@@ -317,9 +356,10 @@ async def _post_coordinator(
         "Content-Type": "application/json",
     }
     delay = 5.0
+    timeout = _coordinator_timeout()
     for attempt in range(1, attempts + 1):
         try:
-            async with httpx.AsyncClient(timeout=60.0) as client:
+            async with httpx.AsyncClient(timeout=timeout) as client:
                 resp = await client.post(f"{base}{path}", json=body, headers=headers)
             if resp.status_code < 400:
                 return "ok"
@@ -352,7 +392,7 @@ async def _post_coordinator(
     return "retry"
 
 
-async def _notify_load(*, reason: str = "heartbeat") -> None:
+async def _send_heartbeat(reason: str) -> None:
     global _coordinator_online
     snap = _load_snapshot()
     if reason == "idle" and snap["load"] > 0:
@@ -383,6 +423,57 @@ async def _notify_load(*, reason: str = "heartbeat") -> None:
         if _coordinator_online:
             log.error("Coordinator unreachable; worker keeps queueing and running jobs")
         _coordinator_online = False
+
+
+def _finish_heartbeat_waiters() -> None:
+    waiters = list(_heartbeat_waiters)
+    _heartbeat_waiters.clear()
+    for waiter in waiters:
+        if not waiter.done():
+            waiter.set_result(None)
+
+
+async def _run_heartbeat_gate() -> None:
+    global _heartbeat_in_flight, _heartbeat_dirty, _heartbeat_reason
+    try:
+        while True:
+            async with _heartbeat_lock():
+                reason = _heartbeat_reason
+                _heartbeat_dirty = False
+            await _send_heartbeat(reason)
+            async with _heartbeat_lock():
+                if not _heartbeat_dirty:
+                    _heartbeat_in_flight = False
+                    _finish_heartbeat_waiters()
+                    return
+    except Exception:
+        log.exception("Heartbeat gate failed")
+        async with _heartbeat_lock():
+            _heartbeat_in_flight = False
+            _finish_heartbeat_waiters()
+
+
+async def _notify_load(*, reason: str = "heartbeat") -> None:
+    """Send a heartbeat, coalescing overlapping requests into one in-flight POST."""
+    global _heartbeat_in_flight, _heartbeat_dirty, _heartbeat_reason
+    loop = asyncio.get_running_loop()
+    waiter: asyncio.Future[None] = loop.create_future()
+    start = False
+    async with _heartbeat_lock():
+        if (not _heartbeat_in_flight) or _reason_rank(reason) >= _reason_rank(
+            _heartbeat_reason
+        ):
+            _heartbeat_reason = reason
+        _heartbeat_waiters.append(waiter)
+        if _heartbeat_in_flight:
+            _heartbeat_dirty = True
+        else:
+            _heartbeat_in_flight = True
+            _heartbeat_dirty = False
+            start = True
+    if start:
+        asyncio.create_task(_run_heartbeat_gate(), name="heartbeat-gate")
+    await waiter
 
 
 async def _heartbeat_loop() -> None:
@@ -427,6 +518,60 @@ async def _register_with_coordinator() -> None:
         log.warning("Self-register failed (will retry on heartbeat): %s", exc)
 
 
+def _buffer_relay(path: str, body: dict[str, Any]) -> None:
+    """Keep the latest payload per path so poll retries do not stack."""
+    global _pending_relays
+    limit = _pending_relay_max()
+    if not limit:
+        return
+    kept: deque[tuple[str, dict[str, Any]]] = deque()
+    replaced = False
+    for pending_path, pending_body in _pending_relays:
+        if pending_path == path:
+            kept.append((path, body))
+            replaced = True
+        else:
+            kept.append((pending_path, pending_body))
+    if not replaced:
+        if len(kept) >= limit:
+            dropped_path, _ = kept.popleft()
+            log.error("Pending relay buffer full; dropped oldest %s", dropped_path)
+        kept.append((path, body))
+    _pending_relays = kept
+    log.warning("Buffered relay for retry path=%s pending=%s", path, len(_pending_relays))
+    _schedule_relay_flush()
+
+
+def _schedule_relay_flush() -> None:
+    """Retry buffered relays with backoff instead of stacking duplicate POSTs."""
+    global _relay_flush_task, _relay_flush_delay
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return
+    if _relay_flush_task is not None and not _relay_flush_task.done():
+        return
+
+    delay = _relay_flush_delay
+
+    async def _run() -> None:
+        global _relay_flush_task, _relay_flush_delay
+        try:
+            await asyncio.sleep(delay)
+            await _flush_pending_relays()
+            if _pending_relays:
+                _relay_flush_delay = min(_relay_flush_delay * 2, 60.0)
+                _relay_flush_task = None
+                _schedule_relay_flush()
+            else:
+                _relay_flush_delay = 5.0
+        finally:
+            if _relay_flush_task is asyncio.current_task():
+                _relay_flush_task = None
+
+    _relay_flush_task = loop.create_task(_run(), name="relay-flush")
+
+
 async def _relay_to_coordinator(job_id: str, body: dict[str, Any], *, fail: bool) -> bool:
     """Forward a job result/failure. Buffers only for transient Command outages."""
     path = (
@@ -438,23 +583,41 @@ async def _relay_to_coordinator(job_id: str, body: dict[str, Any], *, fail: bool
     forward = {k: v for k, v in body.items() if k != "terminal"}
     if "worker_id" not in forward:
         forward["worker_id"] = _worker_id()
-    outcome = await _post_coordinator(path, forward, attempts=_relay_attempts())
-    if outcome == "ok":
-        return True
-    if outcome == "gone":
-        # 404/409 etc. — Command already dropped the lease; never buffer these.
+    terminal = bool(
+        fail
+        or body.get("terminal")
+        or body.get("ok") is False
+        or body.get("load_type") == LOAD_TYPE_SCRAPE
+    )
+    async with _relay_lock(job_id):
+        if terminal and job_id in _terminal_relayed:
+            return True
+        if terminal and any(pending_path == path for pending_path, _ in _pending_relays):
+            _buffer_relay(path, forward)
+            return False
+        # One immediate attempt; 503/timeouts buffer and retry with backoff.
+        outcome = await _post_coordinator(path, forward, attempts=1)
+        if outcome == "ok":
+            if terminal:
+                _terminal_relayed.add(job_id)
+            return True
+        if outcome == "gone":
+            # 404/409 etc. — Command already dropped the lease; never buffer these.
+            if terminal:
+                _terminal_relayed.add(job_id)
+            return False
+        _buffer_relay(path, forward)
         return False
 
-    limit = _pending_relay_max()
-    if limit:
-        if len(_pending_relays) >= limit:
-            dropped_path, _ = _pending_relays.popleft()
-            log.error("Pending relay buffer full; dropped oldest %s", dropped_path)
-        _pending_relays.append((path, forward))
-        log.warning(
-            "Buffered relay for retry path=%s pending=%s", path, len(_pending_relays)
-        )
-    return False
+
+def _schedule_relay(job_id: str, body: dict[str, Any], *, fail: bool) -> None:
+    """Queue a Command relay without holding the one-off callback open."""
+    task = asyncio.create_task(
+        _relay_to_coordinator(job_id, body, fail=fail),
+        name=f"relay-{job_id}",
+    )
+    _relay_tasks.add(task)
+    task.add_done_callback(_relay_tasks.discard)
 
 
 async def _flush_pending_relays() -> None:
@@ -464,22 +627,34 @@ async def _flush_pending_relays() -> None:
     """
     while _pending_relays:
         path, body = _pending_relays[0]
-        outcome = await _post_coordinator(path, body)
-        if outcome == "retry":
-            return
-        _pending_relays.popleft()
-        if outcome == "ok":
-            log.info(
-                "Flushed buffered relay path=%s pending=%s",
-                path,
-                len(_pending_relays),
-            )
-        else:
-            log.warning(
-                "Dropped buffered relay path=%s (Command rejected) pending=%s",
-                path,
-                len(_pending_relays),
-            )
+        job_id = _job_id_from_relay_path(path)
+        async with _relay_lock(job_id):
+            if not _pending_relays or _pending_relays[0][0] != path:
+                continue
+            outcome = await _post_coordinator(path, body)
+            if outcome == "retry":
+                _schedule_relay_flush()
+                return
+            if _pending_relays and _pending_relays[0][0] == path:
+                _pending_relays.popleft()
+            if outcome == "ok":
+                if (
+                    path.endswith("/fail")
+                    or body.get("ok") is False
+                    or job_id not in pool.running
+                ):
+                    _terminal_relayed.add(job_id)
+                log.info(
+                    "Flushed buffered relay path=%s pending=%s",
+                    path,
+                    len(_pending_relays),
+                )
+            else:
+                log.warning(
+                    "Dropped buffered relay path=%s (Command rejected) pending=%s",
+                    path,
+                    len(_pending_relays),
+                )
 
 
 @asynccontextmanager
@@ -516,6 +691,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         request_shutdown()
         if _heartbeat_task:
             _heartbeat_task.cancel()
+        if _relay_flush_task:
+            _relay_flush_task.cancel()
+        for task in list(_relay_tasks):
+            task.cancel()
         dispatch_summary = await shutdown_dispatch()
         if dispatch_summary["running"]:
             log.info("Shutdown dispatch summary: %s", dispatch_summary)
@@ -755,8 +934,6 @@ async def command_scrape(
         payload=body.model_dump(),
     )
     result = await enqueue_and_drain(job)
-    # Do not block 202 on coordinator round-trip; heartbeat loop will refresh load.
-    asyncio.create_task(_notify_load(reason="heartbeat"), name="load-notify-scrape")
     return result
 
 
@@ -770,9 +947,6 @@ async def command_stream_status(
         payload=body.model_dump(),
     )
     result = await enqueue_and_drain(job)
-    asyncio.create_task(
-        _notify_load(reason="heartbeat"), name="load-notify-stream-status"
-    )
     return result
 
 
@@ -796,7 +970,6 @@ async def command_transcript(
         payload=payload,
     )
     result = await enqueue_and_drain(job)
-    asyncio.create_task(_notify_load(reason="heartbeat"), name="load-notify-transcript")
     return result
 
 
@@ -814,7 +987,6 @@ async def command_intelligence(
         payload=payload,
     )
     result = await enqueue_and_drain(job)
-    asyncio.create_task(_notify_load(reason="heartbeat"), name="load-notify-intelligence")
     return result
 
 
@@ -830,13 +1002,17 @@ async def command_cancel_body(
     return await _cancel_job(body.job_id)
 
 
+def _request_heartbeat(*, reason: str) -> None:
+    asyncio.create_task(_notify_load(reason=reason), name=f"load-notify-{reason}")
+
+
 async def _cancel_job(job_id: str) -> dict:
     if pool.cancel_queued(job_id):
-        await _notify_load(reason="idle")
+        _request_heartbeat(reason="idle")
         return {"ok": True, "cancelled": True, "where": "queued"}
     if job_id in pool.running:
         await release_and_drain(job_id, kill_dyno=True)
-        await _notify_load(reason="idle")
+        _request_heartbeat(reason="idle")
         return {"ok": True, "cancelled": True, "where": "running"}
     return {"ok": True, "cancelled": False}
 
@@ -862,18 +1038,23 @@ async def internal_job_result(
         terminal = bool(body.get("terminal"))
 
     relayed = True
-    try:
-        # Transcript jobs upload the PDF/failure directly to their dedicated Command
-        # endpoints; this internal callback exists only to release the pool slot.
-        if not body.get("coordinator_relayed"):
-            relayed = await _relay_to_coordinator(job_id, body, fail=False)
-    finally:
-        # Always free the slot: a job that finished has stopped consuming capacity
-        # whether or not Command could be told about it.
-        if terminal:
-            await release_and_drain(job_id, kill_dyno=False)
-            await _notify_load(reason="idle")
-    return {"ok": True, "job_id": job_id, "terminal": terminal, "relayed": relayed}
+    # Transcript jobs upload the PDF/failure directly to their dedicated Command
+    # endpoints; this internal callback exists only to release the pool slot.
+    if not body.get("coordinator_relayed"):
+        _schedule_relay(job_id, body, fail=False)
+        relayed = False
+    # Always free the slot: a job that finished has stopped consuming capacity
+    # whether or not Command could be told about it.
+    if terminal:
+        await release_and_drain(job_id, kill_dyno=False)
+        _request_heartbeat(reason="idle")
+    return {
+        "ok": True,
+        "job_id": job_id,
+        "terminal": terminal,
+        "relayed": relayed,
+        "queued": not body.get("coordinator_relayed"),
+    }
 
 
 @app.post("/v1/internal/jobs/{job_id}/fail")
@@ -883,10 +1064,15 @@ async def internal_job_fail(
     _: None = Depends(require_internal_auth),
 ) -> dict:
     relayed = True
-    try:
-        if not body.get("coordinator_relayed"):
-            relayed = await _relay_to_coordinator(job_id, body, fail=True)
-    finally:
-        await release_and_drain(job_id, kill_dyno=False)
-        await _notify_load(reason="idle")
-    return {"ok": True, "job_id": job_id, "failed": True, "relayed": relayed}
+    if not body.get("coordinator_relayed"):
+        _schedule_relay(job_id, body, fail=True)
+        relayed = False
+    await release_and_drain(job_id, kill_dyno=False)
+    _request_heartbeat(reason="idle")
+    return {
+        "ok": True,
+        "job_id": job_id,
+        "failed": True,
+        "relayed": relayed,
+        "queued": not body.get("coordinator_relayed"),
+    }

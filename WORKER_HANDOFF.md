@@ -78,7 +78,7 @@ Command → worker command pushes use the same bearer on the worker’s `/v1/com
 
 `POST {COORDINATOR_URL}/v1/workers/heartbeat`
 
-Worker default: `WORKER_HEARTBEAT_SECONDS=60`.
+Worker default: `WORKER_HEARTBEAT_SECONDS=60`. The worker sends this on the periodic tick and when a job finishes, fails, or is cancelled. Overlapping notifies coalesce into one in-flight POST plus at most one follow-up. Accepting a command does not send a heartbeat.
 
 ```json
 {
@@ -163,7 +163,7 @@ Content-Type: application/json
 1. Return **202** immediately after queueing (preferred for Playwright / one-offs). Do not await Heroku spawn or Playwright on the accept path.
 2. Run scrape on a one-off / thread.
 3. POST results to `callback_url` (or `/v1/workers/jobs/{job_id}/fail`).
-4. Treat Command **4xx** on result/fail (e.g. `409 job not active`) as permanent — do **not** buffer/retry those forever on heartbeat.
+4. Treat Command **4xx** on result/fail (e.g. `409 job not active`) as permanent — do **not** buffer/retry those forever on heartbeat. On timeout or **5xx**, make one attempt, then buffer and retry with backoff. Duplicate result posts for a finished job are coalesced.
 
 **Mode resolution (worker):** `mode=auto` + `schedule_type` set → dedicated parser only. LLM runs only when `mode=llm`, or `mode=auto` with **no** `schedule_type`. Dedicated failure does **not** fall through to LLM; optional `youtube_fallback` may still run.
 
@@ -660,7 +660,7 @@ Loosen worker cold-start: accept fast (202), do heavy work async.
 ## 9. Checklist before go-live
 
 - [ ] Register with `capacity` / `oneoff_limit` ≈ 50 (not hard-coded 1).
-- [ ] Heartbeat ~60s reports `oneoff_running`, `queued_by_type`, `load_by_type`.
+- [ ] Heartbeat ~60s reports `oneoff_running`, `queued_by_type`, `load_by_type`. Finish/cancel heartbeats stay snappy and coalesce; accept does not heartbeat.
 - [ ] All three commands return **202** when queued (accept path does not await spawn).
 - [ ] Scrape result posts meetings; adjourned + video_id feeds transcript queue.
 - [ ] Every `youtube_fallback` uses `require_title_match: true` (title+date only).

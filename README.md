@@ -44,7 +44,7 @@ One `.env` in this directory (see `.env.example`). Important keys:
 | `INTERNAL_CALLBACK_TOKEN`                   | Job→middleman Bearer (defaults to shared token)                                   |
 | `TRANSCRIPTAPI_API_KEY`                     | TranscriptAPI fallback when YouTube Innertube is blocked                           |
 | `WORKER_HEARTBEAT_SECONDS`                  | Periodic heartbeat interval (default`60`)                                        |
-| `COORDINATOR_RETRY_ATTEMPTS`                | Result relay attempts (default`3`); exponential backoff starts at 5s and doubles |
+| `COORDINATOR_TIMEOUT_SECONDS`               | Command POST timeout (default`25`, kept under Heroku’s 30s router cutoff)      |
 | `COORDINATOR_PENDING_MAX`                   | Results buffered while Command is down (default`500`, `0` disables)            |
 | `SHUTDOWN_GRACE_SECONDS`                    | Wait for browser children on shutdown before SIGKILL (default`5`)                |
 | `OPENAI_API_KEY`                            | Needed for LLM scrape mode                                                         |
@@ -56,7 +56,7 @@ One `.env` in this directory (see `.env.example`). Important keys:
 
 The worker keeps accepting and running work; only reporting is affected.
 
-- Result/failure relays retry with backoff, then buffer in memory and re-send on the next successful heartbeat.
+- Result/failure relays make one immediate attempt, then buffer in memory and retry with backoff. The next successful heartbeat also flushes the buffer.
 - **The pool slot is always released** when a job finishes, even if Command cannot be told. Otherwise an outage would permanently consume capacity.
 - A failed boot registration is not fatal: the worker re-registers automatically once a heartbeat succeeds (also covers a Command restart that forgot the worker).
 - Buffers are in memory only. A worker restart during an outage loses unsent results, and Command re-dispatches after its lease expires.
@@ -90,7 +90,9 @@ POST {COORDINATOR_URL}/v1/workers/heartbeat
 Sent:
 
 - every `WORKER_HEARTBEAT_SECONDS` (`reason: "heartbeat"`)
-- when a job finishes (`reason: "idle"` if nothing left, else `"job_finished"`)
+- when a job finishes, fails, or is cancelled (`reason: "idle"` if nothing left, else `"job_finished"`)
+
+Only one heartbeat POST is in flight. Overlapping finish notifies coalesce into one follow-up with the latest pool snapshot. Accepting a command does not send a heartbeat; Command already knows it pushed that job, and the periodic heartbeat reports the new load.
 
 Example:
 
@@ -162,7 +164,7 @@ POST {COORDINATOR_URL}/v1/workers/jobs/{job_id}/result
 }
 ```
 
-Then an idle/load heartbeat is sent.
+Then a coalesced idle/load heartbeat is sent.
 
 ### Stream-status monitor
 
