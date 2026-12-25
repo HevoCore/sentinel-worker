@@ -73,6 +73,7 @@ def test_embedding_failover_uses_the_second_provider(monkeypatch) -> None:
             provider,
             base_url="",
             client=None,
+            free_tier=False,
             status=status,
             message=message,
         ):
@@ -109,7 +110,7 @@ def test_embedding_failover_uses_the_second_provider(monkeypatch) -> None:
 def test_embedding_bad_request_does_not_fail_over(monkeypatch) -> None:
     calls: list[str] = []
 
-    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None):
+    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None, free_tier=False):
         calls.append(provider)
         error = RuntimeError("Error code: 400")
         error.status_code = 400

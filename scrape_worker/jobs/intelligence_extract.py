@@ -438,6 +438,10 @@ def _complete(
     max_tokens: int | None = None,
     reasoning_effort: str = "",
     response_format: dict[str, Any] | None = None,
+    provider: str = "",
+    base_url: str = "",
+    api_key: str = "",
+    free_tier: bool = False,
 ) -> tuple[str, int, int]:
     messages = [
         {"role": "system", "content": system},
@@ -461,6 +465,36 @@ def _complete(
         modern["max_completion_tokens"] = budget
     payloads = (modern, classic) if _prefers_completion_tokens(model) else (classic, modern)
     last_exc: BaseException | None = None
+    reservation_id = ""
+    from gemini_limit import (
+        estimate_tokens,
+        fit_max_tokens,
+        free_tier_applies,
+        settle,
+        wait_for_slot,
+    )
+
+    runtime_base = base_url or str(getattr(client, "base_url", "") or "")
+    runtime_key = api_key or str(getattr(client, "api_key", "") or "")
+    if free_tier_applies(
+        provider=provider, base_url=runtime_base, model=model, profile_free=free_tier
+    ):
+        prompt_tokens = estimate_tokens(system) + estimate_tokens(user)
+        fitted = fit_max_tokens(prompt_tokens, int(max_tokens or 2000), model)
+        if max_tokens is None or fitted < int(max_tokens):
+            max_tokens = fitted
+            classic["max_tokens"] = fitted
+            modern["max_completion_tokens"] = fitted
+            payloads = (modern, classic) if _prefers_completion_tokens(model) else (classic, modern)
+        decision = wait_for_slot(
+            api_key=runtime_key,
+            model=model,
+            tokens=prompt_tokens + int(max_tokens or fitted),
+            free_tier=True,
+            provider=provider or "gemini",
+            base_url=runtime_base,
+        )
+        reservation_id = str(decision.get("reservation_id") or "")
     for index, payload in enumerate(payloads):
         try:
             response = client.chat.completions.create(**payload)
@@ -472,6 +506,8 @@ def _complete(
             raise
         text = strip_model_text(response.choices[0].message.content or "") or "{}"
         inp, out = _usage_from_response(response)
+        if reservation_id:
+            settle(reservation_id, max(1, inp + out))
         return text, inp, out
     assert last_exc is not None
     raise last_exc
@@ -511,8 +547,18 @@ def _complete_events(
     user: str,
     max_tokens: int | None,
     reasoning_effort: str,
+    provider: str = "",
+    base_url: str = "",
+    api_key: str = "",
+    free_tier: bool = False,
 ) -> tuple[str, int, int, bool]:
     """Event extraction call. v2 asks for strict structured output first."""
+    limit = {
+        "provider": provider,
+        "base_url": base_url,
+        "api_key": api_key,
+        "free_tier": free_tier,
+    }
     if version != "v2":
         text, inp, out = _complete(
             client,
@@ -522,6 +568,7 @@ def _complete_events(
             user=user,
             max_tokens=max_tokens,
             reasoning_effort=reasoning_effort,
+            **limit,
         )
         return text, inp, out, False
     from jobs.signals import V2_SYSTEM
@@ -538,6 +585,7 @@ def _complete_events(
             max_tokens=budget,
             reasoning_effort=reasoning_effort,
             response_format=RESPONSE_FORMAT,
+            **limit,
         )
         return text, inp, out, True
     except Exception as exc:
@@ -552,6 +600,7 @@ def _complete_events(
         user=user,
         max_tokens=budget,
         reasoning_effort=reasoning_effort,
+        **limit,
     )
     return text, inp, out, False
 
@@ -804,6 +853,7 @@ def normalize_llm_configs(
                 "temperature": temperature,
                 "reasoning_effort": str(item.get("reasoning_effort") or "").strip().lower(),
                 "verifier_model": str(item.get("verifier_model") or "").strip(),
+                "free_tier": bool(item.get("free_tier")),
             }
         )
     if out:
@@ -881,6 +931,7 @@ def _embed_passages_once(
     provider: str,
     base_url: str = "",
     client: Any = None,
+    free_tier: bool = False,
 ) -> list[dict[str, Any]]:
     if client is None:
         from openai import OpenAI
@@ -892,20 +943,40 @@ def _embed_passages_once(
             kwargs["base_url"] = base_url
         client = OpenAI(**kwargs)
     embedded: list[dict[str, Any]] = []
-    step = 32
-    for start in range(0, len(passages), step):
+    from gemini_limit import estimate_texts, free_tier_applies, limits_for, settle, wait_for_slot
+
+    limited = free_tier_applies(
+        provider=provider, base_url=base_url, model=model, profile_free=free_tier
+    )
+    start = 0
+    while start < len(passages):
+        step = 32
         batch = passages[start : start + step]
+        if limited:
+            tpm = limits_for(model, embedding=True)["tpm"]
+            while len(batch) > 1 and estimate_texts([item["content"] for item in batch]) > tpm:
+                batch = batch[:-1]
         create_kwargs: dict[str, Any] = {
             "model": model,
             "input": [item["content"] for item in batch],
         }
         if dimensions > 0:
             create_kwargs["dimensions"] = dimensions
-        from embedding_limit import uses_gemini_embedding, wait_for_gemini_embedding_slot
-
-        if uses_gemini_embedding(provider, base_url):
-            wait_for_gemini_embedding_slot()
+        reservation_id = ""
+        if limited:
+            decision = wait_for_slot(
+                api_key=api_key,
+                model=model,
+                tokens=estimate_texts([item["content"] for item in batch]),
+                embedding=True,
+                free_tier=True,
+                provider=provider,
+                base_url=base_url,
+            )
+            reservation_id = str(decision.get("reservation_id") or "")
         response = client.embeddings.create(**create_kwargs)
+        if reservation_id:
+            settle(reservation_id, estimate_texts([item["content"] for item in batch]))
         vectors = [item.embedding for item in response.data]
         for item, vector in zip(batch, vectors):
             embedded.append(
@@ -917,6 +988,7 @@ def _embed_passages_once(
                     "embedding_dimensions": len(vector),
                 }
             )
+        start += len(batch)
     return embedded
 
 
@@ -939,6 +1011,7 @@ def _embed_passages_with_failover(
                 provider=str(runtime.get("provider") or "openai"),
                 base_url=str(runtime.get("base_url") or runtime.get("url") or "").removesuffix("/embeddings"),
                 client=client if index == 0 else None,
+                free_tier=bool(runtime.get("free_tier")),
             )
         except Exception as exc:
             last_error = exc
@@ -987,7 +1060,7 @@ def embed_passages(
                 candidates=candidates,
             )
         except Exception as exc:
-            if not _is_failover_error(exc):
+            if getattr(exc, "daily_exhausted", False) or not _is_failover_error(exc):
                 raise
             elapsed = _embed_retry_monotonic() - started
             remaining = budget - elapsed
@@ -1071,6 +1144,7 @@ def verifier_for(
     model: str,
     verifier_model: str = "",
     web_enabled: bool | None = None,
+    free_tier: bool = False,
 ) -> Any:
     from jobs.signals.hybrid import HybridLLM
 
@@ -1082,7 +1156,13 @@ def verifier_for(
     ).strip()
     if web_enabled is None:
         web_enabled = os.environ.get("SIGNAL_WEB_RESEARCH", "1").strip().lower() not in {"0", "false", "no", "off"}
-    return HybridLLM(runtime, model=chosen, provider=provider, web_enabled=web_enabled)
+    return HybridLLM(
+        runtime,
+        model=chosen,
+        provider=provider,
+        web_enabled=web_enabled,
+        free_tier=free_tier,
+    )
 
 
 def extract_intelligence(
@@ -1236,6 +1316,12 @@ def extract_intelligence(
                 )
                 max_tokens = int(cfg.get("max_tokens") or 2000)
                 effort = str(cfg.get("reasoning_effort") or "").strip()
+                limit = {
+                    "provider": provider,
+                    "base_url": str(provider_base_url or ""),
+                    "api_key": str(cfg.get("api_key") or ""),
+                    "free_tier": bool(cfg.get("free_tier")),
+                }
                 summary_text_raw, s_in, s_out = _complete(
                     runtime,
                     model=model_name,
@@ -1244,6 +1330,7 @@ def extract_intelligence(
                     user=legacy_context,
                     max_tokens=max_tokens,
                     reasoning_effort=effort,
+                    **limit,
                 )
                 event_text_raw, e_in, e_out, structured = _complete_events(
                     runtime,
@@ -1253,6 +1340,7 @@ def extract_intelligence(
                     user=event_context,
                     max_tokens=max_tokens,
                     reasoning_effort=effort,
+                    **limit,
                 )
                 summary_payload = _parse_json(summary_text_raw)
                 event_payload = _parse_json(event_text_raw)
@@ -1346,6 +1434,7 @@ def extract_intelligence(
                 provider=used_provider,
                 model=used_model,
                 verifier_model=str(used_cfg.get("verifier_model") or ""),
+                free_tier=bool(used_cfg.get("free_tier")),
             )
             if hybrid and used_runtime is not None
             else None

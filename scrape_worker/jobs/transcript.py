@@ -850,6 +850,14 @@ def _post_derived_intelligence(
     if not passages_only and not llm_configs:
         return {"intelligence": "skipped"}
     token = env.get("WORKER_SHARED_TOKEN") or env.get("WORKER_TOKEN") or ""
+    from gemini_limit import bind_command
+
+    acquire = str(payload.get("gemini_acquire_url") or "").strip()
+    settle = str(payload.get("gemini_settle_url") or "").strip()
+    if not acquire and url.endswith("/v1/workers/intelligence"):
+        acquire = url[: -len("/v1/workers/intelligence")] + "/v1/workers/gemini/acquire"
+        settle = url[: -len("/v1/workers/intelligence")] + "/v1/workers/gemini/settle"
+    bind_command(acquire_url=acquire, settle_url=settle, token=token, worker_id=worker_id)
     if not passages_only:
         try:
             post_intelligence(

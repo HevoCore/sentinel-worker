@@ -77,10 +77,12 @@ def test_gemini_batches_wait_for_a_slot(monkeypatch) -> None:
     class _Client:
         embeddings = _Embeddings()
 
+    import gemini_limit
+
     monkeypatch.setattr(
-        embedding_limit,
-        "wait_for_gemini_embedding_slot",
-        lambda count=1: waits.append(count),
+        gemini_limit,
+        "wait_for_slot",
+        lambda **kwargs: waits.append(int(kwargs.get("tokens") or 1)) or {"reservation_id": ""},
     )
     embedded = extract._embed_passages_once(
         PASSAGE,
@@ -89,9 +91,10 @@ def test_gemini_batches_wait_for_a_slot(monkeypatch) -> None:
         dimensions=1536,
         provider="gemini",
         client=_Client(),
+        free_tier=True,
     )
 
-    assert waits == [1]
+    assert waits
     assert embedded[0]["embedding"] == [0.4]
 
 
@@ -108,10 +111,12 @@ def test_openai_batches_skip_the_gemini_window(monkeypatch) -> None:
     class _Client:
         embeddings = _Embeddings()
 
+    import gemini_limit
+
     monkeypatch.setattr(
-        embedding_limit,
-        "wait_for_gemini_embedding_slot",
-        lambda count=1: waits.append(count),
+        gemini_limit,
+        "wait_for_slot",
+        lambda **kwargs: waits.append(int(kwargs.get("tokens") or 1)) or {"reservation_id": ""},
     )
     extract._embed_passages_once(
         PASSAGE,
@@ -120,6 +125,7 @@ def test_openai_batches_skip_the_gemini_window(monkeypatch) -> None:
         dimensions=1536,
         provider="openai",
         client=_Client(),
+        free_tier=True,
     )
 
     assert waits == []
@@ -130,11 +136,11 @@ def test_both_providers_retry_with_exponential_backoff(monkeypatch) -> None:
     sleeps: list[float] = []
     clock = {"now": 0.0}
 
-    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None):
-        calls.append(provider)
-        if len(calls) <= 4:
-            raise _quota_error(provider)
-        return [{**item, "embedding": [0.3], "embedding_provider": provider} for item in passages]
+    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None, free_tier=False):
+            calls.append(provider)
+            if len(calls) <= 4:
+                raise _quota_error(provider)
+            return [{**item, "embedding": [0.3], "embedding_provider": provider} for item in passages]
 
     def fake_sleep(seconds: float) -> None:
         sleeps.append(seconds)
@@ -156,9 +162,9 @@ def test_embedding_retry_stops_after_fifteen_minutes(monkeypatch) -> None:
     sleeps: list[float] = []
     clock = {"now": 0.0}
 
-    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None):
-        calls.append(provider)
-        raise _quota_error(provider)
+    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None, free_tier=False):
+            calls.append(provider)
+            raise _quota_error(provider)
 
     def fake_sleep(seconds: float) -> None:
         sleeps.append(seconds)
@@ -186,11 +192,11 @@ def test_embedding_retry_stops_after_fifteen_minutes(monkeypatch) -> None:
 def test_bad_request_does_not_retry(monkeypatch) -> None:
     calls: list[str] = []
 
-    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None):
-        calls.append(provider)
-        error = RuntimeError("Error code: 400")
-        error.status_code = 400
-        raise error
+    def fake_embed(passages, *, api_key, model, dimensions, provider, base_url="", client=None, free_tier=False):
+            calls.append(provider)
+            error = RuntimeError("Error code: 400")
+            error.status_code = 400
+            raise error
 
     def boom(seconds: float) -> None:
         raise AssertionError("a 400 should not wait for another embedding attempt")

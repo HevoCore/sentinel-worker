@@ -141,10 +141,12 @@ class HybridLLM:
         web_model: str | None = None,
         web_enabled: bool = True,
         max_tokens: int = 4000,
+        free_tier: bool = False,
     ) -> None:
         self.client = client
         self.model = model
         self.provider = provider
+        self.free_tier = free_tier
         self.web_model = web_model or model
         self.web_enabled = web_enabled and provider == "openai"
         self.max_tokens = max_tokens
@@ -161,6 +163,8 @@ class HybridLLM:
                 system=system,
                 user=user,
                 max_tokens=self.max_tokens,
+                provider=self.provider,
+                free_tier=self.free_tier,
             )
             self.usage["calls"] += 1
             self.usage["input_tokens"] += inp

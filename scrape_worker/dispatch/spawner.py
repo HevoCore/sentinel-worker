@@ -100,6 +100,7 @@ def build_job_env(job: QueuedJob) -> dict[str, str]:
     if transcript_api_key:
         env["TRANSCRIPTAPI_API_KEY"] = transcript_api_key
     for key in (
+        "GEMINI_FREE_TIER",
         "EMBEDDING_GEMINI_RPM",
         "EMBEDDING_RETRY_MAX_SECONDS",
         "EMBEDDING_RETRY_BASE_SECONDS",
